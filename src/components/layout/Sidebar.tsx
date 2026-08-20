@@ -23,9 +23,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
         onClick={onClose}
       />
 
-      <div
-        className="fixed top-0 left-0 z-50 h-full w-80 transform bg-white shadow-xl transition-transform duration-300 ease-in-out lg:hidden translate-x-0"
-      >
+      <div className="fixed top-0 left-0 z-50 h-full w-80 transform bg-white shadow-xl transition-transform duration-300 ease-in-out lg:hidden translate-x-0">
         <div className="flex items-center justify-between border-b border-slate-200 p-4">
           <img src={logo} alt="SAAT Water" className="h-10 w-10 object-cover" />
           <button
@@ -44,7 +42,10 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               placeholder="Search products..."
               className="w-full rounded-full border border-slate-200 bg-slate-50 py-2.5 pl-4 pr-10 text-sm outline-none focus:border-[#003178]"
             />
-            <Search size={16} className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400" />
+            <Search
+              size={16}
+              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
+            />
           </div>
         </div>
 
@@ -61,7 +62,10 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               <Globe size={16} />
               <span>{language}</span>
             </span>
-            <ChevronDown size={16} className={`transition-transform ${isLanguageOpen ? 'rotate-180' : ''}`} />
+            <ChevronDown
+              size={16}
+              className={`transition-transform ${isLanguageOpen ? 'rotate-180' : ''}`}
+            />
           </button>
 
           {isLanguageOpen && (

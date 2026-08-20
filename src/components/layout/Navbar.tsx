@@ -49,20 +49,20 @@ export default function Navbar({ isMobile = false, onItemClick }: NavbarProps) {
 
   return (
     <nav className="hidden flex-1 items-center justify-center gap-8 text-base font-semibold xl:gap-10 lg:flex">
-        {navItems.map((item) => (
-          <Link
-            key={item.label}
-            to={item.path}
-            className={`whitespace-nowrap transition-colors hover:text-[#003178] ${
-              activeNav === item.label
-                ? 'border-b-2 border-[#003178] text-[#003178]'
-                : 'text-[#434652]'
-            }`}
-            onClick={onItemClick}
-          >
-            {item.label}
-          </Link>
-        ))}
+      {navItems.map((item) => (
+        <Link
+          key={item.label}
+          to={item.path}
+          className={`whitespace-nowrap transition-colors hover:text-[#003178] ${
+            activeNav === item.label
+              ? 'border-b-2 border-[#003178] text-[#003178]'
+              : 'text-[#434652]'
+          }`}
+          onClick={onItemClick}
+        >
+          {item.label}
+        </Link>
+      ))}
     </nav>
   );
 }
