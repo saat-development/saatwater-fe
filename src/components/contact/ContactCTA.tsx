@@ -1,0 +1,27 @@
+import { Link } from 'react-router-dom';
+
+export default function ContactCTA() {
+  return (
+    <section className="mx-auto max-w-7xl px-6 pt-14 pb-8 md:px-8 md:pt-16 md:pb-10 lg:px-12 lg:pt-20 lg:pb-12">
+      <div className="rounded-2xl bg-gradient-to-r from-[#0b3b82] to-[#1769e8] px-6 py-10 text-center md:rounded-3xl md:px-10 md:py-12 lg:px-20">
+        <h2 className="text-2xl font-bold text-white md:text-3xl lg:text-4xl">
+          Find the Right SAAT Water Solution
+        </h2>
+
+        <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-blue-100 md:text-base md:leading-7">
+          Explore SAAT Water products and solutions to find the right option for
+          your needs.
+        </p>
+
+        <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
+          <Link
+            to="/marketplace"
+            className="rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0f2f6d] transition hover:bg-blue-50"
+          >
+            Explore SAAT Water
+          </Link>
+        </div>
+      </div>
+    </section>
+  );
+}
