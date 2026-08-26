@@ -1,0 +1,42 @@
+# Deploy the production build whenever changes land on the dev branch.
+name: Deploy to Firebase Hosting on dev
+
+on:
+  push:
+    branches:
+      - dev
+
+permissions:
+  contents: read
+  checks: write
+
+concurrency:
+  group: firebase-hosting-dev
+  cancel-in-progress: true
+
+jobs:
+  build_and_deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build application
+        run: npm run build
+
+      - name: Deploy to Firebase Hosting
+        uses: FirebaseExtended/action-hosting-deploy@v0
+        with:
+          repoToken: ${{ secrets.GITHUB_TOKEN }}
+          firebaseServiceAccount: ${{ secrets.FIREBASE_SERVICE_ACCOUNT_SAAT_DEV }}
+          channelId: live
+          projectId: saat-dev
