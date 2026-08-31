@@ -1,0 +1,173 @@
+import { motion } from 'framer-motion';
+
+import logo1 from '../../assets/images/partners/logo-saat-support-1.webp';
+import logo2 from '../../assets/images/partners/logo-saat-support-2.webp';
+
+import strategic1 from '../../assets/images/partners/logo-saat-strategic-1.webp';
+import strategic2 from '../../assets/images/partners/logo-saat-strategic-2.webp';
+
+const supportedBy = [
+  {
+    name: 'MAFF',
+    fullName: 'Ministry of Agriculture Forestry and Fisheries',
+    logo: logo1,
+  },
+  {
+    name: 'NTTI',
+    fullName: 'National Technical Training Institute',
+    logo: logo2,
+  },
+];
+
+const strategicPartners = [
+  {
+    name: 'MFP',
+    fullName: 'Mamede Finance PLC',
+    logo: strategic1,
+  },
+  {
+    name: 'ASIA',
+    fullName: 'ASIA Wei Luy',
+    logo: strategic2,
+  },
+];
+
+export default function PartnersSection() {
+  return (
+    <section className="relative overflow-hidden bg-slate-50 py-14 sm:py-16 md:py-20 lg:py-24">
+      <div className="pointer-events-none absolute -left-40 top-0 h-80 w-80 rounded-full bg-blue-100/40 blur-3xl sm:h-96 sm:w-96" />
+
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-cyan-100/40 blur-3xl sm:h-96 sm:w-96" />
+
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-6 md:px-8 lg:px-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto max-w-2xl text-center"
+        >
+          <span className="inline-flex rounded-full border border-blue-100 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#0F2F6D]">
+            Our Network
+          </span>
+
+          <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+            Supported by{' '}
+            <span className="text-[#1769E8]">Strong Partnerships</span>
+          </h2>
+
+          <p className="mt-4 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+            We are supported by trusted organizations and strategic partners
+            working together to expand access to smart and sustainable water
+            solutions.
+          </p>
+        </motion.div>
+
+        <div className="mx-auto mt-12 max-w-4xl space-y-12 sm:mt-14 sm:space-y-14">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5 }}
+          >
+            <div className="mb-7 flex items-center justify-center gap-3 sm:mb-8">
+              <div className="h-px w-10 bg-blue-200 sm:w-16" />
+
+              <h3 className="text-xs font-bold uppercase tracking-widest text-[#0F2F6D] sm:text-sm">
+                Supported By
+              </h3>
+
+              <div className="h-px w-10 bg-blue-200 sm:w-16" />
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
+              {supportedBy.map((partner) => (
+                <div
+                  key={partner.name}
+                  className="group flex flex-col items-center justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg sm:p-8"
+                >
+                  <div className="flex h-36 w-full items-center justify-center sm:h-40">
+                    <img
+                      src={partner.logo}
+                      alt={`${partner.name} logo`}
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-28 max-w-[180px] object-contain transition-transform duration-300 group-hover:scale-105 sm:max-h-32 sm:max-w-[210px]"
+                    />
+                  </div>
+
+                  <div className="mt-4 text-center">
+                    <h4 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                      {partner.name}
+                    </h4>
+
+                    <p className="mt-1 text-xs text-slate-500 sm:text-sm">
+                      {partner.fullName}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+          >
+            <div className="mb-7 flex items-center justify-center gap-3 sm:mb-8">
+              <div className="h-px w-10 bg-blue-200 sm:w-16" />
+
+              <h3 className="text-xs font-bold uppercase tracking-widest text-[#0F2F6D] sm:text-sm">
+                Strategic Partners
+              </h3>
+
+              <div className="h-px w-10 bg-blue-200 sm:w-16" />
+            </div>
+
+            <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
+              {strategicPartners.map((partner) => (
+                <div
+                  key={partner.name}
+                  className="group flex flex-col items-center justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg sm:p-8"
+                >
+                  <div className="flex h-36 w-full items-center justify-center sm:h-40">
+                    <img
+                      src={partner.logo}
+                      alt={`${partner.name} logo`}
+                      loading="lazy"
+                      decoding="async"
+                      className="max-h-28 max-w-[180px] object-contain transition-transform duration-300 group-hover:scale-105 sm:max-h-32 sm:max-w-[210px]"
+                    />
+                  </div>
+
+                  <div className="mt-4 text-center">
+                    <h4 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                      {partner.name}
+                    </h4>
+
+                    <p className="mt-1 text-xs text-slate-500 sm:text-sm">
+                      {partner.fullName}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </motion.div>
+        </div>
+
+        <motion.p
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5, delay: 0.3 }}
+          className="mx-auto mt-12 max-w-xl text-center text-xs leading-5 text-slate-600 sm:mt-16 sm:text-sm sm:leading-6"
+        >
+          Together, we are building a cleaner, more accessible, and sustainable
+          water future.
+        </motion.p>
+      </div>
+    </section>
+  );
+}

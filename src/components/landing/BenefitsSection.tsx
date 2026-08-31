@@ -1,138 +1,88 @@
+import { Droplets, Leaf, ShieldCheck, Smartphone } from 'lucide-react';
+import { motion } from 'framer-motion';
+
 const benefits = [
   {
+    icon: Droplets,
     title: 'Clean & Safe',
     description:
-      'Reliable water solutions provide clean and safe drinking water for homes and businesses.',
-    icon: (
-      <svg
-        className="h-6 w-6"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 3.5S6.5 9.8 6.5 14a5.5 5.5 0 0011 0c0-4.2-5.5-10.5-5.5-10.5z"
-        />
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M9.5 15.5a2.8 2.8 0 002.5 2"
-        />
-      </svg>
-    ),
+      'Reliable water purification solutions designed to provide clean and safe drinking water.',
   },
   {
+    icon: Smartphone,
     title: 'Smart Technology',
     description:
-      'Innovative water vending machines and household fittration systems designed for convenience.',
-    icon: (
-      <svg
-        className="h-6 w-6"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      >
-        <rect
-          x="4"
-          y="4"
-          width="16"
-          height="16"
-          rx="2"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M8 8h8M8 12h5M8 16h8"
-        />
-      </svg>
-    ),
+      'Modern technology makes water solutions convenient, efficient, and easy to use.',
   },
   {
-    title: 'Easy Ordering',
+    icon: ShieldCheck,
+    title: 'Reliable Solutions',
     description:
-      'Browse products online and complete your purchase though our secure marketplace.',
-    icon: (
-      <svg
-        className="h-6 w-6"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      >
-        <circle cx="12" cy="12" r="8.5" />
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M12 8v4l2.5 2.5"
-        />
-      </svg>
-    ),
+      'Quality-focused systems designed for dependable performance and everyday use.',
   },
   {
-    title: 'Professional Support',
+    icon: Leaf,
+    title: 'Sustainable',
     description:
-      'Practical water solutions for homes, businesses, vending, and replacement-filter needs.',
-    icon: (
-      <svg
-        className="h-6 w-6"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-      >
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M4 12a8 8 0 0116 0"
-        />
-        <path
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          d="M4 12v4a2 2 0 002 2h2v-5H4zM20 12v4a2 2 0 01-2 2h-2v-5h4z"
-        />
-        <path strokeLinecap="round" strokeLinejoin="round" d="M12 20h2" />
-      </svg>
-    ),
+      'Helping reduce single-use plastic and supporting a more sustainable future.',
   },
 ];
 
 export default function BenefitsSection() {
   return (
-    <section className="bg-white py-14 sm:py-16 md:py-20">
-      <div className="mx-auto max-w-7xl px-6 lg:-x-10">
-        <div className="mx-auto mb-12 max-w-2xl text-center">
-          <h2 className="text-3xl font-bold text-slate-900 lg:text-4xl">
-            Why Choose SAAT Water?
-          </h2>
-          <p className="mt-4 text-sm leading-6 text-slate-600">
-            We provide smart, reliable, and sustainable water solution designed
-            to make clean drinking water easier for everyone.
-          </p>
-        </div>
+    <section className="bg-white py-14 sm:py-16 md:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-5 sm:px-6 md:px-8 lg:px-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6 }}
+          className="mx-auto max-w-2xl text-center"
+        >
+          <span className="inline-flex rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#0F2F6D]">
+            Why SAAT Water
+          </span>
 
-        <div className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {benefits.map((benefit) => (
-            <div
-              key={benefit.title}
-              className="rounded-xl border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-            >
-              <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-blue-50 text-blue-900">
-                {benefit.icon}
-              </div>
-              <h3 className="mt-5 text-base font-semibold text-slate-900">
-                {benefit.title}
-              </h3>
-              <p className="mt-3 text-sm leading-6 text-slate-600">
-                {benefit.description}
-              </p>
-            </div>
-          ))}
+          <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-[42px]">
+            Water solutions designed for a better life
+          </h2>
+
+          <p className="mt-4 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+            We combine technology, quality, and sustainability to make clean
+            water more accessible for everyone.
+          </p>
+        </motion.div>
+
+        <div className="mt-10 grid gap-4 sm:mt-12 sm:grid-cols-2 lg:grid-cols-4 lg:gap-5">
+          {benefits.map((benefit, index) => {
+            const Icon = benefit.icon;
+
+            return (
+              <motion.div
+                key={benefit.title}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.08,
+                }}
+                className="group rounded-2xl border border-slate-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:border-blue-100 hover:shadow-xl hover:shadow-blue-900/5 sm:p-6"
+              >
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-50 text-[#1769E8] transition-colors duration-300 group-hover:bg-[#1769E8] group-hover:text-white">
+                  <Icon className="h-5 w-5" />
+                </div>
+
+                <h3 className="mt-5 text-lg font-bold text-slate-900">
+                  {benefit.title}
+                </h3>
+
+                <p className="mt-2.5 text-sm leading-6 text-slate-600">
+                  {benefit.description}
+                </p>
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

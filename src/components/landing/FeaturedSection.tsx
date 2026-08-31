@@ -1,151 +1,130 @@
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
-import householdMachine from '../../assets/images/products/household-machine.png';
-import waterVending from '../../assets/images/products/water-vending.png';
-import boardVending from '../../assets/images/products/board-vending.png';
-import householdFilter from '../../assets/images/products/household-filter.png';
-import waterDispenser from '../../assets/images/products/water-dispenser.png';
-import filterSamsung from '../../assets/images/products/filter-samsung.png';
+import { mockProducts } from '../../data/mockProducts';
 
-export const products = [
-  {
-    id: 1,
-    name: 'SAAT Home Pro',
-    category: 'home-filter',
-    description:
-      'Multi-stage RO system with real-time UV sterilization and app connectivity.',
-    price: '$299.00',
-    image: householdMachine,
-  },
-  {
-    id: 2,
-    name: 'Commercial Kiosk S2',
-    category: 'water-vending',
-    description:
-      'High-capacity vending system for malls and offices with integrated digital controls.',
-    price: '$599.00',
-    image: waterVending,
-  },
-  {
-    id: 3,
-    name: 'Industrial Purifier X',
-    category: 'water-vending',
-    description:
-      'Heavy-duty filtration for restaurants and hotels with a 500L/day purification capacity.',
-    price: '$499.00',
-    image: boardVending,
-  },
-  {
-    id: 4,
-    name: 'Compact Flow 3',
-    category: 'home-filter',
-    description:
-      'Space-saving under-sink system with quick-change filter technology for easy maintenance.',
-    price: '$299.00',
-    image: householdFilter,
-  },
-  {
-    id: 5,
-    name: 'Water Dispenser',
-    category: 'home-filter',
-    description:
-      'Enjoy clean, refreshing water anytime with our modern and convenient dispenser.',
-    price: '$399.00',
-    image: waterDispenser,
-  },
-  {
-    id: 6,
-    name: 'Carbon Filter',
-    category: 'replacement-filter',
-    description:
-      'Whole-home water filtration with intelligent AI-driven mineral balancing.',
-    price: '$39.00',
-    image: filterSamsung,
-  },
-];
+export default function FeaturedSection() {
+  const featuredProductIds = ['product-001', 'product-008', 'product-006'];
 
-export default function FeaturedProducts() {
+  const featuredProducts = featuredProductIds
+    .map((id) => mockProducts.find((product) => product.id === id))
+    .filter((product): product is NonNullable<typeof product> =>
+      Boolean(product)
+    );
+
+  const handleShopNow = () => {
+    alert('SaatMenu shopping is coming soon.');
+  };
+
   return (
-    <section className="bg-white py-14 sm:py-16 lg:py-20">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
-        <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="mb-2 text-sm font-semibold uppercase tracking-wide text-blue-700">
-              Our Products
-            </p>
-            <h2 className="text-3xl font-bold text-slate-900 sm:text-4xl">
-              Featured Products
-            </h2>
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600">
-              Explore our smart water solutions designed to provide clean, safe,
-              and convenient water for everyone.
-            </p>
-          </div>
-          <Link
-            to="/marketplace"
-            className="hidden shrink-0 whitespace-nowrap text-sm font-semibold text-blue-900 transition hover:text-blue-700 sm:block"
-          >
-            View All Products →
-          </Link>
-        </div>
+    <section className="relative overflow-hidden bg-white py-14 sm:py-16 md:py-20 lg:py-24">
+      <div className="pointer-events-none absolute -right-40 top-0 h-80 w-80 rounded-full bg-blue-50 blur-3xl sm:h-96 sm:w-96" />
+      <div className="pointer-events-none absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-cyan-50 blur-3xl sm:h-96 sm:w-96" />
 
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {products.map((product) => (
-            <article
-              key={product.id}
-              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-6 md:px-8 lg:px-10">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.2 }}
+          transition={{ duration: 0.6 }}
+          className="mb-8 md:mb-10"
+        >
+          <div className="flex items-start justify-between gap-4">
+            <div className="min-w-0">
+              <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#1769E8] sm:text-sm">
+                Our Products
+              </p>
+
+              <h2 className="text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+                Featured Products
+              </h2>
+
+              <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+                Explore our smart water solutions designed to provide clean,
+                safe, and convenient water for everyone.
+              </p>
+            </div>
+
+            <Link
+              to="/marketplace"
+              className="group mt-7 inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#0F2F6D] transition-colors hover:text-[#1769E8] sm:mt-8 sm:gap-2 sm:text-base"
             >
-              <div className="aspect-[4/3] overflow-hidden bg-slate-50">
-                <img
-                  src={product.image}
-                  alt={product.name}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-contain transition duration-300 group-hover:scale-105"
-                />
-              </div>
+              <span className="whitespace-nowrap">View All</span>
 
-              <div className="p-5">
-                <h3 className="text-lg font-semibold text-slate-900">
-                  {product.name}
-                </h3>
-                <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">
-                  {product.description}
-                </p>
+              <span className="transition-transform duration-300 group-hover:translate-x-1">
+                →
+              </span>
+            </Link>
+          </div>
+        </motion.div>
 
-                <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                  <span className="text-lg font-bold text-blue-900">
-                    {product.price}
-                  </span>
-                  <div className="flex gap-2">
-                    <button
-                      type="button"
-                      disabled
-                      className="flex-1 cursor-not-allowed rounded-md bg-slate-200 px-3 py-2.5 text-center text-xs font-medium text-slate-500"
-                    >
-                      View Details
-                    </button>
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+          {featuredProducts.map((product, index) => (
+            <motion.article
+              key={product.id}
+              initial={{ opacity: 0, y: 25 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{
+                duration: 0.5,
+                delay: index * 0.1,
+              }}
+              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-blue-100 hover:shadow-xl hover:shadow-blue-900/5 flex flex-col justify-between"
+            >
+              <div>
+                <Link to={`/products/${product.id}`} className="block">
+                  <div className="relative w-full h-56 sm:h-64 md:h-72 bg-slate-100 overflow-hidden">
+                    <div className="pointer-events-none absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-100/60 blur-3xl transition-transform duration-500 group-hover:scale-125" />
 
-                    <button
-                      type="button"
-                      disabled
-                      className="flex-1 cursor-not-allowed rounded-md bg-slate-200 px-3 py-2.5 text-center text-xs font-medium text-slate-500"
-                    >
-                      Buy Now
-                    </button>
+                    <img
+                      src={product.image}
+                      alt={product.name}
+                      loading="lazy"
+                      decoding="async"
+                      className="relative z-10 w-full h-full object-contain object-center transition-transform duration-500 group-hover:scale-105"
+                    />
+
+                    <span className="absolute left-4 top-4 z-20 rounded-full bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-[#1769E8] shadow-sm backdrop-blur-sm sm:left-5 sm:top-5">
+                      {product.category.replace('-', ' ')}
+                    </span>
+
+                    {product.isNew && (
+                      <span className="absolute right-4 top-4 z-20 rounded-full bg-[#1769E8] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm sm:right-5 sm:top-5">
+                        New
+                      </span>
+                    )}
                   </div>
+                </Link>
+
+                <div className="p-5 sm:p-6">
+                  <Link to={`/products/${product.id}`} className="block">
+                    <h3 className="text-lg font-bold text-[#0F2F6D] transition-colors hover:text-[#1769E8] sm:text-xl">
+                      {product.name}
+                    </h3>
+                  </Link>
+
+                  <p className="mt-2 line-clamp-2 text-sm leading-6 text-slate-600">
+                    {product.description}
+                  </p>
                 </div>
               </div>
-            </article>
-          ))}
-        </div>
 
-        <div className="mt-8 text-center sm:hidden">
-          <Link
-            to="/marketplace"
-            className="text-sm font-semibold text-blue-900 hover:text-blue-700"
-          >
-            View All Products →
-          </Link>
+              <div className="p-5 pt-0 sm:p-6 sm:pt-0">
+                <div className="flex items-center justify-between gap-3 pt-4 border-t border-slate-100">
+                  <span className="text-lg font-bold text-[#0F2F6D]">
+                    {product.price}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={handleShopNow}
+                    className="shrink-0 rounded-lg bg-[#0F2F6D] px-4 py-2.5 text-xs font-semibold text-white transition-colors duration-300 hover:bg-[#1769E8] sm:px-5"
+                  >
+                    Shop Now
+                  </button>
+                </div>
+              </div>
+            </motion.article>
+          ))}
         </div>
       </div>
     </section>

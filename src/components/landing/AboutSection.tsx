@@ -1,110 +1,97 @@
-import aboutImage from '../../assets/images/about-water.png';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
+import { motion } from 'framer-motion';
 import { Link } from 'react-router-dom';
+
+import aboutImage from '../../assets/images/about-water.png';
+
+const highlights = [
+  'Smart water technology',
+  'Reliable purification solutions',
+  'Sustainable water systems',
+];
 
 export default function AboutSection() {
   return (
-    <section className="bg-white py-14 sm:py-16 lg:py-20">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
-        <div className="grid items-center gap-10 md:gap-12 lg:grid-cols-2 lg:gap-14">
-          <div className="relative">
-            <div className="overflow-hidden rounded-2xl">
+    <section className="relative overflow-hidden bg-slate-50 py-14 sm:py-16 md:py-20 lg:py-24">
+      <div className="pointer-events-none absolute -left-32 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-blue-100/50 blur-3xl" />
+
+      <div className="relative mx-auto max-w-7xl px-5 sm:px-6 md:px-8 lg:px-10">
+        <div className="grid items-center gap-10 md:grid-cols-2 md:gap-12 lg:gap-16">
+          <motion.div
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7 }}
+            className="relative"
+          >
+            <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl">
               <img
                 src={aboutImage}
-                alt="SAAT Water team"
-                className="h-[280px] w-full object-cover object-bottom md:h-[360px] lg:h-[420px]"
+                alt="SAAT Water smart water solution"
+                className="h-[300px] w-full object-cover sm:h-[380px] md:h-[430px] lg:h-[500px]"
               />
+
+              <div className="absolute inset-0 bg-gradient-to-t from-[#0F2F6D]/30 to-transparent" />
             </div>
 
-            <div className="absolute -bottom-5 right-4 rounded-xl bg-blue-900 px-5 py-3 text-white shadow-lg sm:-bottom-6 sm:right-6 sm:px-6 sm:py-4">
-              <p className="text-sm font-semibold">Smart Water</p>
-              <p className="text-sm text-blue-100">Technology for everyone</p>
-            </div>
-          </div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.3 }}
+              className="absolute -bottom-4 left-4 rounded-xl border border-white/80 bg-white/95 p-4 shadow-xl backdrop-blur-sm sm:bottom-5 sm:left-5 sm:p-5"
+            >
+              <p className="text-xs font-medium text-slate-500">SAAT Water</p>
 
-          <div className="mt-8 md:mt-10 lg:mt-0">
-            <p className="text-sm font-semibold uppercase tracking-[0.2em] text-blue-700">
+              <p className="mt-1 text-sm font-bold text-[#0F2F6D] sm:text-base">
+                Smart Water Solutions
+              </p>
+            </motion.div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 0.7 }}
+            className="pt-4 md:pt-0"
+          >
+            <span className="inline-flex rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#0F2F6D]">
               About SAAT Water
-            </p>
-            <h2 className="mt-3 text-3xl font-bold leading-tight text-slate-900 sm:text-4xl">
-              Smart Water Solutions for Better Living
+            </span>
+
+            <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-[42px]">
+              Making clean water more accessible
             </h2>
 
-            <p className="mt-5 max-w-xl text-sm leading-7 text-slate-600 sm:text-base">
-              SAAT Water provides smart and reliable water solutions designed to
-              make clean and convenient water more accessible for homes,
-              businesses, and everyday needs.
+            <p className="mt-5 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+              SAAT Water develops smart and sustainable water solutions designed
+              to improve access to clean drinking water for homes, businesses,
+              and communities.
             </p>
 
-            <div className="mt-7 grid gap-5 md:grid-cols-2">
-              <div className="flex gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-900">
-                  ✓
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-slate-900">
-                    Safe & Reliable
-                  </h3>
-                  <p className="mt-1 text-xs leading-5 text-slate-600">
-                    Modern water solutions designed for convenient everyday use.
-                  </p>
-                </div>
-              </div>
+            <div className="mt-6 space-y-3">
+              {highlights.map((highlight) => (
+                <div key={highlight} className="flex items-center gap-3">
+                  <div className="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-blue-100">
+                    <CheckCircle2 className="h-3.5 w-3.5 text-[#1769E8]" />
+                  </div>
 
-              <div className="flex gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-900">
-                  ✓
+                  <span className="text-sm font-medium text-slate-700">
+                    {highlight}
+                  </span>
                 </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-slate-900">
-                    Quality Water
-                  </h3>
-                  <p className="mt-1 text-xs leading-5 text-slate-600">
-                    Solutions focused on clean and safe water for everyday
-                    needs.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-900">
-                  ✓
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-slate-900">
-                    Smart Solutions
-                  </h3>
-                  <p className="mt-1 text-xs leading-5 text-slate-600">
-                    Practical water solutions for homes, businesses, and
-                    communities.
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-blue-100 text-blue-900">
-                  ✓
-                </div>
-                <div>
-                  <h3 className="text-sm font-semibold text-slate-900">
-                    Convenient Access
-                  </h3>
-                  <p className="mt-1 text-xs leading-5 text-slate-600">
-                    Making it easier to explore and access the right water
-                    solutions.
-                  </p>
-                </div>
-              </div>
+              ))}
             </div>
 
-            <div className="mt-8">
-              <Link
-                to="/about"
-                className="inline-flex rounded-md bg-blue-900 px-6 py-3 text-sm font-medium text-white transition hover:bg-blue-800"
-              >
-                Learn More →
-              </Link>
-            </div>
-          </div>
+            <Link
+              to="/about"
+              className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#1769E8] transition-colors hover:text-[#0F2F6D] sm:mt-8"
+            >
+              Learn More About Us
+              <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
+            </Link>
+          </motion.div>
         </div>
       </div>
     </section>
