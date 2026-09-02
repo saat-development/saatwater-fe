@@ -1,4 +1,5 @@
-import { useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+
 import { useSearchParams } from 'react-router-dom';
 
 import Pagination from './Pagination';
@@ -15,9 +16,7 @@ const categoryLabels: Record<MarketplaceCategory, string> = {
 };
 
 export default function ProductCatalog() {
-  const [searchParams] = useSearchParams();
-
-  const [currentPage, setCurrentPage] = useState<number>(1);
+  const [searchParams, setSearchParams] = useSearchParams();
   const [announcement, setAnnouncement] = useState('');
 
   const catalogRef = useRef<HTMLDivElement>(null);
@@ -31,6 +30,11 @@ export default function ProductCatalog() {
       ? categoryParam
       : 'all';
 
+  const pageParam = Number(searchParams.get('page'));
+
+  const currentPage =
+    Number.isInteger(pageParam) && pageParam > 0 ? pageParam : 1;
+
   const visibleProducts =
     selectedCategory === 'all'
       ? mockProducts
@@ -40,15 +44,36 @@ export default function ProductCatalog() {
 
   const totalPages = Math.ceil(visibleProducts.length / productsPerPage);
 
-  const startIndex = (currentPage - 1) * productsPerPage;
+  const validCurrentPage =
+    totalPages > 0 ? Math.min(currentPage, totalPages) : 1;
+
+  const startIndex = (validCurrentPage - 1) * productsPerPage;
 
   const paginatedProducts = visibleProducts.slice(
     startIndex,
     startIndex + productsPerPage
   );
 
+  useEffect(() => {
+    if (window.location.hash !== '#products') {
+      return;
+    }
+
+    requestAnimationFrame(() => {
+      catalogRef.current?.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start',
+      });
+    });
+  }, []);
+
   const handlePageChange = (page: number) => {
-    setCurrentPage(page);
+    const newSearchParams = new URLSearchParams(searchParams);
+
+    newSearchParams.set('page', String(page));
+
+    setSearchParams(newSearchParams);
+
     setAnnouncement(`Page ${page} of ${totalPages} loaded.`);
 
     requestAnimationFrame(() => {
@@ -66,11 +91,18 @@ export default function ProductCatalog() {
   return (
     <section className="bg-white">
       <div className="mx-auto max-w-screen-xl px-4 py-6 sm:px-6 md:py-8 lg:px-8 lg:py-10">
+        <div
+          id="products"
+          ref={catalogRef}
+          className="scroll-mt-24"
+          aria-hidden="true"
+        />
+
         <div className="border-b border-slate-200 pb-4 md:pb-5">
           <ProductFilter selectedCategory={selectedCategory} />
         </div>
 
-        <div ref={catalogRef} className="mt-5 scroll-mt-6 md:mt-6">
+        <div className="mt-5 md:mt-6">
           <h2
             id="product-catalog-heading"
             tabIndex={-1}
@@ -95,14 +127,20 @@ export default function ProductCatalog() {
         </div>
 
         <div className="mt-6 md:mt-8">
-          <ProductGrid products={paginatedProducts} />
+          <ProductGrid
+            products={paginatedProducts}
+            category={selectedCategory}
+            page={validCurrentPage}
+          />
         </div>
 
-        <Pagination
-          currentPage={currentPage}
-          totalPages={totalPages}
-          onPageChange={handlePageChange}
-        />
+        {totalPages > 1 && (
+          <Pagination
+            currentPage={validCurrentPage}
+            totalPages={totalPages}
+            onPageChange={handlePageChange}
+          />
+        )}
       </div>
     </section>
   );

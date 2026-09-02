@@ -1,73 +1,73 @@
 import { Link, useParams } from 'react-router-dom';
+
 import { mockProducts } from '../../data/mockProducts';
 
+import ProductDetailHero from '../../components/product-detail/ProductDetailHero';
+import ProductFeatures from '../../components/product-detail/ProductFeatures';
+import ProductBenefits from '../../components/product-detail/ProductBenefits';
+import ProductTechnology from '../../components/product-detail/ProductTechnology';
+import ProductFilters from '../../components/product-detail/ProductFilters';
+import ProductSpecifications from '../../components/product-detail/ProductSpecifications';
+import RelatedProducts from '../../components/product-detail/RelatedProducts';
+import ProductDetailCTA from '../../components/product-detail/ProductDetailCTA';
+
 export default function ProductDetail() {
-  const { id } = useParams();
+  const { id } = useParams<{ id: string }>();
 
   const product = mockProducts.find((item) => item.id === id);
 
   if (!product) {
     return (
-      <section className="mx-auto max-w-7xl px-5 py-20 text-center">
-        <h1 className="text-2xl font-bold text-slate-900">Product Not Found</h1>
+      <section className="flex min-h-[60vh] items-center justify-center px-4">
+        <div className="text-center">
+          <h1 className="text-2xl font-bold text-[#0F2F6D]">
+            Product Not Found
+          </h1>
 
-        <p className="mt-3 text-slate-600">
-          The product you are looking for does not exist.
-        </p>
+          <p className="mt-2 text-sm text-slate-500">
+            The product you are looking for does not exist.
+          </p>
 
-        <Link
-          to="/marketplace"
-          className="mt-6 inline-block rounded-lg bg-blue-900 px-6 py-3 font-semibold text-white"
-        >
-          Back to Marketplace
-        </Link>
+          <Link
+            to="/marketplace#products"
+            className="mt-6 inline-flex rounded-xl bg-[#0F2F6D] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#123F82]"
+          >
+            Back to Products
+          </Link>
+        </div>
       </section>
     );
   }
 
+  const relatedProducts = mockProducts
+    .filter(
+      (item) => item.category === product.category && item.id !== product.id
+    )
+    .slice(0, 3);
+
   return (
-    <section className="bg-white py-12 sm:py-16">
-      <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
-        <div className="grid items-center gap-10 lg:grid-cols-2">
-          <div className="flex min-h-[350px] items-center justify-center rounded-2xl bg-slate-50 p-8">
-            <img
-              src={product.image}
-              alt={product.name}
-              className="max-h-[450px] w-full object-contain"
-            />
-          </div>
+    <>
+      <ProductDetailHero product={product} />
 
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-wide text-blue-700">
-              {product.category}
-            </p>
+      <ProductFeatures product={product} />
 
-            <h1 className="mt-3 text-3xl font-bold text-slate-900 sm:text-4xl">
-              {product.name}
-            </h1>
+      <ProductBenefits product={product} />
 
-            <p className="mt-6 text-base leading-7 text-slate-600">
-              {product.description}
-            </p>
+      <ProductTechnology product={product} />
 
-            <div className="mt-8 flex flex-wrap gap-4">
-              <Link
-                to="/contact"
-                className="rounded-lg bg-blue-900 px-6 py-3 font-semibold text-white transition hover:bg-blue-800"
-              >
-                Contact Us
-              </Link>
+      <ProductFilters product={product} />
 
-              <Link
-                to="/marketplace"
-                className="rounded-lg border border-slate-300 px-6 py-3 font-semibold text-slate-700 transition hover:bg-slate-50"
-              >
-                Back to Products
-              </Link>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
+      <ProductSpecifications
+        specifications={product.specifications}
+        image={product.specificationImage}
+        imageAlt={`${product.name} technical specifications`}
+      />
+
+      {relatedProducts.length > 0 && (
+        <RelatedProducts products={relatedProducts} />
+      )}
+
+      <ProductDetailCTA />
+    </>
   );
 }

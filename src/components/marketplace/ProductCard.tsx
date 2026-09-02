@@ -2,20 +2,29 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import type { Product } from '../../data/mockProducts';
+import type { MarketplaceCategory } from './ProductFilter';
 
 interface ProductCardProps {
   product: Product;
   categoryLabel: string;
+  category: MarketplaceCategory;
+  page: number;
 }
 
 export default function ProductCard({
   product,
   categoryLabel,
+  category,
+  page,
 }: ProductCardProps) {
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg">
       <Link
         to={`/products/${product.id}`}
+        state={{
+          category,
+          page,
+        }}
         className="flex flex-1 flex-col"
         aria-label={`View ${product.name} details`}
       >

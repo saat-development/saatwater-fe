@@ -1,9 +1,12 @@
 import ProductCard from './ProductCard';
 
 import type { Product } from '../../data/mockProducts';
+import type { MarketplaceCategory } from './ProductFilter';
 
 interface ProductGridProps {
   products: Product[];
+  category: MarketplaceCategory;
+  page: number;
 }
 
 const categoryLabels: Record<Product['category'], string> = {
@@ -12,7 +15,11 @@ const categoryLabels: Record<Product['category'], string> = {
   'replacement-filter': 'Replacement Filter',
 };
 
-export default function ProductGrid({ products }: ProductGridProps) {
+export default function ProductGrid({
+  products,
+  category,
+  page,
+}: ProductGridProps) {
   if (products.length === 0) {
     return (
       <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-16 text-center">
@@ -34,6 +41,8 @@ export default function ProductGrid({ products }: ProductGridProps) {
           key={product.id}
           product={product}
           categoryLabel={categoryLabels[product.category]}
+          category={category}
+          page={page}
         />
       ))}
     </div>

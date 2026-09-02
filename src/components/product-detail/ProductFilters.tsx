@@ -1,0 +1,114 @@
+import { ArrowDown, Filter } from 'lucide-react';
+
+import type { Product } from '../../data/mockProducts';
+
+interface ProductFiltersProps {
+  product: Product;
+}
+
+export default function ProductFilters({ product }: ProductFiltersProps) {
+  const { filters, filterImage } = product;
+
+  if (!filters || filters.length === 0) {
+    return null;
+  }
+
+  return (
+    <section className="bg-slate-50">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="text-sm font-semibold uppercase tracking-wider text-[#1769E8]">
+            Filtration Stages
+          </p>
+
+          <h2 className="mt-2 text-2xl font-bold text-[#0F2F6D] sm:text-3xl lg:text-4xl">
+            Filters Used in This System
+          </h2>
+
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
+            Each filtration component plays a different role in the purification
+            process.
+          </p>
+        </div>
+
+        <div
+          className={`mx-auto mt-10 grid gap-10 ${
+            filterImage ? 'max-w-6xl lg:grid-cols-2 lg:gap-14' : 'max-w-4xl'
+          }`}
+        >
+          {filterImage && (
+            <div className="rounded-3xl bg-[#F4F9FF] p-4 sm:p-6 lg:sticky lg:top-24 lg:self-start">
+              <div className="flex min-h-[350px] items-center justify-center rounded-2xl bg-white p-6 shadow-sm sm:min-h-[450px] sm:p-8">
+                <img
+                  src={filterImage}
+                  alt={`${product.name} filtration system`}
+                  className="max-h-[420px] w-full object-contain"
+                />
+              </div>
+
+              <p className="mt-3 text-center text-xs leading-5 text-slate-500">
+                Filtration system used in the {product.name}.
+              </p>
+            </div>
+          )}
+
+          <div className="rounded-3xl bg-[#F4F9FF] p-5 sm:p-7">
+            <div className="rounded-2xl bg-white p-5 shadow-sm sm:p-7">
+              <div className="text-center">
+                <p className="text-sm font-semibold uppercase tracking-wider text-[#1769E8]">
+                  Filtration Process
+                </p>
+
+                <h3 className="mt-2 text-xl font-bold text-[#0F2F6D] sm:text-2xl">
+                  Step-by-step filtration
+                </h3>
+              </div>
+
+              <div className="mt-8">
+                {filters.map((filter, index) => (
+                  <div key={`${filter.name}-${index}`}>
+                    <div className="flex items-start gap-4">
+                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0F2F6D] text-xs font-bold text-white">
+                        {String(index + 1).padStart(2, '0')}
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+                          <h4 className="font-semibold text-slate-900">
+                            {filter.name}
+                          </h4>
+
+                          <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-blue-50 px-2.5 py-1 text-xs font-medium text-[#1769E8]">
+                            <Filter size={12} />
+                            {filter.type}
+                          </span>
+                        </div>
+
+                        <p className="mt-2 text-sm leading-6 text-slate-500">
+                          {filter.purpose}
+                        </p>
+                      </div>
+                    </div>
+
+                    {index < filters.length - 1 && (
+                      <div className="flex h-10 items-center pl-5">
+                        <ArrowDown size={16} className="text-blue-300" />
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+
+              <div className="mt-7 rounded-xl bg-blue-50 p-4">
+                <p className="text-xs leading-5 text-slate-600">
+                  The number and type of filtration stages may vary depending on
+                  the product model.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
