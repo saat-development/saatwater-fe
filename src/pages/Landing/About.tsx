@@ -1,11 +1,11 @@
 import AboutHero from '../../components/about/AboutHero';
 import WhoWeAre from '../../components/about/WhoWeAre';
-import StoryAbout from '../../components/about/StoryAbout';
-import MissionVisionValues from '../../components/about/MissionVisionValues';
+import AboutPurpose from '../../components/about/AboutPurpose';
+import MissionVision from '../../components/about/MissionVision';
+import CoreValues from '../../components/about/CoreValues';
 import AboutSolution from '../../components/about/AboutSolution';
-import AboutTechnology from '../../components/about/AboutTechnology';
-import AboutCommitment from '../../components/about/AboutCommitment';
-import WhyChooseUs from '../../components/about/WhyChooseUs';
+import AboutGallery from '../../components/about/AboutGallery';
+import PartnersSection from '../../components/landing/PartnersSection';
 import AboutCTA from '../../components/about/AboutCTA';
 
 export default function About() {
@@ -13,12 +13,12 @@ export default function About() {
     <>
       <AboutHero />
       <WhoWeAre />
-      <StoryAbout />
-      <MissionVisionValues />
+      <AboutPurpose />
+      <MissionVision />
+      <CoreValues />
       <AboutSolution />
-      <AboutTechnology />
-      <AboutCommitment />
-      <WhyChooseUs />
+      <AboutGallery />
+      <PartnersSection />
       <AboutCTA />
     </>
   );

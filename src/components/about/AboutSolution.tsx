@@ -1,71 +1,69 @@
-import solutionFilter from '../../assets/images/about/solution-filter.png';
-import solutionVending from '../../assets/images/about/solution-vending.png';
-import solutionReplacement from '../../assets/images/about/solution-replacement.png';
-import solutionSmart from '../../assets/images/about/solution-smart.png';
+import { BriefcaseBusiness, Cpu, Handshake } from 'lucide-react';
 
 const solutions = [
   {
-    title: 'Home Water Filtration',
+    icon: Cpu,
+    title: 'Smart Technology',
     description:
-      'Clean and convenient water solutions for everyday household needs.',
-    image: solutionFilter,
+      'We combine automation and digital technology to create practical self-service solutions that simplify everyday services.',
   },
   {
-    title: 'Water Vending',
+    icon: BriefcaseBusiness,
+    title: 'Business Opportunities',
     description:
-      'Smart and reliable vending solutions for convenient access to water.',
-    image: solutionVending,
+      'Our solutions help businesses and local entrepreneurs improve operational efficiency and create new opportunities.',
   },
   {
-    title: 'Replacement Filters',
+    icon: Handshake,
+    title: 'Partnerships',
     description:
-      'Genuine filters and components designed to maintain system performance.',
-    image: solutionReplacement,
-  },
-  {
-    title: 'Smart Water Solutions',
-    description:
-      'Technology-enabled solutions for smarter water monitoring and management.',
-    image: solutionSmart,
+      'We work with partners to make smart, affordable, and sustainable solutions more accessible across different sectors.',
   },
 ];
 
 export default function AboutSolution() {
   return (
-    <section className="bg-white">
-      <div className="mx-auto max-w-7xl px-5 py-14 md:px-8 md:py-20 lg:px-8 lg:py-24">
-        <div className="text-center">
-          <span className="text-xs font-bold uppercase tracking-[0.15em] text-blue-700 md:text-sm">
-            Water Solutions for Every Need
+    <section className="bg-white py-16 md:py-20 lg:py-24">
+      <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-10">
+        <div className="max-w-3xl">
+          <span className="inline-flex rounded-full bg-[#EFF3FF] px-4 py-2 text-sm font-semibold text-[#0F2F6D]">
+            Our Solutions
           </span>
 
-          <h2 className="mt-2 text-2xl font-bold text-slate-900 md:text-3xl lg:text-4xl">
-            Our Solutions
+          <h2 className="mt-5 text-3xl font-bold leading-tight text-[#0F2F6D] md:text-4xl lg:text-5xl">
+            Technology Designed Around Real-World Needs
           </h2>
+
+          <p className="mt-4 text-base leading-7 text-slate-600 md:text-lg md:leading-8">
+            From self-service systems to digital and payment solutions, SAAT
+            focuses on making everyday services more convenient, accessible, and
+            efficient.
+          </p>
         </div>
 
-        <div className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-          {solutions.map((solution) => (
-            <div
-              key={solution.title}
-              className="overflow-hidden rounded-lg border border-slate-200 bg-white transition hover:-translate-y-1 hover:shadow-md"
-            >
-              <img
-                src={solution.image}
-                alt={solution.title}
-                className="h-40 w-full object-cover md:h-44 lg:h-48"
-              />
+        <div className="mt-12 grid gap-6 md:grid-cols-2 lg:mt-14 lg:grid-cols-3 lg:gap-7">
+          {solutions.map((solution) => {
+            const Icon = solution.icon;
 
-              <div className="p-4 md:p-5">
-                <h3 className="text-sm font-bold text-slate-900 md:text-base">
+            return (
+              <article
+                key={solution.title}
+                className="rounded-2xl border border-slate-100 bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md md:p-7 lg:p-8"
+              >
+                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#EFF3FF] text-[#1769E8]">
+                  <Icon className="h-6 w-6" />
+                </div>
+
+                <h3 className="mt-5 text-xl font-bold leading-7 text-[#0F2F6D]">
                   {solution.title}
                 </h3>
-                <p className="mt-2 text-xs leading-5 text-slate-500 md:text-sm md:leading-6">
+
+                <p className="mt-3 text-sm leading-7 text-slate-600 md:text-base md:leading-8">
                   {solution.description}
                 </p>
-              </div>
-            </div>
-          ))}
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>
