@@ -15,7 +15,7 @@ export default function AboutCTA() {
 
         <div className="mt-6 flex flex-col justify-center gap-3 md:mt-7 md:flex-row lg:mt-8">
           <Link
-            to="/marketplace"
+            to="/products"
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0F2F6D] transition-colors duration-200 hover:bg-blue-50 focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#1769E8]"
           >
             Explore Solutions

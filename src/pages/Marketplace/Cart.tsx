@@ -16,7 +16,7 @@ export default function Cart() {
         </p>
 
         <Link
-          to="/marketplace"
+          to="/products"
           className="mt-6 inline-flex items-center rounded-full bg-[#003178] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#002455]"
         >
           Continue shopping

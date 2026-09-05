@@ -15,7 +15,7 @@ export default function ContactCTA() {
 
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
-            to="/marketplace"
+            to="/products"
             className="rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0f2f6d] transition hover:bg-blue-50"
           >
             Explore SAAT Water

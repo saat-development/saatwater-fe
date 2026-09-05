@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { Globe, Search, X, ChevronDown } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ChevronDown, Globe, X } from 'lucide-react';
+
 import Navbar from './Navbar';
 import logo from '../../assets/images/Logo.png';
 
@@ -8,9 +10,22 @@ interface SidebarProps {
   onClose: () => void;
 }
 
+type Language = 'EN' | 'KH';
+
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
-  const [language, setLanguage] = useState('EN');
+  const [language, setLanguage] = useState<Language>('EN');
+
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
+
+  const handleClose = () => {
+    setIsLanguageOpen(false);
+    onClose();
+  };
+
+  const handleLanguageChange = (lang: Language) => {
+    setLanguage(lang);
+    setIsLanguageOpen(false);
+  };
 
   if (!isOpen) {
     return null;
@@ -19,83 +34,221 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   return (
     <>
       <div
-        className="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm lg:hidden"
-        onClick={onClose}
+        className="
+          fixed inset-0 z-[55]
+          bg-black/50
+          backdrop-blur-sm
+          md:hidden
+        "
+        onClick={handleClose}
+        aria-hidden="true"
       />
 
-      <div className="fixed top-0 left-0 z-50 h-full w-80 transform bg-white shadow-xl transition-transform duration-300 ease-in-out lg:hidden translate-x-0">
-        <div className="flex items-center justify-between border-b border-slate-200 p-4">
-          <img src={logo} alt="SAAT Water" className="h-10 w-10 object-cover" />
-          <button
-            onClick={onClose}
-            className="rounded-full p-2 hover:bg-slate-100"
-            aria-label="Close menu"
+      <aside
+        className="
+          fixed left-0 top-0 z-[60]
+          flex h-dvh flex-col
+          bg-white shadow-2xl
+          w-[80vw] max-w-[300px]
+          md:hidden
+        "
+        aria-label="Mobile navigation"
+      >
+        <div
+          className="
+            flex shrink-0 items-center justify-between
+            border-b border-slate-200
+            px-4 py-3
+            sm:px-5 sm:py-4
+          "
+        >
+          <Link
+            to="/"
+            onClick={handleClose}
+            className="
+              flex min-w-0 items-center
+              gap-2.5
+              sm:gap-3
+            "
           >
-            <X size={20} />
+            <img
+              src={logo}
+              alt="SAAT Water Logo"
+              className="
+                h-9 w-9 shrink-0
+                object-contain
+                sm:h-10 sm:w-10
+              "
+            />
+
+            <span
+              className="
+                truncate
+                text-2xl
+                font-semibold
+                tracking-tight
+                text-[#003178]
+                sm:text-2xl
+              "
+            >
+              SAAT Water
+            </span>
+          </Link>
+
+          <button
+            type="button"
+            onClick={handleClose}
+            aria-label="Close navigation menu"
+            className="
+              ml-3
+              inline-flex shrink-0
+              h-9 w-9
+              items-center justify-center
+              text-slate-600
+              transition-colors
+              duration-200
+              hover:text-[#003178]
+              focus:outline-none
+              focus:ring-2
+              focus:ring-[#003178]/20
+              sm:h-10
+              sm:w-10
+            "
+          >
+            <X size={21} strokeWidth={2} />
           </button>
         </div>
 
-        <div className="border-b border-slate-200 p-4">
-          <div className="relative">
-            <input
-              type="text"
-              placeholder="Search products..."
-              className="w-full rounded-full border border-slate-200 bg-slate-50 py-2.5 pl-4 pr-10 text-sm outline-none focus:border-[#003178]"
-            />
-            <Search
-              size={16}
-              className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-slate-400"
-            />
-          </div>
+        <div
+          className="
+            min-h-0
+            flex-1
+            overflow-y-auto
+          "
+        >
+          <nav
+            className="
+              px-4 py-4
+              sm:px-5 sm:py-5
+            "
+          >
+            <Navbar isMobile onItemClick={handleClose} />
+          </nav>
         </div>
 
-        <div className="p-4">
-          <Navbar isMobile onItemClick={onClose} />
-        </div>
-
-        <div className="absolute bottom-0 left-0 right-0 border-t border-slate-200 p-4">
+        <div
+          className="
+            shrink-0
+            border-t border-slate-200
+            bg-white
+            px-4 py-4
+            sm:px-5 sm:py-5
+          "
+        >
           <button
-            onClick={() => setIsLanguageOpen(!isLanguageOpen)}
-            className="flex w-full items-center justify-between rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-medium"
+            type="button"
+            onClick={() => setIsLanguageOpen((prev) => !prev)}
+            aria-expanded={isLanguageOpen}
+            aria-haspopup="listbox"
+            aria-label="Select language"
+            className="
+              flex w-full
+              items-center justify-between
+              rounded-lg
+              border border-slate-200
+              px-4 py-2.5
+              text-sm font-medium
+              text-slate-700
+              transition-all
+              duration-200
+              hover:border-[#003178]
+              hover:text-[#003178]
+              focus:outline-none
+              focus:ring-2
+              focus:ring-[#003178]/20
+              sm:py-3
+            "
           >
             <span className="flex items-center gap-2">
-              <Globe size={16} />
+              <Globe size={16} strokeWidth={2} />
+
               <span>{language}</span>
             </span>
+
             <ChevronDown
               size={16}
-              className={`transition-transform ${isLanguageOpen ? 'rotate-180' : ''}`}
+              strokeWidth={2}
+              className={`
+                transition-transform
+                duration-200
+                ${isLanguageOpen ? 'rotate-180' : ''}
+              `}
             />
           </button>
 
           {isLanguageOpen && (
-            <div className="mt-2 overflow-hidden rounded-lg border border-slate-200">
+            <div
+              className="
+                mt-2
+                overflow-hidden
+                rounded-lg
+                border border-slate-200
+                bg-white
+              "
+              role="listbox"
+              aria-label="Select language"
+            >
               <button
-                onClick={() => {
-                  setLanguage('EN');
-                  setIsLanguageOpen(false);
-                }}
-                className={`block w-full px-4 py-2.5 text-left text-sm transition hover:bg-[#003178] hover:text-white ${
-                  language === 'EN' ? 'bg-slate-100 font-semibold' : ''
-                }`}
+                type="button"
+                role="option"
+                aria-selected={language === 'EN'}
+                onClick={() => handleLanguageChange('EN')}
+                className={`
+                  block
+                  w-full
+                  px-4
+                  py-2.5
+                  text-left
+                  text-sm
+                  transition-colors
+                  duration-200
+                  ${
+                    language === 'EN'
+                      ? 'bg-slate-100 font-semibold text-[#003178]'
+                      : 'text-slate-700 hover:bg-[#003178] hover:text-white'
+                  }
+                `}
               >
                 English
               </button>
+
               <button
-                onClick={() => {
-                  setLanguage('KH');
-                  setIsLanguageOpen(false);
-                }}
-                className={`block w-full px-4 py-2.5 text-left text-sm transition hover:bg-[#003178] hover:text-white ${
-                  language === 'KH' ? 'bg-slate-100 font-semibold' : ''
-                }`}
+                type="button"
+                role="option"
+                aria-selected={language === 'KH'}
+                onClick={() => handleLanguageChange('KH')}
+                className={`
+                  block
+                  w-full
+                  px-4
+                  py-2.5
+                  text-left
+                  text-sm
+                  transition-colors
+                  duration-200
+                  ${
+                    language === 'KH'
+                      ? 'bg-slate-100 font-semibold text-[#003178]'
+                      : 'text-slate-700 hover:bg-[#003178] hover:text-white'
+                  }
+                `}
               >
                 Khmer
               </button>
             </div>
           )}
         </div>
-      </div>
+      </aside>
     </>
   );
 }

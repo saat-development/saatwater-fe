@@ -41,8 +41,8 @@ export default function ProductFilter({
 
           const href =
             category.key === 'all'
-              ? '/marketplace'
-              : `/marketplace?category=${category.key}`;
+              ? '/products'
+              : `/products?category=${category.key}`;
 
           return (
             <Link

@@ -105,7 +105,7 @@ export default function HeroSection() {
               className="mt-7 flex flex-col justify-center gap-3 sm:mt-8 sm:flex-row md:justify-start"
             >
               <Link
-                to="/marketplace"
+                to="/products"
                 className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#1769E8] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition duration-300 hover:bg-[#0F2F6D]"
               >
                 Explore Products

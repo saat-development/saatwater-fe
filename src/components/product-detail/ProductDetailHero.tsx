@@ -52,7 +52,7 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
 
     const search = params.toString();
 
-    navigate(`/marketplace${search ? `?${search}` : ''}#products`);
+    navigate(`/products${search ? `?${search}` : ''}#products`);
   };
 
   return (

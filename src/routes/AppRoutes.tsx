@@ -12,7 +12,7 @@ export default function AppRoutes() {
     <Routes>
       <Route path="/" element={<MainLayout />}>
         <Route index element={<Home />} />
-        <Route path="marketplace" element={<Marketplace />} />
+        <Route path="products" element={<Marketplace />} />
         <Route path="/products/:id" element={<ProductDetail />} />
         <Route path="cart" element={<Cart />} />
         <Route path="about" element={<About />} />

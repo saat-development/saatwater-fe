@@ -1,107 +1,806 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useMemo, useState } from 'react';
+
+import { Link, useLocation } from 'react-router-dom';
+
 import { ChevronDown, Globe, Menu, Search, ShoppingCart } from 'lucide-react';
+
+import { mockProducts } from '../../data/mockProducts';
+
 import logo from '../../assets/images/Logo.png';
+
 import Navbar from './Navbar';
 import Sidebar from './Sidebar';
+import ProductSearch from './ProductSearch';
+
+type Language = 'EN' | 'KH';
 
 export default function Header() {
-  const [language, setLanguage] = useState('EN');
+  const location = useLocation();
+
+  const [language, setLanguage] = useState<Language>('EN');
   const [openLanguage, setOpenLanguage] = useState(false);
+
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+
+  const [searchQuery, setSearchQuery] = useState('');
+
+  const isCartActive = location.pathname.startsWith('/cart');
+
+  const handleLanguageChange = (lang: Language) => {
+    setLanguage(lang);
+    setOpenLanguage(false);
+  };
+
+  const handleMenuOpen = () => {
+    setIsSidebarOpen(true);
+    setIsSearchOpen(false);
+    setOpenLanguage(false);
+  };
+
+  const handleMenuClose = () => {
+    setIsSidebarOpen(false);
+  };
+
+  const handleSearchOpen = () => {
+    setIsSearchOpen(true);
+    setIsSidebarOpen(false);
+    setOpenLanguage(false);
+  };
+
+  const handleSearchClose = () => {
+    setIsSearchOpen(false);
+  };
+
+  const handleDesktopSearchChange = (
+    event: React.ChangeEvent<HTMLInputElement>
+  ) => {
+    setSearchQuery(event.target.value);
+  };
+
+  const handleClearDesktopSearch = () => {
+    setSearchQuery('');
+  };
+
+  const handleDesktopProductClick = () => {
+    setSearchQuery('');
+  };
+
+  const resetSearch = () => {
+    setIsSearchOpen(false);
+    setSearchQuery('');
+  };
+
+  const desktopSearchResults = useMemo(() => {
+    const searchTerm = searchQuery.trim().toLowerCase();
+
+    if (!searchTerm) {
+      return [];
+    }
+
+    const categoryAliases: Record<string, string> = {
+      home: 'home-filter',
+      'home filter': 'home-filter',
+      'home filters': 'home-filter',
+
+      vending: 'water-vending',
+      'water vending': 'water-vending',
+      'water vending machine': 'water-vending',
+
+      replacement: 'replacement-filter',
+      'replacement filter': 'replacement-filter',
+      'replacement filters': 'replacement-filter',
+    };
+
+    const categoryMatch = categoryAliases[searchTerm];
+
+    if (categoryMatch) {
+      return mockProducts
+        .filter((product) => product.category === categoryMatch)
+        .slice(0, 5);
+    }
+
+    return mockProducts
+      .map((product) => {
+        const name = product.name.toLowerCase();
+
+        const category = product.category.toLowerCase().replace(/-/g, ' ');
+
+        const secondaryText = [
+          product.description,
+          ...product.features,
+          ...product.filters.flatMap((filter) => [
+            filter.name,
+            filter.type,
+            filter.purpose,
+            filter.stage ?? '',
+          ]),
+        ]
+          .join(' ')
+          .toLowerCase();
+
+        let score = 0;
+
+        if (name === searchTerm) {
+          score += 200;
+        }
+
+        if (name.includes(searchTerm)) {
+          score += 100;
+        }
+
+        if (category.includes(searchTerm)) {
+          score += 80;
+        }
+
+        if (secondaryText.includes(searchTerm)) {
+          score += 10;
+        }
+
+        return {
+          product,
+          score,
+        };
+      })
+      .filter((item) => item.score > 0)
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 5)
+      .map((item) => item.product);
+  }, [searchQuery]);
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-slate-200/80 bg-white/90 backdrop-blur">
-        <div className="mx-auto flex h-20 max-w-screen-2xl items-center gap-4 px-4 sm:px-6 lg:px-8">
-          <Link to="/" className="flex shrink-0 items-center gap-3">
+      <header
+        className="
+          sticky
+          top-0
+          z-40
+          w-full
+          border-b
+          border-slate-200/80
+          bg-white/90
+          backdrop-blur
+        "
+      >
+        <div
+          className="
+            mx-auto
+            flex
+            h-[72px]
+            max-w-screen-2xl
+            items-center
+            px-3
+            sm:px-5
+            md:px-6
+            lg:px-8
+          "
+        >
+          <button
+            type="button"
+            onClick={handleMenuOpen}
+            aria-label="Open navigation menu"
+            aria-expanded={isSidebarOpen}
+            className="
+              mr-2
+              inline-flex
+              h-10
+              w-10
+              shrink-0
+              items-center
+              justify-center
+              text-slate-700
+              transition-colors
+              duration-200
+              hover:text-[#003178]
+              focus:outline-none
+              md:hidden
+            "
+          >
+            <Menu size={22} strokeWidth={2} />
+          </button>
+
+          <Link
+            to="/"
+            onClick={() => {
+              setIsSidebarOpen(false);
+              resetSearch();
+            }}
+            className="
+              flex
+              min-w-0
+              shrink
+              items-center
+              gap-2
+              sm:gap-2.5
+              md:hidden
+            "
+          >
             <img
               src={logo}
               alt="SAAT Water Logo"
-              className="h-12 w-12 object-cover"
+              className="
+                h-9
+                w-9
+                shrink-0
+                object-contain
+                sm:h-10
+                sm:w-10
+              "
             />
-            <span className="flex flex-col leading-none">
-              <span className="text-2xl font-bold tracking-tight text-[#003178] sm:text-3xl">
-                SAAT Water
-              </span>
+
+            <span
+              className="
+                truncate
+                text-2xl
+                font-bold
+                tracking-tight
+                text-[#003178]
+                sm:text-2xl
+              "
+            >
+              SAAT Water
             </span>
           </Link>
 
-          <div className="hidden lg:block flex-1">
-            <Navbar />
+          <Link
+            to="/"
+            onClick={resetSearch}
+            className="
+              hidden
+              shrink-0
+              items-center
+              gap-2
+              md:flex
+              lg:gap-3
+            "
+          >
+            <img
+              src={logo}
+              alt="SAAT Water Logo"
+              className="
+                h-10
+                w-10
+                object-contain
+                lg:h-11
+                lg:w-11
+              "
+            />
+
+            <span
+              className="
+                text-2xl
+                font-bold
+                tracking-tight
+                text-[#003178]
+              "
+            >
+              SAAT Water
+            </span>
+          </Link>
+
+          <div
+            className="
+              ml-3
+              hidden
+              min-w-0
+              flex-1
+              md:block
+              lg:ml-7
+            "
+          >
+            <Navbar onItemClick={resetSearch} />
           </div>
 
-          <div className="ml-auto flex min-w-0 items-center gap-2 sm:gap-3">
-            <div className="relative hidden md:block w-44 lg:w-60">
-              <input
-                type="text"
-                placeholder="Search products..."
-                aria-label="Search products"
-                className="w-full rounded-full border border-slate-200 bg-slate-50 py-2.5 pl-5 pr-11 text-sm text-slate-700 outline-none transition focus:border-[#003178] focus:bg-white focus:ring-4 focus:ring-[#003178]/10"
-              />
-              <Search
-                size={18}
-                className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-slate-400"
-              />
-            </div>
-
-            <Link
-              to="/cart"
-              aria-label="Open cart"
-              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-[#003178] bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm transition sm:px-4 hover:border-[#003178]/30 hover:text-[#003178]"
+          <div
+            className="
+              ml-auto
+              flex
+              shrink-0
+              items-center
+              gap-1
+              sm:gap-2
+              lg:gap-3
+            "
+          >
+            <div
+              className="
+                relative
+                hidden
+                md:block
+              "
             >
-              <ShoppingCart size={18} />
-              <span className="hidden sm:inline">Cart</span>
-            </Link>
+              <div
+                className="
+                  group
+                  flex
+                  h-10
+                  w-[130px]
+                  items-center
+                  rounded-full
+                  border
+                  border-slate-200
+                  bg-white
+                  transition-all
+                  duration-200
+                  focus-within:border-[#003178]/40
+                  focus-within:ring-2
+                  focus-within:ring-[#003178]/10
+                  min-[900px]:w-[160px]
+                  lg:w-[190px]
+                  xl:w-[210px]
+                  2xl:w-[230px]
+                "
+              >
+                <Search
+                  size={17}
+                  strokeWidth={2}
+                  className="
+                    ml-2.5
+                    shrink-0
+                    text-slate-400
+                    transition-colors
+                    duration-200
+                    group-focus-within:text-[#003178]
+                    lg:ml-3
+                    lg:size-[18px]
+                  "
+                />
+
+                <input
+                  type="search"
+                  value={searchQuery}
+                  onChange={handleDesktopSearchChange}
+                  placeholder="Search..."
+                  aria-label="Search products"
+                  className="
+                    h-full
+                    min-w-0
+                    flex-1
+                    bg-transparent
+                    px-1.5
+                    text-xs
+                    text-slate-700
+                    placeholder:text-slate-400
+                    focus:outline-none
+                    lg:px-2.5
+                    lg:text-sm
+                    [&::-webkit-search-cancel-button]:appearance-none
+                    [&::-webkit-search-decoration]:appearance-none
+                  "
+                />
+
+                {searchQuery && (
+                  <button
+                    type="button"
+                    onClick={handleClearDesktopSearch}
+                    aria-label="Clear search"
+                    className="
+                      mr-1
+                      inline-flex
+                      h-7
+                      w-7
+                      shrink-0
+                      items-center
+                      justify-center
+                      rounded-md
+                      text-lg
+                      leading-none
+                      text-slate-400
+                      transition-colors
+                      hover:bg-slate-100
+                      hover:text-slate-700
+                      focus:outline-none
+                    "
+                  >
+                    ×
+                  </button>
+                )}
+              </div>
+
+              {searchQuery.trim() && (
+                <div
+                  className="
+                    absolute
+                    right-0
+                    top-12
+                    z-50
+                    w-[300px]
+                    overflow-hidden
+                    rounded-2xl
+                    border
+                    border-slate-200
+                    bg-white
+                    shadow-xl
+                    lg:w-[360px]
+                    xl:w-[400px]
+                  "
+                >
+                  {desktopSearchResults.length > 0 ? (
+                    <>
+                      <div
+                        className="
+                          border-b
+                          border-slate-100
+                          px-4
+                          py-3
+                        "
+                      >
+                        <p
+                          className="
+                            text-xs
+                            font-semibold
+                            uppercase
+                            tracking-wide
+                            text-slate-400
+                          "
+                        >
+                          Products
+                        </p>
+                      </div>
+
+                      <div
+                        className="
+                          max-h-[360px]
+                          overflow-y-auto
+                          p-2
+                        "
+                      >
+                        {desktopSearchResults.map((product) => (
+                          <Link
+                            key={product.id}
+                            to={`/products/${product.id}`}
+                            onClick={handleDesktopProductClick}
+                            className="
+                              group
+                              flex
+                              items-center
+                              gap-3
+                              rounded-xl
+                              px-3
+                              py-3
+                              transition-colors
+                              hover:bg-slate-50
+                            "
+                          >
+                            <div
+                              className="
+                                flex
+                                h-12
+                                w-12
+                                shrink-0
+                                items-center
+                                justify-center
+                                overflow-hidden
+                                rounded-lg
+                                bg-[#F7F9FC]
+                              "
+                            >
+                              <img
+                                src={product.image}
+                                alt={product.name}
+                                className="
+                                  h-full
+                                  w-full
+                                  object-contain
+                                  p-1
+                                "
+                              />
+                            </div>
+
+                            <div className="min-w-0 flex-1">
+                              <p
+                                className="
+                                  truncate
+                                  text-sm
+                                  font-semibold
+                                  text-slate-800
+                                "
+                              >
+                                {product.name}
+                              </p>
+
+                              <p
+                                className="
+                                  mt-1
+                                  truncate
+                                  text-xs
+                                  capitalize
+                                  text-slate-500
+                                "
+                              >
+                                {product.category.replace(/-/g, ' ')}
+                              </p>
+
+                              <p
+                                className="
+                                  mt-1
+                                  text-xs
+                                  font-semibold
+                                  text-[#003178]
+                                "
+                              >
+                                {product.price}
+                              </p>
+                            </div>
+
+                            <span
+                              className="
+                                shrink-0
+                                text-lg
+                                text-slate-300
+                                transition-colors
+                                group-hover:text-[#003178]
+                              "
+                            >
+                              →
+                            </span>
+                          </Link>
+                        ))}
+                      </div>
+
+                      <div
+                        className="
+                          border-t
+                          border-slate-100
+                          p-2
+                        "
+                      >
+                        <Link
+                          to="/products"
+                          onClick={handleDesktopProductClick}
+                          className="
+                            flex
+                            items-center
+                            justify-center
+                            rounded-lg
+                            px-3
+                            py-2.5
+                            text-sm
+                            font-semibold
+                            text-[#003178]
+                            transition-colors
+                            hover:bg-[#EFF0FF]
+                          "
+                        >
+                          View all products
+                        </Link>
+                      </div>
+                    </>
+                  ) : (
+                    <div
+                      className="
+                        px-5
+                        py-8
+                        text-center
+                      "
+                    >
+                      <Search
+                        size={22}
+                        strokeWidth={1.8}
+                        className="
+                          mx-auto
+                          text-slate-400
+                        "
+                      />
+
+                      <p
+                        className="
+                          mt-3
+                          text-sm
+                          font-semibold
+                          text-slate-700
+                        "
+                      >
+                        No products found
+                      </p>
+
+                      <p
+                        className="
+                          mt-1
+                          text-xs
+                          text-slate-500
+                        "
+                      >
+                        Try another product name or keyword.
+                      </p>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
 
             <button
               type="button"
-              onClick={() => setIsSidebarOpen(true)}
-              aria-label="Open navigation menu"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-[#003178] bg-white text-slate-700 shadow-sm transition hover:border-[#003178]/30 hover:text-[#003178] lg:hidden"
+              onClick={handleSearchOpen}
+              aria-label="Search products"
+              aria-expanded={isSearchOpen}
+              className={`
+                inline-flex
+                h-10
+                w-10
+                shrink-0
+                items-center
+                justify-center
+                transition-colors
+                duration-200
+                focus:outline-none
+                md:hidden
+                ${
+                  isSearchOpen
+                    ? 'text-[#003178]'
+                    : 'text-slate-700 hover:text-[#003178]'
+                }
+              `}
             >
-              <Menu size={20} />
+              <Search size={20} strokeWidth={2} />
             </button>
 
-            <div className="relative hidden lg:block">
+            <Link
+              to="/cart"
+              onClick={resetSearch}
+              aria-label="Open cart"
+              className={`
+                inline-flex
+                h-10
+                w-10
+                shrink-0
+                items-center
+                justify-center
+                transition-colors
+                duration-200
+                focus:outline-none
+                ${
+                  isCartActive
+                    ? 'text-[#003178]'
+                    : 'text-slate-700 hover:text-[#003178]'
+                }
+              `}
+            >
+              <ShoppingCart size={20} strokeWidth={2} />
+            </Link>
+
+            <div
+              className="
+                relative
+                hidden
+                md:block
+              "
+            >
               <button
                 type="button"
-                onClick={() => setOpenLanguage(!openLanguage)}
-                className="flex items-center gap-2 rounded-full border border-[#003178] bg-white px-3 py-2 text-sm font-semibold text-slate-700 shadow-sm transition hover:border-[#003178] hover:text-[#003178]"
+                onClick={() => {
+                  setOpenLanguage((prev) => !prev);
+                  setIsSearchOpen(false);
+                  setIsSidebarOpen(false);
+                }}
+                aria-expanded={openLanguage}
+                aria-haspopup="listbox"
+                aria-label="Select language"
+                className={`
+                  flex
+                  h-10
+                  items-center
+                  justify-between
+                  gap-2
+                  rounded-full
+                  border
+                  px-3
+                  text-sm
+                  font-medium
+                  transition-all
+                  duration-200
+                  focus:outline-none
+                  focus:ring-2
+                  focus:ring-[#003178]/20
+                  ${
+                    openLanguage
+                      ? 'border-[#003178] bg-[#EFF0FF] text-[#003178]'
+                      : 'border-slate-200 bg-white text-slate-700 hover:border-[#003178] hover:text-[#003178]'
+                  }
+                `}
               >
-                <Globe size={16} />
-                <span>{language}</span>
+                <span className="flex items-center gap-2">
+                  <Globe size={16} strokeWidth={2} />
+
+                  <span>{language}</span>
+                </span>
+
                 <ChevronDown
                   size={16}
-                  className={`transition-transform duration-200 ${
-                    openLanguage ? 'rotate-180' : ''
-                  }`}
+                  strokeWidth={2}
+                  className={`
+                    transition-transform
+                    duration-200
+                    ${openLanguage ? 'rotate-180' : ''}
+                  `}
                 />
               </button>
 
               {openLanguage && (
-                <div className="absolute right-0 mt-2 w-32 overflow-hidden rounded-xl border border-black bg-white shadow-xl">
+                <div
+                  className="
+                    absolute
+                    right-0
+                    mt-2
+                    w-32
+                    overflow-hidden
+                    rounded-2xl
+                    border
+                    border-slate-200
+                    bg-white
+                    shadow-xl
+                  "
+                  role="listbox"
+                  aria-label="Select language"
+                >
                   <button
-                    onClick={() => {
-                      setLanguage('EN');
-                      setOpenLanguage(false);
-                    }}
-                    className={`block w-full px-4 py-3 text-left text-sm transition hover:bg-[#003178] hover:text-white ${
-                      language === 'EN' ? 'bg-slate-100 font-semibold' : ''
-                    }`}
+                    type="button"
+                    role="option"
+                    aria-selected={language === 'EN'}
+                    onClick={() => handleLanguageChange('EN')}
+                    className={`
+                      flex
+                      w-full
+                      items-center
+                      justify-between
+                      px-4
+                      py-2.5
+                      text-left
+                      text-sm
+                      ${
+                        language === 'EN'
+                          ? 'bg-[#EFF0FF] font-semibold text-[#003178]'
+                          : 'bg-white text-slate-700'
+                      }
+                    `}
                   >
-                    English
+                    <span>English</span>
+
+                    {language === 'EN' && (
+                      <span
+                        className="
+                          font-semibold
+                          text-[#003178]
+                        "
+                      >
+                        ✓
+                      </span>
+                    )}
                   </button>
+
                   <button
-                    onClick={() => {
-                      setLanguage('KH');
-                      setOpenLanguage(false);
-                    }}
-                    className={`block w-full px-4 py-3 text-left text-sm transition hover:bg-[#003178] hover:text-white ${
-                      language === 'KH' ? 'bg-slate-100 font-semibold' : ''
-                    }`}
+                    type="button"
+                    role="option"
+                    aria-selected={language === 'KH'}
+                    onClick={() => handleLanguageChange('KH')}
+                    className={`
+                      flex
+                      w-full
+                      items-center
+                      justify-between
+                      px-4
+                      py-2.5
+                      text-left
+                      text-sm
+                      ${
+                        language === 'KH'
+                          ? 'bg-[#EFF0FF] font-semibold text-[#003178]'
+                          : 'bg-white text-slate-700'
+                      }
+                    `}
                   >
-                    Khmer
+                    <span>Khmer</span>
+
+                    {language === 'KH' && (
+                      <span
+                        className="
+                          font-semibold
+                          text-[#003178]
+                        "
+                      >
+                        ✓
+                      </span>
+                    )}
                   </button>
                 </div>
               )}
@@ -110,7 +809,14 @@ export default function Header() {
         </div>
       </header>
 
-      <Sidebar isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
+      <ProductSearch isOpen={isSearchOpen} onClose={handleSearchClose} />
+      <Sidebar
+        isOpen={isSidebarOpen}
+        onClose={() => {
+          handleMenuClose();
+          resetSearch();
+        }}
+      />
     </>
   );
 }

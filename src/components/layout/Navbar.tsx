@@ -2,8 +2,8 @@ import { Link, useLocation } from 'react-router-dom';
 
 const navItems = [
   { label: 'Home', path: '/' },
-  { label: 'Marketplace', path: '/marketplace' },
-  { label: 'About Us', path: '/about' },
+  { label: 'Our Product', path: '/products' },
+  { label: 'Who we are', path: '/about' },
   { label: 'Contact', path: '/contact' },
 ];
 
@@ -18,10 +18,21 @@ export default function Navbar({ isMobile = false, onItemClick }: NavbarProps) {
   const getActiveLabel = () => {
     const pathname = location.pathname;
 
-    if (pathname === '/') return 'Home';
-    if (pathname.startsWith('/marketplace')) return 'Marketplace';
-    if (pathname.startsWith('/about')) return 'About Us';
-    if (pathname.startsWith('/contact')) return 'Contact';
+    if (pathname === '/') {
+      return 'Home';
+    }
+
+    if (pathname.startsWith('/products')) {
+      return 'Our Product';
+    }
+
+    if (pathname.startsWith('/about')) {
+      return 'Who we are';
+    }
+
+    if (pathname.startsWith('/contact')) {
+      return 'Contact';
+    }
 
     return '';
   };
@@ -30,39 +41,81 @@ export default function Navbar({ isMobile = false, onItemClick }: NavbarProps) {
 
   if (isMobile) {
     return (
-      <nav className="flex flex-col space-y-4">
-        {navItems.map((item) => (
-          <Link
-            key={item.label}
-            to={item.path}
-            className={`text-xl font-medium transition-colors hover:text-[#003178] ${
-              activeNav === item.label ? 'text-[#003178]' : 'text-slate-700'
-            }`}
-            onClick={onItemClick}
-          >
-            {item.label}
-          </Link>
-        ))}
+      <nav className="flex flex-col gap-1">
+        {navItems.map((item) => {
+          const isActive = activeNav === item.label;
+
+          return (
+            <Link
+              key={item.label}
+              to={item.path}
+              onClick={onItemClick}
+              className={`
+                rounded-lg
+                px-3
+                py-2.5
+                text-base
+                font-medium
+                transition-colors
+                duration-200
+                ${
+                  isActive
+                    ? 'bg-[#EFF0FF] text-[#003178]'
+                    : 'text-slate-700 hover:bg-slate-50 hover:text-[#003178]'
+                }
+              `}
+            >
+              {item.label}
+            </Link>
+          );
+        })}
       </nav>
     );
   }
 
   return (
-    <nav className="hidden flex-1 items-center justify-center gap-8 text-base font-semibold xl:gap-10 lg:flex">
-      {navItems.map((item) => (
-        <Link
-          key={item.label}
-          to={item.path}
-          className={`whitespace-nowrap transition-colors hover:text-[#003178] ${
-            activeNav === item.label
-              ? 'border-b-2 border-[#003178] text-[#003178]'
-              : 'text-[#434652]'
-          }`}
-          onClick={onItemClick}
-        >
-          {item.label}
-        </Link>
-      ))}
+    <nav
+      className="
+        hidden
+        flex-1
+        items-center
+        justify-center
+        gap-3
+        text-sm
+        font-semibold
+        md:flex
+        min-[800px]:gap-4
+        min-[900px]:gap-5
+        lg:gap-7
+        xl:gap-9
+        xl:text-base
+      "
+    >
+      {navItems.map((item) => {
+        const isActive = activeNav === item.label;
+
+        return (
+          <Link
+            key={item.label}
+            to={item.path}
+            onClick={onItemClick}
+            className={`
+              whitespace-nowrap
+              border-b-2
+              py-1
+              transition-colors
+              duration-200
+              ${
+                isActive
+                  ? 'border-[#003178] text-[#003178]'
+                  : 'border-transparent text-[#434652] hover:border-transparent hover:text-[#003178]'
+              }
+            `}
+          >
+            {item.label}
+          </Link>
+        );
+      })}
     </nav>
   );
 }

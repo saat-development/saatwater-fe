@@ -29,7 +29,7 @@ export default function ProductDetail() {
           </p>
 
           <Link
-            to="/marketplace#products"
+            to="/products#products"
             className="mt-6 inline-flex rounded-xl bg-[#0F2F6D] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#123F82]"
           >
             Back to Products

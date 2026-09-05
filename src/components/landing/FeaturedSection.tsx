@@ -45,7 +45,7 @@ export default function FeaturedSection() {
             </div>
 
             <Link
-              to="/marketplace"
+              to="/products"
               className="group mt-7 inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-[#0F2F6D] transition-colors hover:text-[#1769E8] sm:mt-8 sm:gap-2 sm:text-base"
             >
               <span className="whitespace-nowrap">View All</span>
