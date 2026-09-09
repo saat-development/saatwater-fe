@@ -32,6 +32,10 @@ jobs:
 
       - name: Build application
         run: npm run build
+        env:
+          VITE_API_URL: https://api-v0.9-dev.saatwash.com/api/v1
+          VITE_LOCATIONS_API_URL: https://api-v0.9-dev.saatwash.com/api/v1
+          VITE_GOOGLE_MAPS_API_KEY: AIzaSyC_J8a0cFc0CgxRBLgB4rhPzglNG8Jnj-k
 
       - name: Deploy to Firebase Hosting
         uses: FirebaseExtended/action-hosting-deploy@v0
