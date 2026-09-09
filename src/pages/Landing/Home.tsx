@@ -7,6 +7,7 @@ import ImpactSection from '../../components/landing/ImpactSection';
 import TestimonialsSection from '../../components/landing/TestimonialsSection';
 import PartnersSection from '../../components/landing/PartnersSection';
 import FAQSection from '../../components/landing/FAQSection';
+import WaterVendingMap from '../../components/landing/WaterVendingMap/waterVendingMap';
 import CTASection from '../../components/landing/CTASection';
 
 export default function Home() {
@@ -21,6 +22,7 @@ export default function Home() {
       <TestimonialsSection />
       <PartnersSection />
       <FAQSection />
+      <WaterVendingMap />
       <CTASection />
     </>
   );

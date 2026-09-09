@@ -1,7 +1,10 @@
 import { useEffect } from 'react';
 import { BrowserRouter, useLocation } from 'react-router-dom';
+import { APIProvider } from '@vis.gl/react-google-maps';
 
 import AppRoutes from './routes/AppRoutes';
+
+const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
 function ScrollHandler() {
   const { pathname, hash } = useLocation();
@@ -34,10 +37,12 @@ function ScrollHandler() {
 
 function App() {
   return (
-    <BrowserRouter>
-      <ScrollHandler />
-      <AppRoutes />
-    </BrowserRouter>
+    <APIProvider apiKey={GOOGLE_MAPS_API_KEY}>
+      <BrowserRouter>
+        <ScrollHandler />
+        <AppRoutes />
+      </BrowserRouter>
+    </APIProvider>
   );
 }
 
