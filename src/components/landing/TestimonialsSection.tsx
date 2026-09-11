@@ -1,28 +1,13 @@
 import { motion } from 'framer-motion';
 import { Quote, Star } from 'lucide-react';
 
-const testimonials = [
-  {
-    name: 'Sokha Chan',
-    role: 'Home Customer',
-    message:
-      'The water solution is convenient and easy to use. It has made getting clean drinking water much easier for our family.',
-  },
-  {
-    name: 'Dara Lim',
-    role: 'Business Owner',
-    message:
-      'SAAT Water provides a practical solution for our business. The system is reliable and the water quality is excellent.',
-  },
-  {
-    name: 'Sopheak Kim',
-    role: 'Community Partner',
-    message:
-      'We appreciate the focus on affordable and sustainable access to clean water. The solution has been valuable for our community.',
-  },
-];
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function TestimonialsSection() {
+  const { t } = useLanguage();
+
+  const testimonials = t.home.testimonialsSection.testimonials;
+
   return (
     <section className="relative overflow-hidden bg-slate-50 py-14 sm:py-16 md:py-20 lg:py-24">
       <div className="pointer-events-none absolute -left-40 top-0 h-80 w-80 rounded-full bg-blue-100/50 blur-3xl" />
@@ -38,17 +23,18 @@ export default function TestimonialsSection() {
           className="mx-auto max-w-2xl text-center"
         >
           <span className="inline-flex rounded-full border border-blue-100 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#0F2F6D]">
-            Customer Testimonials
+            {t.home.testimonialsSection.badge}
           </span>
 
           <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Trusted by People
-            <span className="block text-[#1769E8]">Who Use Our Solutions</span>
+            {t.home.testimonialsSection.title}
+            <span className="block text-[#1769E8]">
+              {t.home.testimonialsSection.title2}
+            </span>
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-            Hear from customers and partners who experience the difference SAAT
-            Water solutions can make.
+            {t.home.testimonialsSection.description}
           </p>
         </motion.div>
 
@@ -69,7 +55,10 @@ export default function TestimonialsSection() {
                 <Quote className="h-5 w-5 text-[#1769E8]" />
               </div>
 
-              <div className="mt-4 flex gap-1" aria-label="5 out of 5 stars">
+              <div
+                className="mt-4 flex gap-1"
+                aria-label={t.home.testimonialsSection.fiveStars}
+              >
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star
                     key={star}

@@ -5,53 +5,52 @@ import {
   TrendingUp,
 } from 'lucide-react';
 
-const values = [
-  {
-    letter: 'S',
-    title: 'Smart Innovation',
-    description:
-      'We use technology and automation to make our solutions smarter, faster, simpler, and more efficient.',
-    icon: Lightbulb,
-  },
-  {
-    letter: 'A',
-    title: 'Accessibility',
-    description:
-      'We provide affordable and practical products and services accessible to everyone.',
-    icon: Accessibility,
-  },
-  {
-    letter: 'A',
-    title: 'Advancement & Empowerment',
-    description:
-      'We create opportunities through entrepreneurship, franchises, and partnerships to help people build sustainable income and businesses.',
-    icon: TrendingUp,
-  },
-  {
-    letter: 'T',
-    title: 'Trust, Transparency & Sustainability',
-    description:
-      'We operate transparently and responsibly while reducing plastic, energy use, and operating costs for a sustainable future.',
-    icon: ShieldCheck,
-  },
-];
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function CoreValues() {
+  const { t } = useLanguage();
+
+  const values = [
+    {
+      letter: t.coreValues.smartInnovation.letter,
+      title: t.coreValues.smartInnovation.title,
+      description: t.coreValues.smartInnovation.description,
+      icon: Lightbulb,
+    },
+    {
+      letter: t.coreValues.accessibility.letter,
+      title: t.coreValues.accessibility.title,
+      description: t.coreValues.accessibility.description,
+      icon: Accessibility,
+    },
+    {
+      letter: t.coreValues.advancementEmpowerment.letter,
+      title: t.coreValues.advancementEmpowerment.title,
+      description: t.coreValues.advancementEmpowerment.description,
+      icon: TrendingUp,
+    },
+    {
+      letter: t.coreValues.trustTransparencySustainability.letter,
+      title: t.coreValues.trustTransparencySustainability.title,
+      description: t.coreValues.trustTransparencySustainability.description,
+      icon: ShieldCheck,
+    },
+  ];
+
   return (
     <section className="bg-[#F7F9FF] py-16 md:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-10">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#0F2F6D] shadow-sm">
-            Our Core Values
+            {t.coreValues.badge}
           </span>
 
           <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#0F2F6D] md:text-4xl lg:text-5xl">
-            The Values Behind SAAT
+            {t.coreValues.title}
           </h2>
 
           <p className="mt-4 text-sm leading-7 text-slate-600 md:text-base md:leading-8">
-            Our core values guide how we innovate, serve our customers, create
-            opportunities, and build a more sustainable future.
+            {t.coreValues.description}
           </p>
         </div>
 

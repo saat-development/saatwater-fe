@@ -1,43 +1,42 @@
 import { BriefcaseBusiness, Cpu, Handshake } from 'lucide-react';
 
-const solutions = [
-  {
-    icon: Cpu,
-    title: 'Smart Technology',
-    description:
-      'We combine automation and digital technology to create practical self-service solutions that simplify everyday services.',
-  },
-  {
-    icon: BriefcaseBusiness,
-    title: 'Business Opportunities',
-    description:
-      'Our solutions help businesses and local entrepreneurs improve operational efficiency and create new opportunities.',
-  },
-  {
-    icon: Handshake,
-    title: 'Partnerships',
-    description:
-      'We work with partners to make smart, affordable, and sustainable solutions more accessible across different sectors.',
-  },
-];
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function AboutSolution() {
+  const { t } = useLanguage();
+
+  const solutions = [
+    {
+      icon: Cpu,
+      title: t.aboutSolution.smartTechnology.title,
+      description: t.aboutSolution.smartTechnology.description,
+    },
+    {
+      icon: BriefcaseBusiness,
+      title: t.aboutSolution.businessOpportunities.title,
+      description: t.aboutSolution.businessOpportunities.description,
+    },
+    {
+      icon: Handshake,
+      title: t.aboutSolution.partnerships.title,
+      description: t.aboutSolution.partnerships.description,
+    },
+  ];
+
   return (
     <section id="our-solutions" className="bg-white py-16 md:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-10">
         <div className="max-w-3xl">
           <span className="inline-flex rounded-full bg-[#EFF3FF] px-4 py-2 text-sm font-semibold text-[#0F2F6D]">
-            Our Solutions
+            {t.aboutSolution.badge}
           </span>
 
           <h2 className="mt-5 text-3xl font-bold leading-tight text-[#0F2F6D] md:text-4xl lg:text-5xl">
-            Technology Designed Around Real-World Needs
+            {t.aboutSolution.title}
           </h2>
 
           <p className="mt-4 text-base leading-7 text-slate-600 md:text-lg md:leading-8">
-            From self-service systems to digital and payment solutions, SAAT
-            focuses on making everyday services more convenient, accessible, and
-            efficient.
+            {t.aboutSolution.description}
           </p>
         </div>
 

@@ -1,31 +1,32 @@
 import { motion } from 'framer-motion';
 import { Droplets, Leaf, Recycle } from 'lucide-react';
 
-const impactStats = [
-  {
-    value: '100%',
-    label: 'Positive Environmental Impact',
-    description:
-      'Reduces single-use plastic bottle consumption through a refillable water system.',
-    icon: Leaf,
-  },
-  {
-    value: '3,000+',
-    label: 'Water Kiosks',
-    description:
-      'Active automated water dispensing stations providing daily service.',
-    icon: Droplets,
-  },
-  {
-    value: '50% – 70%',
-    label: 'Cost Savings',
-    description:
-      'Reduces expenses on bottled water to an affordable rate for local communities.',
-    icon: Recycle,
-  },
-];
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function ImpactSection() {
+  const { t } = useLanguage();
+
+  const impactStats = [
+    {
+      value: '100%',
+      label: t.home.impactSection.positiveImpact,
+      description: t.home.impactSection.positiveImpactDescription,
+      icon: Leaf,
+    },
+    {
+      value: '3,000+',
+      label: t.home.impactSection.waterKiosks,
+      description: t.home.impactSection.waterKiosksDescription,
+      icon: Droplets,
+    },
+    {
+      value: '50% – 70%',
+      label: t.home.impactSection.costSavings,
+      description: t.home.impactSection.costSavingsDescription,
+      icon: Recycle,
+    },
+  ];
+
   return (
     <section className="relative overflow-hidden bg-[#123F82] py-14 sm:py-16 md:py-20 lg:py-24">
       <div className="pointer-events-none absolute -right-40 -top-40 h-80 w-80 rounded-full bg-blue-300/25 blur-3xl sm:h-96 sm:w-96" />
@@ -43,18 +44,19 @@ export default function ImpactSection() {
           className="mx-auto max-w-3xl text-center"
         >
           <span className="inline-flex rounded-full border border-blue-200/30 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-blue-50">
-            Contributions to the Sustainable Development Goals
+            {t.home.impactSection.badge}
           </span>
 
           <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-            Making a Difference
-            <span className="block text-blue-200">Through Better Water</span>
+            {t.home.impactSection.title}
+
+            <span className="block text-blue-200">
+              {t.home.impactSection.title2}
+            </span>
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-blue-50/80 sm:text-base sm:leading-7">
-            Our water solutions help expand access to clean water across
-            Cambodia while supporting affordability, sustainability, and reduced
-            plastic waste.
+            {t.home.impactSection.description}
           </p>
         </motion.div>
 
@@ -66,17 +68,23 @@ export default function ImpactSection() {
           className="mx-auto mt-8 max-w-3xl text-center sm:mt-10"
         >
           <p className="text-sm leading-6 text-blue-50/80 sm:text-base sm:leading-7">
-            Our vending machines cover rural Cambodia and support
+            {t.home.impactSection.coverage}
+
             <span className="font-semibold text-white">
               {' '}
-              3,000+ water kiosks{' '}
+              {t.home.impactSection.kiosks}{' '}
             </span>
-            across
+
+            {t.home.impactSection.provinces && (
+              <>{t.home.impactSection.provinces}</>
+            )}
+
             <span className="font-semibold text-white">
               {' '}
-              24 provinces and cities{' '}
+              {t.home.impactSection.provinces}{' '}
             </span>
-            throughout the country.
+
+            {t.home.impactSection.country}
           </p>
         </motion.div>
 
@@ -124,9 +132,7 @@ export default function ImpactSection() {
           className="mx-auto mt-10 max-w-3xl text-center sm:mt-12"
         >
           <p className="text-sm leading-6 text-blue-50/80 sm:text-base sm:leading-7">
-            By making clean water more accessible and affordable, we help
-            communities reduce plastic waste and build a more sustainable
-            future.
+            {t.home.impactSection.closing}
           </p>
         </motion.div>
       </div>

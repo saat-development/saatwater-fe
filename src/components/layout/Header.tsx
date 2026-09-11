@@ -1,33 +1,27 @@
 import { useMemo, useState } from 'react';
-
 import { Link, useLocation } from 'react-router-dom';
-
 import { ChevronDown, Globe, Menu, Search, ShoppingCart } from 'lucide-react';
 
 import { mockProducts } from '../../data/mockProducts';
-
 import logo from '../../assets/images/Logo.png';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 import Navbar from './Navbar';
 import Sidebar from './Sidebar';
 import ProductSearch from './ProductSearch';
 
-type Language = 'EN' | 'KH';
-
 export default function Header() {
   const location = useLocation();
+  const { language, setLanguage, t } = useLanguage();
 
-  const [language, setLanguage] = useState<Language>('EN');
   const [openLanguage, setOpenLanguage] = useState(false);
-
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
-
   const [searchQuery, setSearchQuery] = useState('');
 
   const isCartActive = location.pathname.startsWith('/cart');
 
-  const handleLanguageChange = (lang: Language) => {
+  const handleLanguageChange = (lang: 'EN' | 'KM') => {
     setLanguage(lang);
     setOpenLanguage(false);
   };
@@ -102,18 +96,19 @@ export default function Header() {
 
     return mockProducts
       .map((product) => {
-        const name = product.name.toLowerCase();
+        const content = t.products[product.translationKey];
+
+        const name = content.name.toLowerCase();
 
         const category = product.category.toLowerCase().replace(/-/g, ' ');
 
         const secondaryText = [
-          product.description,
-          ...product.features,
-          ...product.filters.flatMap((filter) => [
+          content.description,
+          ...content.features,
+          ...content.filters.flatMap((filter) => [
             filter.name,
             filter.type,
             filter.purpose,
-            filter.stage ?? '',
           ]),
         ]
           .join(' ')
@@ -146,7 +141,7 @@ export default function Header() {
       .sort((a, b) => b.score - a.score)
       .slice(0, 5)
       .map((item) => item.product);
-  }, [searchQuery]);
+  }, [searchQuery, t]);
 
   return (
     <>
@@ -178,7 +173,7 @@ export default function Header() {
           <button
             type="button"
             onClick={handleMenuOpen}
-            aria-label="Open navigation menu"
+            aria-label={t.accessibility.openMenu}
             aria-expanded={isSidebarOpen}
             className="
               mr-2
@@ -350,8 +345,8 @@ export default function Header() {
                   type="search"
                   value={searchQuery}
                   onChange={handleDesktopSearchChange}
-                  placeholder="Search..."
-                  aria-label="Search products"
+                  placeholder={t.search.placeholder}
+                  aria-label={t.search.ariaLabel}
                   className="
                     h-full
                     min-w-0
@@ -373,7 +368,7 @@ export default function Header() {
                   <button
                     type="button"
                     onClick={handleClearDesktopSearch}
-                    aria-label="Clear search"
+                    aria-label={t.accessibility.clearSearch}
                     className="
                       mr-1
                       inline-flex
@@ -434,7 +429,7 @@ export default function Header() {
                             text-slate-400
                           "
                         >
-                          Products
+                          {t.search.products}
                         </p>
                       </div>
 
@@ -445,97 +440,101 @@ export default function Header() {
                           p-2
                         "
                       >
-                        {desktopSearchResults.map((product) => (
-                          <Link
-                            key={product.id}
-                            to={`/products/${product.id}`}
-                            onClick={handleDesktopProductClick}
-                            className="
-                              group
-                              flex
-                              items-center
-                              gap-3
-                              rounded-xl
-                              px-3
-                              py-3
-                              transition-colors
-                              hover:bg-slate-50
-                            "
-                          >
-                            <div
+                        {desktopSearchResults.map((product) => {
+                          const content = t.products[product.translationKey];
+
+                          return (
+                            <Link
+                              key={product.id}
+                              to={`/products/${product.id}`}
+                              onClick={handleDesktopProductClick}
                               className="
+                                group
                                 flex
-                                h-12
-                                w-12
-                                shrink-0
                                 items-center
-                                justify-center
-                                overflow-hidden
-                                rounded-lg
-                                bg-[#F7F9FC]
-                              "
-                            >
-                              <img
-                                src={product.image}
-                                alt={product.name}
-                                className="
-                                  h-full
-                                  w-full
-                                  object-contain
-                                  p-1
-                                "
-                              />
-                            </div>
-
-                            <div className="min-w-0 flex-1">
-                              <p
-                                className="
-                                  truncate
-                                  text-sm
-                                  font-semibold
-                                  text-slate-800
-                                "
-                              >
-                                {product.name}
-                              </p>
-
-                              <p
-                                className="
-                                  mt-1
-                                  truncate
-                                  text-xs
-                                  capitalize
-                                  text-slate-500
-                                "
-                              >
-                                {product.category.replace(/-/g, ' ')}
-                              </p>
-
-                              <p
-                                className="
-                                  mt-1
-                                  text-xs
-                                  font-semibold
-                                  text-[#003178]
-                                "
-                              >
-                                {product.price}
-                              </p>
-                            </div>
-
-                            <span
-                              className="
-                                shrink-0
-                                text-lg
-                                text-slate-300
+                                gap-3
+                                rounded-xl
+                                px-3
+                                py-3
                                 transition-colors
-                                group-hover:text-[#003178]
+                                hover:bg-slate-50
                               "
                             >
-                              →
-                            </span>
-                          </Link>
-                        ))}
+                              <div
+                                className="
+                                  flex
+                                  h-12
+                                  w-12
+                                  shrink-0
+                                  items-center
+                                  justify-center
+                                  overflow-hidden
+                                  rounded-lg
+                                  bg-[#F7F9FC]
+                                "
+                              >
+                                <img
+                                  src={product.image}
+                                  alt={content.name}
+                                  className="
+                                    h-full
+                                    w-full
+                                    object-contain
+                                    p-1
+                                  "
+                                />
+                              </div>
+
+                              <div className="min-w-0 flex-1">
+                                <p
+                                  className="
+                                    truncate
+                                    text-sm
+                                    font-semibold
+                                    text-slate-800
+                                  "
+                                >
+                                  {content.name}
+                                </p>
+
+                                <p
+                                  className="
+                                    mt-1
+                                    truncate
+                                    text-xs
+                                    capitalize
+                                    text-slate-500
+                                  "
+                                >
+                                  {product.category.replace(/-/g, ' ')}
+                                </p>
+
+                                <p
+                                  className="
+                                    mt-1
+                                    text-xs
+                                    font-semibold
+                                    text-[#003178]
+                                  "
+                                >
+                                  {product.price}
+                                </p>
+                              </div>
+
+                              <span
+                                className="
+                                  shrink-0
+                                  text-lg
+                                  text-slate-300
+                                  transition-colors
+                                  group-hover:text-[#003178]
+                                "
+                              >
+                                →
+                              </span>
+                            </Link>
+                          );
+                        })}
                       </div>
 
                       <div
@@ -562,7 +561,7 @@ export default function Header() {
                             hover:bg-[#EFF0FF]
                           "
                         >
-                          View all products
+                          {t.search.viewAll}
                         </Link>
                       </div>
                     </>
@@ -591,7 +590,7 @@ export default function Header() {
                           text-slate-700
                         "
                       >
-                        No products found
+                        {t.search.noResults}
                       </p>
 
                       <p
@@ -601,7 +600,7 @@ export default function Header() {
                           text-slate-500
                         "
                       >
-                        Try another product name or keyword.
+                        {t.search.noResultsDescription}
                       </p>
                     </div>
                   )}
@@ -612,7 +611,7 @@ export default function Header() {
             <button
               type="button"
               onClick={handleSearchOpen}
-              aria-label="Search products"
+              aria-label={t.accessibility.searchProducts}
               aria-expanded={isSearchOpen}
               className={`
                 inline-flex
@@ -638,7 +637,7 @@ export default function Header() {
             <Link
               to="/cart"
               onClick={resetSearch}
-              aria-label="Open cart"
+              aria-label={t.accessibility.openCart}
               className={`
                 inline-flex
                 h-10
@@ -675,7 +674,7 @@ export default function Header() {
                 }}
                 aria-expanded={openLanguage}
                 aria-haspopup="listbox"
-                aria-label="Select language"
+                aria-label={t.accessibility.selectLanguage}
                 className={`
                   flex
                   h-10
@@ -702,7 +701,7 @@ export default function Header() {
                 <span className="flex items-center gap-2">
                   <Globe size={16} strokeWidth={2} />
 
-                  <span>{language}</span>
+                  <span>{language === 'KM' ? 'ខ្មែរ' : 'EN'}</span>
                 </span>
 
                 <ChevronDown
@@ -731,7 +730,7 @@ export default function Header() {
                     shadow-xl
                   "
                   role="listbox"
-                  aria-label="Select language"
+                  aria-label={t.accessibility.selectLanguage}
                 >
                   <button
                     type="button"
@@ -754,7 +753,7 @@ export default function Header() {
                       }
                     `}
                   >
-                    <span>English</span>
+                    <span>{t.common.english}</span>
 
                     {language === 'EN' && (
                       <span
@@ -771,8 +770,8 @@ export default function Header() {
                   <button
                     type="button"
                     role="option"
-                    aria-selected={language === 'KH'}
-                    onClick={() => handleLanguageChange('KH')}
+                    aria-selected={language === 'KM'}
+                    onClick={() => handleLanguageChange('KM')}
                     className={`
                       flex
                       w-full
@@ -783,15 +782,15 @@ export default function Header() {
                       text-left
                       text-sm
                       ${
-                        language === 'KH'
+                        language === 'KM'
                           ? 'bg-[#EFF0FF] font-semibold text-[#003178]'
                           : 'bg-white text-slate-700'
                       }
                     `}
                   >
-                    <span>Khmer</span>
+                    <span>{t.common.khmer}</span>
 
-                    {language === 'KH' && (
+                    {language === 'KM' && (
                       <span
                         className="
                           font-semibold
@@ -810,6 +809,7 @@ export default function Header() {
       </header>
 
       <ProductSearch isOpen={isSearchOpen} onClose={handleSearchClose} />
+
       <Sidebar
         isOpen={isSidebarOpen}
         onClose={() => {

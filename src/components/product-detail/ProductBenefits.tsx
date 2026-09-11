@@ -1,6 +1,6 @@
 import { Droplets, Gauge, Leaf, Settings } from 'lucide-react';
-
 import type { Product } from '../../data/mockProducts';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 interface ProductBenefitsProps {
   product: Product;
@@ -9,7 +9,10 @@ interface ProductBenefitsProps {
 const icons = [Droplets, Gauge, Settings, Leaf];
 
 export default function ProductBenefits({ product }: ProductBenefitsProps) {
-  const benefits = product.benefits ?? [];
+  const { t } = useLanguage();
+
+  const content = t.products[product.translationKey];
+  const benefits = content.benefits ?? [];
 
   if (benefits.length === 0) {
     return null;
@@ -25,15 +28,15 @@ export default function ProductBenefits({ product }: ProductBenefitsProps) {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-3xl text-center">
           <p className="text-sm font-semibold uppercase tracking-wider text-[#1769E8]">
-            Product Benefits
+            {t.productBenefits.badge}
           </p>
 
           <h2 className="mt-2 text-2xl font-bold text-[#0F2F6D] sm:text-3xl lg:text-4xl">
-            Benefits of {product.name}
+            {t.productBenefits.title} {content.name}
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-slate-500 sm:text-base">
-            Discover the key benefits and advantages of this water solution.
+            {t.productBenefits.description}
           </p>
         </div>
 

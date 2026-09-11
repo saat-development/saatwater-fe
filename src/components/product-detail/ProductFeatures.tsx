@@ -1,13 +1,18 @@
 import { Check } from 'lucide-react';
-
 import type { Product } from '../../data/mockProducts';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 interface ProductFeaturesProps {
   product: Product;
 }
 
 export default function ProductFeatures({ product }: ProductFeaturesProps) {
-  if (!product.features || product.features.length === 0) {
+  const { t } = useLanguage();
+
+  const content = t.products[product.translationKey];
+  const features = content.features ?? [];
+
+  if (features.length === 0) {
     return null;
   }
 
@@ -17,21 +22,20 @@ export default function ProductFeatures({ product }: ProductFeaturesProps) {
         <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
           <div>
             <p className="text-sm font-semibold uppercase tracking-wider text-[#1769E8]">
-              Features
+              {t.productDetailHero.features}
             </p>
 
             <h2 className="mt-2 text-2xl font-bold text-[#0F2F6D] sm:text-3xl lg:text-4xl">
-              Designed around your water needs
+              {t.productFeatures.title}
             </h2>
 
             <p className="mt-4 text-sm leading-7 text-slate-600 sm:text-base">
-              Explore the key features of {product.name} and discover how it is
-              designed to support your water purification needs.
+              {t.productFeatures.description.replace('{product}', content.name)}
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-            {product.features.map((feature) => (
+            {features.map((feature) => (
               <div
                 key={feature}
                 className="flex items-start gap-3 rounded-xl bg-white p-5 shadow-sm transition duration-300 hover:-translate-y-0.5 hover:shadow-md"

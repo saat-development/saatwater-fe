@@ -1,10 +1,14 @@
 import { APIProvider } from '@vis.gl/react-google-maps';
 
+import { useLanguage } from '../../../contexts/LanguageContext';
+
 import WaterVendingMapContent from './WaterVendingMapContent';
 
 const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
 export default function WaterVendingMap() {
+  const { t } = useLanguage();
+
   if (!GOOGLE_MAPS_API_KEY) {
     return (
       <section className="bg-slate-50">
@@ -32,7 +36,7 @@ export default function WaterVendingMap() {
                 lg:text-sm
               "
             >
-              Find a Location
+              {t.waterVendingMap.findLocation}
             </p>
 
             <h2
@@ -46,9 +50,9 @@ export default function WaterVendingMap() {
                 lg:text-4xl
               "
             >
-              Find a SAAT Water
+              {t.waterVendingMap.title}
               <br className="md:hidden" />
-              Vending Location
+              {t.waterVendingMap.title2}
             </h2>
 
             <p
@@ -65,8 +69,7 @@ export default function WaterVendingMap() {
                 lg:leading-7
               "
             >
-              Find a SAAT Water vending machine near you and get clean,
-              affordable water whenever you need it.
+              {t.waterVendingMap.description}
             </p>
           </div>
 
@@ -134,7 +137,7 @@ export default function WaterVendingMap() {
                   md:text-lg
                 "
               >
-                Map unavailable
+                {t.waterVendingMap.mapUnavailable}
               </h3>
 
               <p
@@ -147,7 +150,7 @@ export default function WaterVendingMap() {
                   md:leading-6
                 "
               >
-                Google Maps is not configured for this deployment.
+                {t.waterVendingMap.mapNotConfigured}
               </p>
             </div>
           </div>
@@ -190,7 +193,7 @@ export default function WaterVendingMap() {
                 lg:text-sm
               "
             >
-              Find a Location
+              {t.waterVendingMap.findLocation}
             </p>
 
             <h2
@@ -204,9 +207,9 @@ export default function WaterVendingMap() {
                 lg:text-4xl
               "
             >
-              Find a SAAT Water
+              {t.waterVendingMap.title}
               <br className="md:hidden" />
-              Vending Location
+              {t.waterVendingMap.title2}
             </h2>
 
             <p
@@ -223,8 +226,7 @@ export default function WaterVendingMap() {
                 lg:leading-7
               "
             >
-              Find a SAAT Water vending machine near you and get clean,
-              affordable water whenever you need it.
+              {t.waterVendingMap.description}
             </p>
           </div>
 

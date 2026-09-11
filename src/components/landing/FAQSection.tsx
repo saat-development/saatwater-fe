@@ -3,35 +3,11 @@ import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-const faqs = [
-  {
-    question: 'What water solutions does SAAT Water provide?',
-    answer:
-      'SAAT Water provides smart water solutions including water vending machines, household water purification systems, dispensers, and replacement filters for homes, businesses, and communities.',
-  },
-  {
-    question: 'Are SAAT Water solutions suitable for homes?',
-    answer:
-      'Yes. We provide compact and convenient water purification and dispensing solutions designed for household use, alongside solutions for businesses and larger facilities.',
-  },
-  {
-    question: 'How do I choose the right water solution?',
-    answer:
-      'The right solution depends on your water needs, location, usage, and capacity requirements. You can explore our products or contact our team for guidance.',
-  },
-  {
-    question: 'Where can I get SAAT Water products?',
-    answer:
-      'You can explore our available products through the SAAT Water marketplace. For specific product availability or business solutions, please contact our team.',
-  },
-  {
-    question: 'How can I contact SAAT Water?',
-    answer:
-      'You can contact our team through the Contact page. We are happy to answer questions about products, water solutions, partnerships, and other inquiries.',
-  },
-];
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function FAQSection() {
+  const { t } = useLanguage();
+
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
   const toggleFAQ = (index: number) => {
@@ -53,22 +29,24 @@ export default function FAQSection() {
           className="mx-auto max-w-2xl text-center"
         >
           <span className="inline-flex rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#0F2F6D]">
-            FAQ
+            {t.home.faqSection.badge}
           </span>
 
           <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Frequently Asked
-            <span className="block text-[#1769E8]">Questions</span>
+            {t.home.faqSection.title}
+
+            <span className="block text-[#1769E8]">
+              {t.home.faqSection.title2}
+            </span>
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-            Find quick answers about our products, water solutions, and how SAAT
-            Water can help.
+            {t.home.faqSection.description}
           </p>
         </motion.div>
 
         <div className="mt-10 space-y-3 sm:mt-12">
-          {faqs.map((faq, index) => {
+          {t.home.faqSection.questions.map((faq, index) => {
             const isOpen = openIndex === index;
 
             return (
@@ -146,14 +124,15 @@ export default function FAQSection() {
         >
           <div className="flex items-center gap-2 text-sm text-slate-500">
             <MessageCircle className="h-4 w-4 text-[#1769E8]" />
-            Still have questions?
+
+            {t.home.faqSection.stillHaveQuestions}
           </div>
 
           <Link
             to="/contact"
             className="text-sm font-semibold text-[#1769E8] transition hover:text-[#0F2F6D]"
           >
-            Talk to our team →
+            {t.home.faqSection.talkToTeam}
           </Link>
         </motion.div>
       </div>

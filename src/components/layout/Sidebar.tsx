@@ -5,15 +5,15 @@ import { ChevronDown, Globe, X } from 'lucide-react';
 import Navbar from './Navbar';
 import logo from '../../assets/images/Logo.png';
 
+import { useLanguage } from '../../contexts/LanguageContext';
+
 interface SidebarProps {
   isOpen: boolean;
   onClose: () => void;
 }
 
-type Language = 'EN' | 'KH';
-
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
-  const [language, setLanguage] = useState<Language>('EN');
+  const { language, setLanguage, t } = useLanguage();
 
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
 
@@ -22,7 +22,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
     onClose();
   };
 
-  const handleLanguageChange = (lang: Language) => {
+  const handleLanguageChange = (lang: 'EN' | 'KM') => {
     setLanguage(lang);
     setIsLanguageOpen(false);
   };
@@ -150,7 +150,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
             onClick={() => setIsLanguageOpen((prev) => !prev)}
             aria-expanded={isLanguageOpen}
             aria-haspopup="listbox"
-            aria-label="Select language"
+            aria-label={t.common.language}
             className="
               flex w-full
               items-center justify-between
@@ -171,7 +171,6 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
           >
             <span className="flex items-center gap-2">
               <Globe size={16} strokeWidth={2} />
-
               <span>{language}</span>
             </span>
 
@@ -196,7 +195,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                 bg-white
               "
               role="listbox"
-              aria-label="Select language"
+              aria-label={t.common.language}
             >
               <button
                 type="button"
@@ -219,14 +218,14 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                   }
                 `}
               >
-                English
+                {t.common.english}
               </button>
 
               <button
                 type="button"
                 role="option"
-                aria-selected={language === 'KH'}
-                onClick={() => handleLanguageChange('KH')}
+                aria-selected={language === 'KM'}
+                onClick={() => handleLanguageChange('KM')}
                 className={`
                   block
                   w-full
@@ -237,13 +236,13 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                   transition-colors
                   duration-200
                   ${
-                    language === 'KH'
+                    language === 'KM'
                       ? 'bg-slate-100 font-semibold text-[#003178]'
                       : 'text-slate-700 hover:bg-[#003178] hover:text-white'
                   }
                 `}
               >
-                Khmer
+                {t.common.khmer}
               </button>
             </div>
           )}

@@ -4,6 +4,8 @@ import type { KeyboardEvent } from 'react';
 import type { Location } from '../../../types/location';
 import waterVendingMachine from '../../../assets/images/saatwater.png';
 
+import { useLanguage } from '../../../contexts/LanguageContext';
+
 interface LocationDetailProps {
   showDetails: boolean;
   setShowDetails: (value: boolean) => void;
@@ -50,9 +52,19 @@ const LocationDetail = ({
   visiblePaymentMethods,
   handleOpenGoogleMaps,
 }: LocationDetailProps) => {
+  const { t } = useLanguage();
+
   if (!showDetails) {
     return null;
   }
+
+  const waterAvailabilityTitle = isAvailable
+    ? t.locationDetail.waterAvailable
+    : t.locationDetail.currentlyUnavailable;
+
+  const waterAvailabilityDescription = isAvailable
+    ? t.locationDetail.machineReady
+    : t.locationDetail.tryAnotherLocation;
 
   return (
     <div
@@ -135,7 +147,7 @@ const LocationDetail = ({
               md:right-4
               md:top-4
             "
-            aria-label="Close location details"
+            aria-label={t.locationDetail.closeDetails}
           >
             ×
           </button>
@@ -253,7 +265,7 @@ const LocationDetail = ({
                             md:text-xs
                           "
                         >
-                          Location
+                          {t.locationDetail.location}
                         </p>
 
                         <p
@@ -313,7 +325,7 @@ const LocationDetail = ({
                       >
                         <img
                           src={machineImage}
-                          alt="Water vending machine"
+                          alt={`${locationName} ${t.locationCard.waterVendingMachine}`}
                           className="h-full w-full object-cover"
                           onError={(event) => {
                             event.currentTarget.src = waterVendingMachine;
@@ -332,7 +344,7 @@ const LocationDetail = ({
                             md:text-xs
                           "
                         >
-                          Machine Code
+                          {t.locationDetail.machineCode}
                         </p>
 
                         <p
@@ -390,7 +402,7 @@ const LocationDetail = ({
                             md:text-xs
                           "
                         >
-                          Opening Hours
+                          {t.locationDetail.openingHours}
                         </p>
 
                         <p
@@ -455,7 +467,7 @@ const LocationDetail = ({
                             md:text-xs
                           "
                         >
-                          Machine Status
+                          {t.locationDetail.machineStatus}
                         </p>
 
                         <p
@@ -486,7 +498,7 @@ const LocationDetail = ({
               >
                 <img
                   src={machineImage}
-                  alt={`${locationName} water vending machine`}
+                  alt={`${locationName} ${t.locationCard.waterVendingMachine}`}
                   className="
                     h-[280px]
                     w-full
@@ -515,7 +527,7 @@ const LocationDetail = ({
                   md:text-xs
                 "
               >
-                Water Availability
+                {t.locationDetail.waterAvailability}
               </p>
 
               <div
@@ -577,9 +589,7 @@ const LocationDetail = ({
                           ${isAvailable ? 'text-green-700' : 'text-red-700'}
                         `}
                       >
-                        {isAvailable
-                          ? 'Water Available'
-                          : 'Currently Unavailable'}
+                        {waterAvailabilityTitle}
                       </p>
 
                       <p
@@ -592,9 +602,7 @@ const LocationDetail = ({
                           md:text-xs
                         "
                       >
-                        {isAvailable
-                          ? 'This vending machine is ready to serve.'
-                          : 'Please try another nearby location.'}
+                        {waterAvailabilityDescription}
                       </p>
                     </div>
                   </div>
@@ -634,7 +642,7 @@ const LocationDetail = ({
                     md:text-xs
                   "
                 >
-                  Payment Methods
+                  {t.locationDetail.paymentMethods}
                 </p>
 
                 <div className="mt-2 flex flex-wrap gap-2">
@@ -690,7 +698,7 @@ const LocationDetail = ({
                 "
               >
                 <LocationIcon className="h-5 w-5 text-white" />
-                <span>Open in Google Maps</span>
+                <span>{t.locationDetail.openGoogleMaps}</span>
               </button>
 
               <p
@@ -705,7 +713,7 @@ const LocationDetail = ({
                   md:text-xs
                 "
               >
-                Get directions to this SAAT Water vending location.
+                {t.locationDetail.directions}
               </p>
             </div>
           </div>

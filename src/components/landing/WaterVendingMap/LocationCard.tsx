@@ -12,6 +12,8 @@ import {
   isWaterAvailable,
 } from '../../../utils/location';
 
+import { useLanguage } from '../../../contexts/LanguageContext';
+
 import LocationDetail, {
   ArrowIcon,
   ClockIcon,
@@ -23,6 +25,8 @@ interface LocationCardProps {
 }
 
 const LocationCard = ({ location }: LocationCardProps) => {
+  const { t } = useLanguage();
+
   const [showDetails, setShowDetails] = useState(false);
 
   const dialogRef = useRef<HTMLDivElement>(null);
@@ -37,12 +41,16 @@ const LocationCard = ({ location }: LocationCardProps) => {
   const machineImage = location.imageUrl || waterVendingMachine;
 
   const isAvailable = isWaterAvailable(location);
-  const statusLabel = isAvailable ? 'Available' : 'Unavailable';
+
+  const statusLabel = isAvailable
+    ? t.locationCard.available
+    : t.locationCard.unavailable;
 
   const isMachineOnline = isMachineOperational(vending);
 
   const machineStatusLabel =
-    vending?.online?.label || (isMachineOnline ? 'Online' : 'Offline');
+    vending?.online?.label ||
+    (isMachineOnline ? t.locationCard.online : t.locationCard.offline);
 
   const openingHours = getOpeningHours(location);
 
@@ -167,7 +175,7 @@ const LocationCard = ({ location }: LocationCardProps) => {
               >
                 <img
                   src={machineImage}
-                  alt={`${locationName} water vending machine`}
+                  alt={`${locationName} ${t.locationCard.waterVendingMachine}`}
                   className="h-full w-full object-cover"
                   onError={(event) => {
                     event.currentTarget.src = waterVendingMachine;
@@ -209,8 +217,8 @@ const LocationCard = ({ location }: LocationCardProps) => {
                     focus:ring-[#0F2F6D]/30
                     active:scale-95
                   "
-                  aria-label="View location details"
-                  title="View details"
+                  aria-label={t.locationCard.viewDetails}
+                  title={t.locationCard.viewDetails}
                 >
                   <ArrowIcon />
                 </button>
@@ -240,7 +248,7 @@ const LocationCard = ({ location }: LocationCardProps) => {
                       md:text-xs
                     "
                   >
-                    Machine: {machineCode}
+                    {t.locationCard.machine}: {machineCode}
                   </p>
                 )}
 

@@ -2,31 +2,15 @@ import { motion } from 'framer-motion';
 import { ArrowRight, CheckCircle2, Droplets, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
-const steps = [
-  {
-    number: '01',
-    icon: Droplets,
-    title: 'Choose Your Solution',
-    description:
-      'Select the water solution that best fits your home, business, or community needs.',
-  },
-  {
-    number: '02',
-    icon: Sparkles,
-    title: 'Get Clean Water',
-    description:
-      'Our smart water technology helps deliver clean, safe, and reliable drinking water.',
-  },
-  {
-    number: '03',
-    icon: CheckCircle2,
-    title: 'Enjoy & Save',
-    description:
-      'Get convenient access to quality water while supporting a more sustainable future.',
-  },
-];
+import { useLanguage } from '../../contexts/LanguageContext';
+
+const icons = [Droplets, Sparkles, CheckCircle2];
 
 export default function SimpleProcess() {
+  const { t } = useLanguage();
+
+  const steps = t.home.simpleProcess.steps;
+
   return (
     <section className="relative overflow-hidden bg-white py-14 sm:py-16 md:py-20 lg:py-24">
       <div className="pointer-events-none absolute left-0 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-blue-50 blur-3xl" />
@@ -42,17 +26,18 @@ export default function SimpleProcess() {
           className="mx-auto max-w-2xl text-center"
         >
           <span className="inline-flex rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#0F2F6D]">
-            How It Works
+            {t.home.simpleProcess.badge}
           </span>
 
           <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Simple Solutions.
-            <span className="block text-[#1769E8]">Better Water.</span>
+            {t.home.simpleProcess.title}
+            <span className="block text-[#1769E8]">
+              {t.home.simpleProcess.title2}
+            </span>
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-            From choosing the right solution to enjoying clean water, SAAT Water
-            makes the process simple and convenient.
+            {t.home.simpleProcess.description}
           </p>
         </motion.div>
 
@@ -61,11 +46,11 @@ export default function SimpleProcess() {
 
           <div className="grid gap-8 md:grid-cols-3 md:gap-6 lg:gap-10">
             {steps.map((step, index) => {
-              const Icon = step.icon;
+              const Icon = icons[index];
 
               return (
                 <motion.div
-                  key={step.number}
+                  key={step.title}
                   initial={{ opacity: 0, y: 25 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, amount: 0.2 }}
@@ -82,7 +67,7 @@ export default function SimpleProcess() {
                   </div>
 
                   <span className="absolute left-1/2 top-0 z-20 flex h-7 min-w-7 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-[#0F2F6D] px-2 text-[10px] font-bold text-white">
-                    {step.number}
+                    {String(index + 1).padStart(2, '0')}
                   </span>
 
                   <div className="mx-auto mt-5 max-w-sm">
@@ -115,7 +100,7 @@ export default function SimpleProcess() {
             to="/about#our-solutions"
             className="group inline-flex items-center gap-2 text-sm font-semibold text-[#1769E8] transition-colors hover:text-[#0F2F6D]"
           >
-            Discover Our Solutions
+            {t.home.simpleProcess.discover}
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>
         </motion.div>

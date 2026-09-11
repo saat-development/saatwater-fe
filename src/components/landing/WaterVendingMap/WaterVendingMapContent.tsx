@@ -12,6 +12,8 @@ import {
   SuperClusterAlgorithm,
 } from '@googlemaps/markerclusterer';
 
+import { useLanguage } from '../../../contexts/LanguageContext';
+
 import type { Location } from '../../../types/location';
 import { getSaatWaterLocations } from '../../../api/locations';
 
@@ -176,8 +178,8 @@ function createClusterIcon(count: number, zoom: number) {
 
   const svg = `
     <svg
-      width="48"
-      height="48"
+      width="${size}"
+      height="${size}"
       viewBox="0 0 48 48"
       xmlns="http://www.w3.org/2000/svg"
     >
@@ -408,6 +410,8 @@ interface SearchResultsProps {
 }
 
 function SearchResults({ search, locations, onSelect }: SearchResultsProps) {
+  const { t } = useLanguage();
+
   if (!search.trim()) {
     return null;
   }
@@ -461,7 +465,7 @@ function SearchResults({ search, locations, onSelect }: SearchResultsProps) {
             md:text-xs
           "
         >
-          Matching Locations
+          {t.waterVendingMap.matchingLocations}
         </p>
       </div>
 
@@ -628,7 +632,10 @@ function SearchResults({ search, locations, onSelect }: SearchResultsProps) {
               md:text-xs
             "
           >
-            Showing 5 of {locations.length} matching locations
+            {t.waterVendingMap.showingFiveOf.replace(
+              '{count}',
+              String(locations.length)
+            )}
           </p>
         </div>
       )}
@@ -653,6 +660,8 @@ function MapReady({ onReady }: MapReadyProps) {
 }
 
 export default function WaterVendingMapContent() {
+  const { t } = useLanguage();
+
   const [locations, setLocations] = useState<Location[]>([]);
 
   const [selectedLocation, setSelectedLocation] = useState<Location | null>(
@@ -660,7 +669,9 @@ export default function WaterVendingMapContent() {
   );
 
   const [search, setSearch] = useState('');
+
   const [loading, setLoading] = useState(true);
+
   const [error, setError] = useState<string | null>(null);
 
   const mapsLoadingStatus = useApiLoadingStatus();
@@ -691,7 +702,7 @@ export default function WaterVendingMapContent() {
           return;
         }
 
-        setError('Unable to load SAAT Water vending locations.');
+        setError('loadError');
       } finally {
         if (isMounted) {
           setLoading(false);
@@ -710,6 +721,7 @@ export default function WaterVendingMapContent() {
     mapsLoadingStatus === 'LOADING' || mapsLoadingStatus === 'NOT_LOADED';
 
   const isMapsFailed = mapsLoadingStatus === 'FAILED';
+
   const isMapsLoaded = mapsLoadingStatus === 'LOADED';
 
   const filteredLocations = useMemo(() => {
@@ -721,8 +733,11 @@ export default function WaterVendingMapContent() {
 
     return locations.filter((location) => {
       const englishName = normalizeText(location.titles?.en);
+
       const khmerName = normalizeText(location.titles?.kh);
+
       const address = normalizeText(location.address);
+
       const province = normalizeText(location.province?.name);
 
       const hasMatchingMachineCode =
@@ -744,6 +759,7 @@ export default function WaterVendingMapContent() {
 
   const handleSelectLocation = useCallback((location: Location) => {
     setSelectedLocation(location);
+
     setSearch('');
 
     if (!mapRef.current) {
@@ -751,6 +767,7 @@ export default function WaterVendingMapContent() {
     }
 
     const latitude = Number(location.coordinates?.latitude);
+
     const longitude = Number(location.coordinates?.longitude);
 
     if (!Number.isFinite(latitude) || !Number.isFinite(longitude)) {
@@ -874,7 +891,7 @@ export default function WaterVendingMapContent() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 onKeyDown={handleSearchKeyDown}
-                placeholder="Search location or machine code"
+                placeholder={t.waterVendingMap.searchPlaceholder}
                 className="
                   min-w-0
                   w-full
@@ -885,7 +902,7 @@ export default function WaterVendingMapContent() {
                   placeholder:text-slate-500
                   md:text-sm
                 "
-                aria-label="Search vending machine locations"
+                aria-label={t.waterVendingMap.searchAriaLabel}
               />
 
               {search && (
@@ -906,7 +923,7 @@ export default function WaterVendingMapContent() {
                     hover:bg-slate-100
                     hover:text-slate-700
                   "
-                  aria-label="Clear search"
+                  aria-label={t.waterVendingMap.clearSearch}
                 >
                   ×
                 </button>
@@ -947,7 +964,10 @@ export default function WaterVendingMapContent() {
               "
           >
             {filteredLocations.length}{' '}
-            {filteredLocations.length === 1 ? 'location' : 'locations'} found
+            {filteredLocations.length === 1
+              ? t.waterVendingMap.location
+              : t.waterVendingMap.locations}{' '}
+            {t.waterVendingMap.found}
           </div>
         )}
 
@@ -1025,7 +1045,8 @@ export default function WaterVendingMapContent() {
                   border-t-[#0F2F6D]
                 "
               />
-              Loading locations...
+
+              {t.waterVendingMap.loadingLocations}
             </div>
           </div>
         )}
@@ -1033,47 +1054,48 @@ export default function WaterVendingMapContent() {
         {!loading && !error && isMapsLoading && (
           <div
             className="
-              absolute
-              inset-0
-              z-40
-              flex
-              items-center
-              justify-center
-              bg-white/60
-              p-4
-              backdrop-blur-sm
-            "
+                absolute
+                inset-0
+                z-40
+                flex
+                items-center
+                justify-center
+                bg-white/60
+                p-4
+                backdrop-blur-sm
+              "
           >
             <div
               className="
-                flex
-                items-center
-                gap-3
-                rounded-xl
-                bg-white
-                px-4
-                py-2.5
-                text-xs
-                font-medium
-                text-slate-700
-                shadow-lg
-                md:px-5
-                md:py-3
-                md:text-sm
-              "
+                  flex
+                  items-center
+                  gap-3
+                  rounded-xl
+                  bg-white
+                  px-4
+                  py-2.5
+                  text-xs
+                  font-medium
+                  text-slate-700
+                  shadow-lg
+                  md:px-5
+                  md:py-3
+                  md:text-sm
+                "
             >
               <span
                 className="
-                  h-4
-                  w-4
-                  animate-spin
-                  rounded-full
-                  border-2
-                  border-slate-200
-                  border-t-[#0F2F6D]
-                "
+                    h-4
+                    w-4
+                    animate-spin
+                    rounded-full
+                    border-2
+                    border-slate-200
+                    border-t-[#0F2F6D]
+                  "
               />
-              Loading map...
+
+              {t.waterVendingMap.loadingMap}
             </div>
           </div>
         )}
@@ -1143,7 +1165,7 @@ export default function WaterVendingMapContent() {
                 md:text-base
               "
             >
-              Unable to load vending locations
+              {t.waterVendingMap.unableToLoad}
             </h3>
 
             <p
@@ -1155,7 +1177,7 @@ export default function WaterVendingMapContent() {
                 md:text-sm
               "
             >
-              {error}
+              {error === 'loadError' ? t.waterVendingMap.loadError : error}
             </p>
           </div>
         )}
@@ -1163,43 +1185,43 @@ export default function WaterVendingMapContent() {
         {!loading && !error && isMapsFailed && (
           <div
             className="
-              absolute
-              left-3
-              right-3
-              top-1/2
-              z-50
-              mx-auto
-              max-w-md
-              -translate-y-1/2
-              rounded-2xl
-              bg-white
-              p-5
-              text-center
-              shadow-xl
-              ring-1
-              ring-red-100
-              md:left-4
-              md:right-auto
-              md:top-auto
-              md:bottom-4
-              md:translate-y-0
-              md:w-[360px]
-              md:p-6
-              lg:w-[385px]
-            "
+                absolute
+                left-3
+                right-3
+                top-1/2
+                z-50
+                mx-auto
+                max-w-md
+                -translate-y-1/2
+                rounded-2xl
+                bg-white
+                p-5
+                text-center
+                shadow-xl
+                ring-1
+                ring-red-100
+                md:left-4
+                md:right-auto
+                md:top-auto
+                md:bottom-4
+                md:translate-y-0
+                md:w-[360px]
+                md:p-6
+                lg:w-[385px]
+              "
           >
             <div
               className="
-                mx-auto
-                flex
-                h-12
-                w-12
-                items-center
-                justify-center
-                rounded-full
-                bg-red-50
-                text-red-600
-              "
+                  mx-auto
+                  flex
+                  h-12
+                  w-12
+                  items-center
+                  justify-center
+                  rounded-full
+                  bg-red-50
+                  text-red-600
+                "
             >
               <svg
                 viewBox="0 0 24 24"
@@ -1225,55 +1247,54 @@ export default function WaterVendingMapContent() {
 
             <h3
               className="
-                mt-3
-                text-sm
-                font-semibold
-                text-slate-900
-                md:text-base
-              "
+                  mt-3
+                  text-sm
+                  font-semibold
+                  text-slate-900
+                  md:text-base
+                "
             >
-              Map unavailable
+              {t.waterVendingMap.mapUnavailable}
             </h3>
 
             <p
               className="
-                mt-1.5
-                text-xs
-                leading-5
-                text-slate-500
-                md:text-sm
-              "
+                  mt-1.5
+                  text-xs
+                  leading-5
+                  text-slate-500
+                  md:text-sm
+                "
             >
-              We couldn't load Google Maps. You can still select a location
-              below.
+              {t.waterVendingMap.mapUnavailableDescription}
             </p>
 
             <button
               type="button"
               onClick={handleRetryMap}
               className="
-                mt-4
-                inline-flex
-                min-h-10
-                items-center
-                justify-center
-                rounded-full
-                bg-[#0F2F6D]
-                px-5
-                py-2.5
-                text-sm
-                font-semibold
-                text-white
-                transition
-                hover:bg-[#0f4fcf]
-                focus:outline-none
-                focus:ring-2
-                focus:ring-[#0F2F6D]/30
-                focus:ring-offset-2
-                active:scale-[0.98]
-              "
+                  mt-4
+                  inline-flex
+                  min-h-10
+                  items-center
+                  justify-center
+                  rounded-full
+                  bg-[#0F2F6D]
+                  px-5
+                  py-2.5
+                  text-sm
+                  font-semibold
+                  text-white
+                  transition
+                  hover:bg-[#0f4fcf]
+                  focus:outline-none
+                  focus:ring-2
+                  focus:ring-[#0F2F6D]/30
+                  focus:ring-offset-2
+                  active:scale-[0.98]
+                "
             >
-              Try again
+              {t.waterVendingMap.tryAgain}
             </button>
           </div>
         )}
@@ -1313,7 +1334,7 @@ export default function WaterVendingMapContent() {
                     md:text-xs
                   "
               >
-                Available Locations
+                {t.waterVendingMap.availableLocations}
               </p>
             </div>
 
@@ -1417,7 +1438,10 @@ export default function WaterVendingMapContent() {
                     md:text-xs
                   "
               >
-                Showing 10 of {locations.length} locations.
+                {t.waterVendingMap.showingTenOf.replace(
+                  '{count}',
+                  String(locations.length)
+                )}
               </p>
             )}
           </div>
@@ -1453,7 +1477,7 @@ export default function WaterVendingMapContent() {
                   md:text-sm
                 "
             >
-              No vending locations available yet
+              {t.waterVendingMap.noLocationsAvailable}
             </div>
           </div>
         )}
@@ -1530,7 +1554,7 @@ export default function WaterVendingMapContent() {
                   md:mt-3
                 "
               >
-                No vending locations found
+                {t.waterVendingMap.noLocationsFound}
               </p>
 
               <p
@@ -1543,7 +1567,7 @@ export default function WaterVendingMapContent() {
                   md:leading-5
                 "
               >
-                No locations match "{search}".
+                {t.waterVendingMap.noLocationsMatch.replace('{search}', search)}
               </p>
 
               <button
@@ -1560,7 +1584,7 @@ export default function WaterVendingMapContent() {
                   md:text-xs
                 "
               >
-                Clear search
+                {t.waterVendingMap.clearSearch}
               </button>
             </div>
           )}

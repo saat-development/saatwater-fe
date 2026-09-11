@@ -1,8 +1,8 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-
 import type { Product } from '../../data/mockProducts';
 import type { MarketplaceCategory } from './ProductFilter';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 interface ProductCardProps {
   product: Product;
@@ -17,6 +17,8 @@ export default function ProductCard({
   category,
   page,
 }: ProductCardProps) {
+  const { t } = useLanguage();
+
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg">
       <Link
@@ -26,18 +28,21 @@ export default function ProductCard({
           page,
         }}
         className="flex flex-1 flex-col"
-        aria-label={`View ${product.name} details`}
+        aria-label={t.relatedProducts.viewDetails.replace(
+          '{product}',
+          t.products[product.translationKey].name
+        )}
       >
         <div className="relative flex h-72 w-full items-center justify-center overflow-hidden bg-slate-50 p-4 sm:h-80">
           {product.isNew && (
             <span className="absolute left-4 top-4 z-10 rounded-full bg-[#1769e8] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
-              New
+              {t.relatedProducts.new}
             </span>
           )}
 
           <img
             src={product.image}
-            alt={product.name}
+            alt={t.products[product.translationKey].name}
             loading="lazy"
             className="max-h-full max-w-full object-contain transition duration-300 group-hover:scale-105"
           />
@@ -49,11 +54,11 @@ export default function ProductCard({
           </p>
 
           <h2 className="mt-3 text-xl font-semibold text-slate-900 transition-colors group-hover:text-[#1769e8]">
-            {product.name}
+            {t.products[product.translationKey].name}
           </h2>
 
           <p className="mt-3 line-clamp-2 text-sm leading-6 text-slate-600">
-            {product.description}
+            {t.products[product.translationKey].description}
           </p>
         </div>
       </Link>
@@ -68,7 +73,7 @@ export default function ProductCard({
           disabled
           className="inline-flex cursor-not-allowed items-center justify-center gap-2 rounded-lg bg-[#003178]/50 px-4 py-2.5 text-sm font-semibold text-white"
         >
-          Shop Now
+          {t.relatedProducts.shopNow}
           <ArrowRight size={16} />
         </button>
       </div>

@@ -7,23 +7,26 @@ import heroMachine from '../../assets/images/hero-machine.png';
 import homeDispenser from '../../assets/images/hero-dispenser.png';
 import householdFilter from '../../assets/images/hero-filter.png';
 
-const heroImages = [
-  {
-    src: heroMachine,
-    alt: 'SAAT Water smart vending machine',
-  },
-  {
-    src: homeDispenser,
-    alt: 'SAAT Water home dispenser machine',
-  },
-  {
-    src: householdFilter,
-    alt: 'SAAT Water household filtration system',
-  },
-];
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function HeroSection() {
+  const { t } = useLanguage();
   const [currentImage, setCurrentImage] = useState(0);
+
+  const heroImages = [
+    {
+      src: heroMachine,
+      alt: t.hero.altVendingMachine,
+    },
+    {
+      src: homeDispenser,
+      alt: t.hero.altHomeDispenser,
+    },
+    {
+      src: householdFilter,
+      alt: t.hero.altHouseholdFilter,
+    },
+  ];
 
   useEffect(() => {
     const interval = setInterval(() => {
@@ -31,7 +34,7 @@ export default function HeroSection() {
     }, 4000);
 
     return () => clearInterval(interval);
-  }, []);
+  }, [heroImages.length]);
 
   return (
     <section className="relative overflow-hidden bg-white">
@@ -67,7 +70,7 @@ export default function HeroSection() {
               }}
               className="inline-flex rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-[11px] font-semibold uppercase tracking-wide text-blue-900 sm:text-xs"
             >
-              Smart & Sustainable Water Solutions
+              {t.hero.badge}
             </motion.span>
 
             <motion.h1
@@ -79,7 +82,7 @@ export default function HeroSection() {
               }}
               className="mx-auto mt-5 max-w-xl text-4xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl md:mx-0 md:text-5xl lg:text-6xl"
             >
-              Saat Water Solutions for Every Household
+              {t.hero.title}
             </motion.h1>
 
             <motion.p
@@ -91,8 +94,7 @@ export default function HeroSection() {
               }}
               className="mx-auto mt-5 max-w-lg text-sm leading-6 text-slate-600 sm:mt-6 sm:text-base sm:leading-7 md:mx-0"
             >
-              The trusted choice for family health and environmental
-              sustainability.
+              {t.hero.description}
             </motion.p>
 
             <motion.div
@@ -108,7 +110,8 @@ export default function HeroSection() {
                 to="/products"
                 className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#1769E8] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition duration-300 hover:bg-[#0F2F6D]"
               >
-                Explore Products
+                {t.hero.explore}
+
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
 
@@ -116,7 +119,7 @@ export default function HeroSection() {
                 to="/about"
                 className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#0F2F6D] bg-white px-6 py-3 text-sm font-semibold text-[#0F2F6D] transition duration-300 hover:bg-blue-50"
               >
-                Learn More
+                {t.hero.learnMore}
               </Link>
             </motion.div>
 
@@ -131,31 +134,31 @@ export default function HeroSection() {
             >
               <div className="px-2 text-center md:text-left">
                 <p className="text-sm font-bold text-slate-900 sm:text-base">
-                  Smart
+                  {t.hero.smart}
                 </p>
 
                 <p className="mt-1 text-[11px] text-slate-500 sm:text-xs">
-                  Technology
+                  {t.hero.technology}
                 </p>
               </div>
 
               <div className="border-x border-slate-200 px-2 text-center md:text-left">
                 <p className="text-sm font-bold text-slate-900 sm:text-base">
-                  Clean
+                  {t.hero.clean}
                 </p>
 
                 <p className="mt-1 text-[11px] text-slate-500 sm:text-xs">
-                  Water
+                  {t.hero.water}
                 </p>
               </div>
 
               <div className="px-2 text-center md:text-left">
                 <p className="text-sm font-bold text-slate-900 sm:text-base">
-                  Sustainable
+                  {t.hero.sustainable}
                 </p>
 
                 <p className="mt-1 text-[11px] text-slate-500 sm:text-xs">
-                  Future
+                  {t.hero.future}
                 </p>
               </div>
             </motion.div>
@@ -210,7 +213,10 @@ export default function HeroSection() {
                 <button
                   key={image.src}
                   type="button"
-                  aria-label={`Show slide ${index + 1}`}
+                  aria-label={t.hero.showSlide.replace(
+                    '{index}',
+                    String(index + 1)
+                  )}
                   aria-current={currentImage === index}
                   onClick={() => setCurrentImage(index)}
                   className={`h-2 rounded-full transition-all duration-300 ${

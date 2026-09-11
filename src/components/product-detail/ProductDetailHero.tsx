@@ -1,10 +1,9 @@
 import { useState } from 'react';
-
 import { ArrowLeft, ArrowRight } from 'lucide-react';
-
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import type { Product } from '../../data/mockProducts';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 interface ProductDetailHeroProps {
   product: Product;
@@ -17,15 +16,12 @@ interface ProductDetailLocationState {
   page?: number;
 }
 
-const categoryLabels: Record<Product['category'], string> = {
-  'water-vending': 'Water Vending',
-  'home-filter': 'Home Filter',
-  'replacement-filter': 'Replacement Filter',
-};
-
 export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
   const navigate = useNavigate();
   const location = useLocation();
+  const { t } = useLanguage();
+
+  const content = t.products[product.translationKey];
 
   const productImages =
     product.images && product.images.length > 0
@@ -33,11 +29,18 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
       : [product.image];
 
   const [selectedImage, setSelectedImage] = useState(0);
+  const [quantity, setQuantity] = useState(1);
 
   const locationState = location.state as ProductDetailLocationState | null;
 
   const previousCategory = locationState?.category ?? 'all';
   const previousPage = locationState?.page ?? 1;
+
+  const categoryLabels: Record<Product['category'], string> = {
+    'water-vending': t.productDetailHero.waterVending,
+    'home-filter': t.productDetailHero.homeFilter,
+    'replacement-filter': t.productDetailHero.replacementFilter,
+  };
 
   const handleBack = () => {
     const params = new URLSearchParams();
@@ -55,6 +58,14 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
     navigate(`/products${search ? `?${search}` : ''}#products`);
   };
 
+  const handleDecreaseQuantity = () => {
+    setQuantity((current) => Math.max(1, current - 1));
+  };
+
+  const handleIncreaseQuantity = () => {
+    setQuantity((current) => current + 1);
+  };
+
   return (
     <section className="overflow-hidden bg-gradient-to-b from-[#f4f9ff] to-white">
       <div className="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 md:py-12 lg:px-8 lg:py-16">
@@ -64,7 +75,7 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
           className="inline-flex items-center gap-2 text-sm font-medium text-[#003178] transition hover:text-[#1769e8]"
         >
           <ArrowLeft size={16} />
-          Back to Products
+          {t.productDetailHero.backToProducts}
         </button>
 
         <div className="mt-8 grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
@@ -72,13 +83,13 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
             <div className="relative flex h-72 items-center justify-center overflow-hidden rounded-3xl bg-slate-50 p-6 sm:h-96 sm:p-8 md:h-[420px] lg:h-[480px] lg:p-10">
               {product.isNew && (
                 <span className="absolute left-5 top-5 z-10 rounded-full bg-[#1769e8] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
-                  New
+                  {t.productDetailHero.new}
                 </span>
               )}
 
               <img
                 src={productImages[selectedImage]}
-                alt={`${product.name} - Image ${selectedImage + 1}`}
+                alt={`${content.name} - ${t.productDetailHero.productImageAlt} ${selectedImage + 1}`}
                 className="h-full w-full object-contain transition duration-500 hover:scale-105"
               />
             </div>
@@ -91,7 +102,7 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
                       key={`${image}-${index}`}
                       type="button"
                       onClick={() => setSelectedImage(index)}
-                      aria-label={`View product image ${index + 1}`}
+                      aria-label={`${t.productDetailHero.viewImage} ${index + 1}`}
                       className={`flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-2 transition sm:h-24 sm:w-24 ${
                         selectedImage === index
                           ? 'border-2 border-[#1769e8] ring-2 ring-blue-100'
@@ -100,7 +111,7 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
                     >
                       <img
                         src={image}
-                        alt={`${product.name} thumbnail ${index + 1}`}
+                        alt={`${content.name} ${t.productDetailHero.thumbnail} ${index + 1}`}
                         loading="lazy"
                         className="h-full w-full object-contain"
                       />
@@ -121,11 +132,11 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
             </p>
 
             <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#0f2f6d] sm:text-4xl lg:text-5xl">
-              {product.name}
+              {content.name}
             </h1>
 
             <p className="mt-5 text-sm leading-7 text-slate-600 sm:text-base lg:text-lg">
-              {product.description}
+              {content.description}
             </p>
 
             <div className="mt-8">
@@ -141,7 +152,7 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
                     </span>
 
                     <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-600">
-                      Special Offer
+                      {t.productDetailHero.specialOffer}
                     </span>
                   </>
                 )}
@@ -149,37 +160,79 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
 
               {product.originalPrice && (
                 <p className="mt-2 text-sm text-slate-500">
-                  Special promotional price
+                  {t.productDetailHero.specialPromotionalPrice}
                 </p>
               )}
             </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              {product.shopUrl ? (
-                <a
-                  href={product.shopUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#0f2f6d] px-6 py-3.5 text-sm font-semibold text-white transition hover:bg-[#123f82] sm:w-auto"
-                >
-                  Shop on SaatMenu
-                  <ArrowRight size={18} />
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  disabled
-                  className="inline-flex w-full cursor-not-allowed items-center justify-center gap-2 rounded-xl bg-slate-300 px-6 py-3.5 text-sm font-semibold text-white sm:w-auto"
-                >
-                  Shop on SaatMenu
-                  <ArrowRight size={18} />
-                </button>
-              )}
+            <div className="mt-6 flex w-full items-end gap-3 md:mt-8">
+              <div className="min-w-0 flex-1">
+                <p className="mb-2 text-sm font-semibold text-[#0f2f6d]">
+                  {t.productDetailHero.quantity}
+                </p>
+
+                <div className="inline-flex h-11 items-center overflow-hidden rounded-xl border border-slate-200 bg-white">
+                  <button
+                    type="button"
+                    onClick={handleDecreaseQuantity}
+                    disabled={quantity === 1}
+                    aria-label={t.productDetailHero.decreaseQuantity}
+                    className="flex h-11 w-10 items-center justify-center bg-[#f4f9ff] text-xl font-semibold text-[#0f2f6d] transition hover:bg-[#e3efff] disabled:cursor-not-allowed disabled:opacity-40 sm:w-11"
+                  >
+                    −
+                  </button>
+
+                  <span
+                    aria-live="polite"
+                    className="flex h-11 min-w-10 items-center justify-center border-x border-slate-200 bg-white px-3 text-base font-semibold text-slate-900 sm:min-w-12 sm:px-4"
+                  >
+                    {quantity}
+                  </span>
+
+                  <button
+                    type="button"
+                    onClick={handleIncreaseQuantity}
+                    aria-label={t.productDetailHero.increaseQuantity}
+                    className="flex h-11 w-10 items-center justify-center bg-[#f4f9ff] text-xl font-semibold text-[#0f2f6d] transition hover:bg-[#e3efff] sm:w-11"
+                  >
+                    +
+                  </button>
+                </div>
+              </div>
+
+              <div className="min-w-0 flex-1">
+                {product.shopUrl ? (
+                  <a
+                    href={product.shopUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[#0f2f6d] px-3 text-xs font-semibold text-white transition hover:bg-[#123f82] sm:gap-2 sm:px-4 sm:text-sm md:h-12 md:px-5"
+                  >
+                    <span className="truncate">
+                      {t.productDetailHero.shopOnSaatMenu}
+                    </span>
+
+                    <ArrowRight size={18} className="shrink-0" />
+                  </a>
+                ) : (
+                  <button
+                    type="button"
+                    disabled
+                    className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-slate-300 px-3 text-xs font-semibold text-white sm:gap-2 sm:px-4 sm:text-sm md:h-12 md:px-5"
+                  >
+                    <span className="truncate">
+                      {t.productDetailHero.shopOnSaatMenu}
+                    </span>
+
+                    <ArrowRight size={18} className="shrink-0" />
+                  </button>
+                )}
+              </div>
             </div>
 
             {!product.shopUrl && (
               <p className="mt-2 text-xs text-slate-500">
-                Online shopping will be available soon.
+                {t.productDetailHero.onlineShoppingAvailableSoon}
               </p>
             )}
           </div>

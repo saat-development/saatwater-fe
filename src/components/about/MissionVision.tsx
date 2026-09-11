@@ -1,6 +1,10 @@
 import { Eye, Target } from 'lucide-react';
 
+import { useLanguage } from '../../contexts/LanguageContext';
+
 export default function MissionVision() {
+  const { t } = useLanguage();
+
   return (
     <section className="bg-white py-16 md:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-10">
@@ -11,16 +15,15 @@ export default function MissionVision() {
             </div>
 
             <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-blue-200">
-              Our Vision
+              {t.missionVision.vision.label}
             </p>
 
             <h2 className="mt-3 text-2xl font-bold leading-tight md:text-3xl">
-              A Trusted Brand Across Southeast Asia
+              {t.missionVision.vision.title}
             </h2>
 
             <p className="mt-5 text-base leading-7 text-blue-50 md:text-lg md:leading-8">
-              To be Southeast Asia’s most trusted brand for smart, sustainable,
-              and accessible everyday solutions.
+              {t.missionVision.vision.description}
             </p>
           </div>
 
@@ -30,16 +33,15 @@ export default function MissionVision() {
             </div>
 
             <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-[#1769E8]">
-              Our Mission
+              {t.missionVision.mission.label}
             </p>
 
             <h2 className="mt-3 text-2xl font-bold leading-tight text-[#0F2F6D] md:text-3xl">
-              Creating Opportunities Through Technology
+              {t.missionVision.mission.title}
             </h2>
 
             <p className="mt-5 text-base leading-7 text-slate-600 md:text-lg md:leading-8">
-              To lower the cost of living and create opportunities for everyone
-              through smart technology solutions.
+              {t.missionVision.mission.description}
             </p>
           </div>
         </div>

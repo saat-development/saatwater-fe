@@ -4,52 +4,55 @@ import gallery1 from '../../assets/images/about/gallery-1.webp';
 import gallery2 from '../../assets/images/about/gallery-2.webp';
 import gallery3 from '../../assets/images/about/gallery-3.webp';
 
-const galleryImages = {
-  mainProduct: {
-    src: waterVending3People,
-    alt: 'SAAT Water machine and solutions',
-    title: 'SAAT Water Machine & Solutions',
-    description: 'Smart and accessible water solutions',
-  },
-
-  team: {
-    src: gallery1,
-    alt: 'SAAT team and R&D',
-    title: 'SAAT Team & R&D',
-    description: 'The people behind our solutions',
-  },
-
-  research: {
-    src: gallery2,
-    alt: 'SAAT technology and product development',
-    title: 'Technology & Product Development',
-    description: 'Developing practical technology solutions',
-  },
-
-  productUse: {
-    src: gallery3,
-    alt: 'SAAT water solution in operation',
-    title: 'Solution in Operation',
-    description: 'Bringing our solutions into everyday use',
-  },
-};
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function AboutGallery() {
+  const { t } = useLanguage();
+
+  const galleryImages = {
+    mainProduct: {
+      src: waterVending3People,
+      alt: t.aboutGallery.mainProduct.alt,
+      title: t.aboutGallery.mainProduct.title,
+      description: t.aboutGallery.mainProduct.description,
+    },
+
+    team: {
+      src: gallery1,
+      alt: t.aboutGallery.team.alt,
+      title: t.aboutGallery.team.title,
+      description: t.aboutGallery.team.description,
+    },
+
+    research: {
+      src: gallery2,
+      alt: t.aboutGallery.research.alt,
+      title: t.aboutGallery.research.title,
+      description: t.aboutGallery.research.description,
+    },
+
+    productUse: {
+      src: gallery3,
+      alt: t.aboutGallery.productUse.alt,
+      title: t.aboutGallery.productUse.title,
+      description: t.aboutGallery.productUse.description,
+    },
+  };
+
   return (
     <section className="bg-slate-50 py-16 md:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-10">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700">
-            Our Gallery
+            {t.aboutGallery.badge}
           </span>
 
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#0F2F6D] md:text-4xl lg:text-5xl">
-            See SAAT in Action
+            {t.aboutGallery.title}
           </h2>
 
           <p className="mt-4 text-base leading-7 text-slate-600 md:text-lg md:leading-8">
-            Discover our people, technology, products, and solutions through the
-            work we do every day.
+            {t.aboutGallery.description}
           </p>
         </div>
 

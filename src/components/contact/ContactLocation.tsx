@@ -1,29 +1,31 @@
+import { useLanguage } from '../../contexts/LanguageContext';
+
 const mapEmbedUrl =
   'https://www.google.com/maps?q=SAAT%20R%26D%20Center%20Kork%20Klang%20Sen%20Sok%20Phnom%20Penh%20Cambodia&output=embed';
 
-const mapUrl = 'https://maps.app.goo.gl/UL4Vxe37FvoB512N9';
+const mapUrl = 'https://maps.app.goo.gl/hzQeusv21bCHt6YQ9';
 
 export default function ContactLocation() {
+  const { t } = useLanguage();
+
   return (
     <section className="bg-slate-50">
       <div className="mx-auto max-w-7xl px-6 py-14 md:px-8 md:py-16 lg:px-12 lg:py-20">
         <div className="mb-8 md:mb-10">
           <p className="text-xs font-semibold uppercase tracking-wider text-blue-600 md:text-sm">
-            Find Us
+            {t.contactLocation.badge}
           </p>
 
           <h2 className="mt-2 text-3xl font-bold text-slate-900 md:text-4xl">
-            SAAT R&D Center
+            {t.contactLocation.title}
           </h2>
 
           <p className="mt-2 text-sm text-slate-600 md:text-base">
-            Kork Klang, Sen Sok, Phnom Penh, Cambodia
+            {t.contactLocation.address}
           </p>
 
           <p className="mt-4 max-w-3xl text-sm leading-6 text-slate-600 md:text-base md:leading-7">
-            Visit SAAT R&D Center to learn more about SAAT Water products and
-            solutions. Please contact us before visiting so our team can assist
-            you.
+            {t.contactLocation.description}
           </p>
         </div>
 
@@ -31,7 +33,7 @@ export default function ContactLocation() {
           <div className="relative h-[320px] md:h-[400px] lg:h-[450px]">
             <iframe
               src={mapEmbedUrl}
-              title="SAAT R&D Center Location"
+              title={t.contactLocation.mapTitle}
               className="h-full w-full border-0"
               loading="lazy"
               allowFullScreen
@@ -42,41 +44,41 @@ export default function ContactLocation() {
           <div className="flex flex-col justify-between bg-white p-6 md:p-8 lg:p-10">
             <div>
               <p className="text-xs font-semibold uppercase tracking-wider text-blue-600">
-                Selected Location
+                {t.contactLocation.selectedLocation}
               </p>
 
               <h3 className="mt-3 text-xl font-bold text-slate-900 md:text-2xl">
-                SAAT R&D Center
+                {t.contactLocation.title}
               </h3>
 
               <p className="mt-2 text-sm leading-6 text-slate-600 md:text-base">
-                Kork Klang, Sen Sok,
+                {t.contactLocation.addressLine1}
                 <br />
-                Phnom Penh, Cambodia
+                {t.contactLocation.addressLine2}
               </p>
 
               <div className="mt-7 space-y-5">
                 <div>
                   <p className="text-sm font-semibold text-slate-900">
-                    Business Hours
+                    {t.contactLocation.businessHours}
                   </p>
 
                   <p className="mt-1 text-sm leading-6 text-slate-600">
-                    Monday - Saturday
+                    {t.contactLocation.days}
                     <br />
-                    8:00 AM - 5:00 PM
+                    {t.contactLocation.hours}
                   </p>
                 </div>
 
                 <div>
                   <p className="text-sm font-semibold text-slate-900">
-                    Contact
+                    {t.contactLocation.contact}
                   </p>
 
                   <p className="mt-1 text-sm leading-6 text-slate-600">
-                    +855 12 345 678
+                    {t.contactLocation.phone}
                     <br />
-                    info@saatwater.com
+                    {t.contactLocation.email}
                   </p>
                 </div>
               </div>
@@ -88,7 +90,7 @@ export default function ContactLocation() {
               rel="noopener noreferrer"
               className="mt-8 inline-flex w-full items-center justify-center rounded-lg bg-[#0f2f6d] px-5 py-3 text-sm font-semibold text-white transition hover:bg-blue-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2"
             >
-              Get Directions
+              {t.contactLocation.getDirections}
             </a>
           </div>
         </div>

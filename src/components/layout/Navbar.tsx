@@ -1,11 +1,6 @@
 import { Link, useLocation } from 'react-router-dom';
 
-const navItems = [
-  { label: 'Home', path: '/' },
-  { label: 'Our Product', path: '/products' },
-  { label: 'Who we are', path: '/about' },
-  { label: 'Contact', path: '/contact' },
-];
+import { useLanguage } from '../../contexts/LanguageContext';
 
 interface NavbarProps {
   isMobile?: boolean;
@@ -14,40 +9,48 @@ interface NavbarProps {
 
 export default function Navbar({ isMobile = false, onItemClick }: NavbarProps) {
   const location = useLocation();
+  const { t } = useLanguage();
 
-  const getActiveLabel = () => {
+  const navItems = [
+    { label: t.common.home, path: '/' },
+    { label: t.common.products, path: '/products' },
+    { label: t.common.about, path: '/about' },
+    { label: t.common.contact, path: '/contact' },
+  ];
+
+  const getActivePath = () => {
     const pathname = location.pathname;
 
     if (pathname === '/') {
-      return 'Home';
+      return '/';
     }
 
     if (pathname.startsWith('/products')) {
-      return 'Our Product';
+      return '/products';
     }
 
     if (pathname.startsWith('/about')) {
-      return 'Who we are';
+      return '/about';
     }
 
     if (pathname.startsWith('/contact')) {
-      return 'Contact';
+      return '/contact';
     }
 
     return '';
   };
 
-  const activeNav = getActiveLabel();
+  const activePath = getActivePath();
 
   if (isMobile) {
     return (
       <nav className="flex flex-col gap-1">
         {navItems.map((item) => {
-          const isActive = activeNav === item.label;
+          const isActive = activePath === item.path;
 
           return (
             <Link
-              key={item.label}
+              key={item.path}
               to={item.path}
               onClick={onItemClick}
               className={`
@@ -92,11 +95,11 @@ export default function Navbar({ isMobile = false, onItemClick }: NavbarProps) {
       "
     >
       {navItems.map((item) => {
-        const isActive = activeNav === item.label;
+        const isActive = activePath === item.path;
 
         return (
           <Link
-            key={item.label}
+            key={item.path}
             to={item.path}
             onClick={onItemClick}
             className={`

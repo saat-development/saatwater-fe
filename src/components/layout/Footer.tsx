@@ -2,11 +2,13 @@ import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
 
 import logo from '../../assets/images/Logo.png';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 const mapUrl = 'https://maps.app.goo.gl/oRcVb6fupGe1Gcd67';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
+  const { t } = useLanguage();
 
   return (
     <footer className="w-full bg-[#0f2f6d] text-white">
@@ -24,8 +26,7 @@ export default function Footer() {
             </Link>
 
             <p className="max-w-sm text-sm leading-relaxed text-slate-300">
-              Pure Water, Better Life. We provide clean and safe drinking water
-              solutions for everyone.
+              {t.footer.description}
             </p>
 
             <div className="flex items-center gap-4 pt-2">
@@ -103,7 +104,7 @@ export default function Footer() {
 
           <div>
             <h3 className="mb-4 text-base font-semibold sm:text-lg">
-              Quick Links
+              {t.footer.quickLinks}
             </h3>
 
             <ul className="space-y-3">
@@ -112,7 +113,7 @@ export default function Footer() {
                   to="/"
                   className="text-sm text-slate-300 transition-colors duration-200 hover:text-white"
                 >
-                  Home
+                  {t.common.home}
                 </Link>
               </li>
 
@@ -121,7 +122,7 @@ export default function Footer() {
                   to="/products"
                   className="text-sm text-slate-300 transition-colors duration-200 hover:text-white"
                 >
-                  Our Product
+                  {t.common.products}
                 </Link>
               </li>
 
@@ -130,7 +131,7 @@ export default function Footer() {
                   to="/about"
                   className="text-sm text-slate-300 transition-colors duration-200 hover:text-white"
                 >
-                  About Us
+                  {t.common.about}
                 </Link>
               </li>
 
@@ -139,7 +140,7 @@ export default function Footer() {
                   to="/contact"
                   className="text-sm text-slate-300 transition-colors duration-200 hover:text-white"
                 >
-                  Contact
+                  {t.common.contact}
                 </Link>
               </li>
             </ul>
@@ -147,7 +148,7 @@ export default function Footer() {
 
           <div>
             <h3 className="mb-4 text-base font-semibold sm:text-lg">
-              Our Product
+              {t.footer.ourProducts}
             </h3>
 
             <ul className="space-y-3">
@@ -156,7 +157,7 @@ export default function Footer() {
                   to="/products"
                   className="text-sm text-slate-300 transition-colors duration-200 hover:text-white"
                 >
-                  All Products
+                  {t.footer.allProducts}
                 </Link>
               </li>
 
@@ -165,7 +166,7 @@ export default function Footer() {
                   to="/products?category=water-vending"
                   className="text-sm text-slate-300 transition-colors duration-200 hover:text-white"
                 >
-                  Water Vending
+                  {t.footer.waterVending}
                 </Link>
               </li>
 
@@ -174,7 +175,7 @@ export default function Footer() {
                   to="/products?category=home-filter"
                   className="text-sm text-slate-300 transition-colors duration-200 hover:text-white"
                 >
-                  Home Filter
+                  {t.footer.homeFilter}
                 </Link>
               </li>
 
@@ -183,7 +184,7 @@ export default function Footer() {
                   to="/products?category=replacement-filter"
                   className="text-sm text-slate-300 transition-colors duration-200 hover:text-white"
                 >
-                  Replacement Filter
+                  {t.footer.replacementFilter}
                 </Link>
               </li>
             </ul>
@@ -191,7 +192,7 @@ export default function Footer() {
 
           <div>
             <h3 className="mb-4 text-base font-semibold sm:text-lg">
-              Contact Us
+              {t.footer.contactUs}
             </h3>
 
             <ul className="space-y-4">
@@ -200,12 +201,12 @@ export default function Footer() {
                   href={mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  aria-label="Open SAAT R&D Center in Google Maps"
+                  aria-label={t.footer.openMap}
                   className="flex items-start gap-3 text-sm text-slate-300 transition-colors duration-200 hover:text-white"
                 >
                   <MapPin size={18} className="mt-0.5 shrink-0" />
 
-                  <span>SAAT R&D Center, Plov Lum, Phnom Penh, Cambodia</span>
+                  <span>{t.footer.address}</span>
                 </a>
               </li>
 
@@ -234,12 +235,10 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/20 pt-6 sm:mt-12 sm:pt-8">
-          <div className="flex flex-col items-center gap-4 text-center text-sm lg:flex-row lg:justify-between lg:text-left">
-            <p className="text-slate-300">
-              © {currentYear} SAAT Water. All Rights Reserved.
-            </p>
-          </div>
+        <div className="mt-10 border-t border-white/20 pt-6 text-center text-sm sm:mt-12 sm:pt-8">
+          <p className="text-slate-300">
+            {t.footer.copyright.replace('{year}', String(currentYear))}
+          </p>
         </div>
       </div>
     </footer>

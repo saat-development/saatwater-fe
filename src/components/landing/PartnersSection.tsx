@@ -2,37 +2,40 @@ import { motion } from 'framer-motion';
 
 import logo1 from '../../assets/images/partners/logo-saat-support-1.webp';
 import logo2 from '../../assets/images/partners/logo-saat-support-2.webp';
-
 import strategic1 from '../../assets/images/partners/logo-saat-strategic-1.webp';
 import strategic2 from '../../assets/images/partners/logo-saat-strategic-2.webp';
+
+import { useLanguage } from '../../contexts/LanguageContext';
 
 const supportedBy = [
   {
     name: 'MAFF',
-    fullName: 'Ministry of Agriculture Forestry and Fisheries',
+    translationKey: 'maff',
     logo: logo1,
   },
   {
     name: 'NTTI',
-    fullName: 'National Technical Training Institute',
+    translationKey: 'ntti',
     logo: logo2,
   },
-];
+] as const;
 
 const strategicPartners = [
   {
     name: 'MFP',
-    fullName: 'Mamede Finance PLC',
+    translationKey: 'mfp',
     logo: strategic1,
   },
   {
     name: 'ASIA',
-    fullName: 'ASIA Wei Luy',
+    translationKey: 'asia',
     logo: strategic2,
   },
-];
+] as const;
 
 export default function PartnersSection() {
+  const { t } = useLanguage();
+
   return (
     <section className="relative overflow-hidden bg-slate-50 py-14 sm:py-16 md:py-20 lg:py-24">
       <div className="pointer-events-none absolute -left-40 top-0 h-80 w-80 rounded-full bg-blue-100/40 blur-3xl sm:h-96 sm:w-96" />
@@ -48,18 +51,18 @@ export default function PartnersSection() {
           className="mx-auto max-w-2xl text-center"
         >
           <span className="inline-flex rounded-full border border-blue-100 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#0F2F6D]">
-            Our Network
+            {t.home.partnersSection.badge}
           </span>
 
           <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
-            Supported by{' '}
-            <span className="text-[#1769E8]">Strong Partnerships</span>
+            {t.home.partnersSection.title}{' '}
+            <span className="text-[#1769E8]">
+              {t.home.partnersSection.title2}
+            </span>
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-            We are supported by trusted organizations and strategic partners
-            working together to expand access to smart and sustainable water
-            solutions.
+            {t.home.partnersSection.description}
           </p>
         </motion.div>
 
@@ -74,7 +77,7 @@ export default function PartnersSection() {
               <div className="h-px w-10 bg-blue-200 sm:w-16" />
 
               <h3 className="text-xs font-bold uppercase tracking-widest text-[#0F2F6D] sm:text-sm">
-                Supported By
+                {t.home.partnersSection.supportedBy}
               </h3>
 
               <div className="h-px w-10 bg-blue-200 sm:w-16" />
@@ -98,11 +101,13 @@ export default function PartnersSection() {
 
                   <div className="mt-4 text-center">
                     <h4 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
-                      {partner.name}
+                      {partner.name === 'MAFF'
+                        ? t.home.partnersSection.maffShort
+                        : partner.name}
                     </h4>
 
                     <p className="mt-1 text-xs text-slate-500 sm:text-sm">
-                      {partner.fullName}
+                      {t.home.partnersSection[partner.translationKey]}
                     </p>
                   </div>
                 </div>
@@ -120,7 +125,7 @@ export default function PartnersSection() {
               <div className="h-px w-10 bg-blue-200 sm:w-16" />
 
               <h3 className="text-xs font-bold uppercase tracking-widest text-[#0F2F6D] sm:text-sm">
-                Strategic Partners
+                {t.home.partnersSection.strategicPartners}
               </h3>
 
               <div className="h-px w-10 bg-blue-200 sm:w-16" />
@@ -148,7 +153,7 @@ export default function PartnersSection() {
                     </h4>
 
                     <p className="mt-1 text-xs text-slate-500 sm:text-sm">
-                      {partner.fullName}
+                      {t.home.partnersSection[partner.translationKey]}
                     </p>
                   </div>
                 </div>
@@ -164,8 +169,7 @@ export default function PartnersSection() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="mx-auto mt-12 max-w-xl text-center text-xs leading-5 text-slate-600 sm:mt-16 sm:text-sm sm:leading-6"
         >
-          Together, we are building a cleaner, more accessible, and sustainable
-          water future.
+          {t.home.partnersSection.closing}
         </motion.p>
       </div>
     </section>

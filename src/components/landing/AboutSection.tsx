@@ -4,13 +4,17 @@ import { Link } from 'react-router-dom';
 
 import aboutImage from '../../assets/images/about-water.png';
 
-const highlights = [
-  'Smart water technology',
-  'Reliable purification solutions',
-  'Sustainable water systems',
-];
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function AboutSection() {
+  const { t } = useLanguage();
+
+  const highlights = [
+    t.home.aboutSection.highlight1,
+    t.home.aboutSection.highlight2,
+    t.home.aboutSection.highlight3,
+  ];
+
   return (
     <section className="relative overflow-hidden bg-slate-50 py-14 sm:py-16 md:py-20 lg:py-24">
       <div className="pointer-events-none absolute -left-32 top-1/2 h-72 w-72 -translate-y-1/2 rounded-full bg-blue-100/50 blur-3xl" />
@@ -27,7 +31,7 @@ export default function AboutSection() {
             <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl">
               <img
                 src={aboutImage}
-                alt="SAAT Water smart water solution"
+                alt={t.home.aboutSection.imageAlt}
                 className="h-[300px] w-full object-cover sm:h-[380px] md:h-[430px] lg:h-[500px]"
               />
 
@@ -41,10 +45,12 @@ export default function AboutSection() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="absolute -bottom-4 left-4 rounded-xl border border-white/80 bg-white/95 p-4 shadow-xl backdrop-blur-sm sm:bottom-5 sm:left-5 sm:p-5"
             >
-              <p className="text-xs font-medium text-slate-500">SAAT Water</p>
+              <p className="text-xs font-medium text-slate-500">
+                {t.home.aboutSection.brand}
+              </p>
 
               <p className="mt-1 text-sm font-bold text-[#0F2F6D] sm:text-base">
-                Smart Water Solutions
+                {t.home.aboutSection.solutionTitle}
               </p>
             </motion.div>
           </motion.div>
@@ -57,17 +63,15 @@ export default function AboutSection() {
             className="pt-4 md:pt-0"
           >
             <span className="inline-flex rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#0F2F6D]">
-              About SAAT Water
+              {t.home.aboutSection.badge}
             </span>
 
             <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-[42px]">
-              Making clean water more accessible
+              {t.home.aboutSection.title}
             </h2>
 
             <p className="mt-5 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-              SAAT Water develops smart and sustainable water solutions designed
-              to improve access to clean drinking water for homes, businesses,
-              and communities.
+              {t.home.aboutSection.description}
             </p>
 
             <div className="mt-6 space-y-3">
@@ -88,7 +92,8 @@ export default function AboutSection() {
               to="/about"
               className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#1769E8] transition-colors hover:text-[#0F2F6D] sm:mt-8"
             >
-              Learn More About Us
+              {t.home.aboutSection.learnMore}
+
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </motion.div>

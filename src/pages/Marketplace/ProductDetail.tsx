@@ -1,6 +1,7 @@
 import { Link, useParams } from 'react-router-dom';
 
 import { mockProducts } from '../../data/mockProducts';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 import ProductDetailHero from '../../components/product-detail/ProductDetailHero';
 import ProductFeatures from '../../components/product-detail/ProductFeatures';
@@ -13,6 +14,7 @@ import ProductDetailCTA from '../../components/product-detail/ProductDetailCTA';
 
 export default function ProductDetail() {
   const { id } = useParams<{ id: string }>();
+  const { t } = useLanguage();
 
   const product = mockProducts.find((item) => item.id === id);
 
@@ -32,12 +34,14 @@ export default function ProductDetail() {
             to="/products#products"
             className="mt-6 inline-flex rounded-xl bg-[#0F2F6D] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#123F82]"
           >
-            Back to Products
+            {t.productDetail.backToProducts}
           </Link>
         </div>
       </section>
     );
   }
+
+  const content = t.products[product.translationKey];
 
   const relatedProducts = mockProducts
     .filter(
@@ -58,9 +62,10 @@ export default function ProductDetail() {
       <ProductFilters product={product} />
 
       <ProductSpecifications
-        specifications={product.specifications}
+        specifications={content.specifications}
         image={product.specificationImage}
-        imageAlt={`${product.name} technical specifications`}
+        imageAlt={`${content.name} ${t.productSpecifications.imageAlt}`}
+        translationKey={product.translationKey}
       />
 
       {relatedProducts.length > 0 && (

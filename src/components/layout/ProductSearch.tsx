@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Search, X } from 'lucide-react';
+
 import { mockProducts } from '../../data/mockProducts';
+import { useLanguage } from '../../contexts/LanguageContext';
 
 interface ProductSearchProps {
   isOpen: boolean;
@@ -9,6 +11,8 @@ interface ProductSearchProps {
 }
 
 export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
+  const { t } = useLanguage();
+
   const [query, setQuery] = useState('');
 
   const searchRef = useRef<HTMLDivElement>(null);
@@ -90,18 +94,19 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
 
     return mockProducts
       .map((product) => {
-        const name = product.name.toLowerCase();
+        const content = t.products[product.translationKey];
+
+        const name = content.name.toLowerCase();
 
         const category = product.category.toLowerCase();
 
         const secondaryText = [
-          product.description,
-          ...product.features,
-          ...product.filters.flatMap((filter) => [
+          content.description,
+          ...content.features,
+          ...content.filters.flatMap((filter) => [
             filter.name,
             filter.type,
             filter.purpose,
-            filter.stage ?? '',
           ]),
         ]
           .join(' ')
@@ -134,7 +139,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
       .sort((a, b) => b.score - a.score)
       .slice(0, 6)
       .map((item) => item.product);
-  }, [query]);
+  }, [query, t]);
 
   const handleProductClick = () => {
     setQuery('');
@@ -217,8 +222,8 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
               type="text"
               value={query}
               onChange={(event) => setQuery(event.target.value)}
-              placeholder="Search products..."
-              aria-label="Search products"
+              placeholder={t.search.placeholder}
+              aria-label={t.search.ariaLabel}
               className="
                 min-w-0
                 flex-1
@@ -234,7 +239,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
             <button
               type="button"
               onClick={onClose}
-              aria-label="Close search"
+              aria-label={t.search.close}
               className="
                 inline-flex
                 h-8
@@ -263,7 +268,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                   text-slate-400
                 "
               >
-                Search our products
+                {t.search.title}
               </p>
 
               <p
@@ -274,8 +279,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                   text-slate-500
                 "
               >
-                Find water vending machines, home filtration systems, and
-                replacement filters.
+                {t.search.description}
               </p>
 
               <div
@@ -303,7 +307,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                     hover:text-[#003178]
                   "
                 >
-                  Water Vending
+                  {t.search.waterVending}
                 </button>
 
                 <button
@@ -323,7 +327,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                     hover:text-[#003178]
                   "
                 >
-                  Home Filter
+                  {t.search.homeFilter}
                 </button>
 
                 <button
@@ -343,7 +347,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                     hover:text-[#003178]
                   "
                 >
-                  Replacement Filters
+                  {t.search.replacementFilters}
                 </button>
               </div>
             </div>
@@ -359,7 +363,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                     text-slate-400
                   "
                 >
-                  Products
+                  {t.search.products}
                 </p>
               </div>
 
@@ -371,96 +375,100 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                   pb-2
                 "
               >
-                {filteredProducts.map((product) => (
-                  <Link
-                    key={product.id}
-                    to={`/products/${product.id}`}
-                    onClick={handleProductClick}
-                    className="
-                      group
-                      flex
-                      items-center
-                      gap-3
-                      rounded-xl
-                      px-3
-                      py-3
-                      transition-colors
-                      hover:bg-slate-50
-                    "
-                  >
-                    <div
+                {filteredProducts.map((product) => {
+                  const content = t.products[product.translationKey];
+
+                  return (
+                    <Link
+                      key={product.id}
+                      to={`/products/${product.id}`}
+                      onClick={handleProductClick}
                       className="
+                        group
                         flex
-                        h-14
-                        w-14
-                        shrink-0
                         items-center
-                        justify-center
-                        overflow-hidden
-                        rounded-lg
-                        bg-[#F7F9FC]
+                        gap-3
+                        rounded-xl
+                        px-3
+                        py-3
+                        transition-colors
+                        hover:bg-slate-50
                       "
                     >
-                      <img
-                        src={product.image}
-                        alt={product.name}
+                      <div
                         className="
-                          h-full
-                          w-full
-                          object-contain
-                          p-1.5
+                          flex
+                          h-14
+                          w-14
+                          shrink-0
+                          items-center
+                          justify-center
+                          overflow-hidden
+                          rounded-lg
+                          bg-[#F7F9FC]
+                        "
+                      >
+                        <img
+                          src={product.image}
+                          alt={content.name}
+                          className="
+                            h-full
+                            w-full
+                            object-contain
+                            p-1.5
+                          "
+                        />
+                      </div>
+
+                      <div className="min-w-0 flex-1">
+                        <p
+                          className="
+                            truncate
+                            text-sm
+                            font-semibold
+                            text-slate-800
+                          "
+                        >
+                          {content.name}
+                        </p>
+
+                        <p
+                          className="
+                            mt-1
+                            truncate
+                            text-xs
+                            capitalize
+                            text-slate-500
+                          "
+                        >
+                          {product.category.replace(/-/g, ' ')}
+                        </p>
+
+                        <p
+                          className="
+                            mt-1
+                            text-xs
+                            font-semibold
+                            text-[#003178]
+                          "
+                        >
+                          {product.price}
+                        </p>
+                      </div>
+
+                      <ArrowRight
+                        size={17}
+                        strokeWidth={2}
+                        className="
+                          shrink-0
+                          text-slate-300
+                          transition-colors
+                          group-hover:text-[#003178]
                         "
                       />
-                    </div>
-
-                    <div className="min-w-0 flex-1">
-                      <p
-                        className="
-                          truncate
-                          text-sm
-                          font-semibold
-                          text-slate-800
-                        "
-                      >
-                        {product.name}
-                      </p>
-
-                      <p
-                        className="
-                          mt-1
-                          truncate
-                          text-xs
-                          capitalize
-                          text-slate-500
-                        "
-                      >
-                        {product.category.replace(/-/g, ' ')}
-                      </p>
-
-                      <p
-                        className="
-                          mt-1
-                          text-xs
-                          font-semibold
-                          text-[#003178]
-                        "
-                      >
-                        {product.price}
-                      </p>
-                    </div>
-
-                    <ArrowRight
-                      size={17}
-                      strokeWidth={2}
-                      className="
-                        shrink-0
-                        text-slate-300
-                        transition-colors
-                        group-hover:text-[#003178]
-                      "
-                    />
-                  </Link>
-                ))}
+                    </Link>
+                  );
+                })}
               </div>
 
               <div
@@ -488,7 +496,8 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                     hover:bg-[#EFF0FF]
                   "
                 >
-                  View all products
+                  {t.search.viewAll}
+
                   <ArrowRight size={16} strokeWidth={2} />
                 </Link>
               </div>
@@ -528,7 +537,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                   text-slate-700
                 "
               >
-                No products found
+                {t.search.noResults}
               </p>
 
               <p
@@ -539,7 +548,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                   text-slate-500
                 "
               >
-                Try searching for another product or keyword.
+                {t.search.noResultsDescription}
               </p>
             </div>
           )}

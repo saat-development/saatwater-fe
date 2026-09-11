@@ -2,7 +2,11 @@ import { motion } from 'framer-motion';
 import { ArrowRight, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+import { useLanguage } from '../../contexts/LanguageContext';
+
 export default function CTASection() {
+  const { t } = useLanguage();
+
   return (
     <section className="bg-slate-100 py-10 sm:py-12 md:py-14 lg:py-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
@@ -76,7 +80,7 @@ export default function CTASection() {
               }}
               className="inline-flex rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-blue-100"
             >
-              Smart Water Solutions
+              {t.cta.badge}
             </motion.span>
 
             <motion.h2
@@ -89,8 +93,9 @@ export default function CTASection() {
               }}
               className="mt-4 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl"
             >
-              Find the Right Water
-              <span className="block text-blue-100">Solution for You</span>
+              {t.cta.title}
+
+              <span className="block text-blue-100">{t.cta.title2}</span>
             </motion.h2>
 
             <motion.p
@@ -103,8 +108,7 @@ export default function CTASection() {
               }}
               className="mt-4 max-w-md text-sm leading-6 text-blue-100/80 sm:text-base sm:leading-7"
             >
-              Discover smart water solutions for your home, business, or
-              community.
+              {t.cta.description}
             </motion.p>
 
             <motion.div
@@ -121,7 +125,8 @@ export default function CTASection() {
                 to="/products"
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0f2f6d] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-lg sm:w-auto"
               >
-                Explore Products
+                {t.cta.explore}
+
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
 
@@ -130,7 +135,8 @@ export default function CTASection() {
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 sm:w-auto"
               >
                 <Phone className="h-4 w-4" />
-                Contact Us
+
+                {t.cta.contactUs}
               </Link>
             </motion.div>
           </div>

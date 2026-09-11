@@ -7,15 +7,11 @@ import ProductFilter, { type MarketplaceCategory } from './ProductFilter';
 import ProductGrid from './ProductGrid';
 
 import { mockProducts } from '../../data/mockProducts';
-
-const categoryLabels: Record<MarketplaceCategory, string> = {
-  all: 'All Products',
-  'water-vending': 'Water Vending',
-  'home-filter': 'Home Filter',
-  'replacement-filter': 'Replacement Filter',
-};
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function ProductCatalog() {
+  const { t } = useLanguage();
+
   const [searchParams, setSearchParams] = useSearchParams();
   const [announcement, setAnnouncement] = useState('');
 
@@ -54,6 +50,13 @@ export default function ProductCatalog() {
     startIndex + productsPerPage
   );
 
+  const categoryLabels: Record<MarketplaceCategory, string> = {
+    all: t.productFilters.all,
+    'water-vending': t.productFilters.waterVending,
+    'home-filter': t.productFilters.homeFilter,
+    'replacement-filter': t.productFilters.replacementFilter,
+  };
+
   useEffect(() => {
     if (window.location.hash !== '#products') {
       return;
@@ -74,7 +77,11 @@ export default function ProductCatalog() {
 
     setSearchParams(newSearchParams);
 
-    setAnnouncement(`Page ${page} of ${totalPages} loaded.`);
+    setAnnouncement(
+      t.marketplace.pagination.pageLoaded
+        .replace('{page}', String(page))
+        .replace('{totalPages}', String(totalPages))
+    );
 
     requestAnimationFrame(() => {
       catalogRef.current?.scrollIntoView({
@@ -112,8 +119,10 @@ export default function ProductCatalog() {
           </h2>
 
           <p className="mt-3 text-sm text-slate-500">
-            Showing {visibleProducts.length}{' '}
-            {visibleProducts.length === 1 ? 'product' : 'products'}
+            {t.productFilters.showing} {visibleProducts.length}{' '}
+            {visibleProducts.length === 1
+              ? t.productFilters.product
+              : t.productFilters.products}
           </p>
 
           <p

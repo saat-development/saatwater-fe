@@ -1,23 +1,28 @@
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
+import { useLanguage } from '../../contexts/LanguageContext';
+
 export default function ProductDetailCTA() {
+  const { t } = useLanguage();
+
   return (
     <section className="bg-slate-100 py-10 sm:py-12 md:py-14 lg:py-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         <div className="rounded-3xl bg-gradient-to-r from-[#0b3b82] to-[#1769e8] px-6 py-9 text-center sm:px-8 sm:py-11 md:px-10 md:py-12 lg:px-14 lg:py-14">
           <p className="text-sm font-semibold uppercase tracking-wider text-blue-100">
-            Get Started
+            {t.productDetailCTA.badge}
           </p>
 
           <h2 className="mt-4 text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-            Find the Right Water
-            <span className="block text-blue-100">Solution for You</span>
+            {t.productDetailCTA.title}
+            <span className="block text-blue-100">
+              {t.productDetailCTA.titleHighlight}
+            </span>
           </h2>
 
           <p className="mx-auto mt-4 max-w-md text-sm leading-6 text-blue-100/80 sm:text-base sm:leading-7">
-            Explore our water purification and vending solutions, or contact our
-            team to find the right option for your needs.
+            {t.productDetailCTA.description}
           </p>
 
           <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
@@ -25,7 +30,8 @@ export default function ProductDetailCTA() {
               to="/products#products"
               className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0f2f6d] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-lg sm:w-auto"
             >
-              Explore Products
+              {t.productDetailCTA.exploreProducts}
+
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
 
@@ -33,7 +39,7 @@ export default function ProductDetailCTA() {
               to="/contact"
               className="inline-flex w-full items-center justify-center rounded-lg border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 sm:w-auto"
             >
-              Talk to Our Team
+              {t.productDetailCTA.talkToTeam}
             </Link>
           </div>
         </div>

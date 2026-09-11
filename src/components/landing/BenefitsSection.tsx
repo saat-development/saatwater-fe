@@ -1,34 +1,34 @@
 import { Droplets, Leaf, ShieldCheck, Smartphone } from 'lucide-react';
 import { motion } from 'framer-motion';
 
-const benefits = [
-  {
-    icon: Droplets,
-    title: 'Clean & Safe',
-    description:
-      'Reliable water purification solutions designed to provide clean and safe drinking water.',
-  },
-  {
-    icon: Smartphone,
-    title: 'Smart Technology',
-    description:
-      'Modern technology makes water solutions convenient, efficient, and easy to use.',
-  },
-  {
-    icon: ShieldCheck,
-    title: 'Reliable Solutions',
-    description:
-      'Quality-focused systems designed for dependable performance and everyday use.',
-  },
-  {
-    icon: Leaf,
-    title: 'Sustainable',
-    description:
-      'Helping reduce single-use plastic and supporting a more sustainable future.',
-  },
-];
+import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function BenefitsSection() {
+  const { t } = useLanguage();
+
+  const benefits = [
+    {
+      icon: Droplets,
+      title: t.home.benefitsSection.cleanSafe.title,
+      description: t.home.benefitsSection.cleanSafe.description,
+    },
+    {
+      icon: Smartphone,
+      title: t.home.benefitsSection.smartTechnology.title,
+      description: t.home.benefitsSection.smartTechnology.description,
+    },
+    {
+      icon: ShieldCheck,
+      title: t.home.benefitsSection.reliableSolutions.title,
+      description: t.home.benefitsSection.reliableSolutions.description,
+    },
+    {
+      icon: Leaf,
+      title: t.home.benefitsSection.sustainable.title,
+      description: t.home.benefitsSection.sustainable.description,
+    },
+  ];
+
   return (
     <section className="bg-white py-14 sm:py-16 md:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 md:px-8 lg:px-10">
@@ -40,16 +40,15 @@ export default function BenefitsSection() {
           className="mx-auto max-w-2xl text-center"
         >
           <span className="inline-flex rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#0F2F6D]">
-            Why SAAT Water
+            {t.home.benefitsSection.badge}
           </span>
 
           <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-[42px]">
-            Water solutions designed for a better life
+            {t.home.benefitsSection.title}
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
-            We combine technology, quality, and sustainability to make clean
-            water more accessible for everyone.
+            {t.home.benefitsSection.description}
           </p>
         </motion.div>
 
