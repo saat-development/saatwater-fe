@@ -5,12 +5,9 @@ import waterVendingFour from '../assets/images/products/water-vending-4.webp';
 
 import waterVending1Back from '../assets/images/product-details/water-vending-1.1.webp';
 import waterVending1People from '../assets/images/product-details/water-vending-1.2.webp';
-
 import waterVending2Back from '../assets/images/product-details/water-vending-2.1.webp';
 import waterVending2People from '../assets/images/product-details/water-vending-2.2.webp';
-
 import waterVending3People from '../assets/images/product-details/water-vending-3.2.webp';
-
 import waterVending4Back from '../assets/images/product-details/water-vending-4.1.webp';
 import waterVending4People from '../assets/images/product-details/water-vending-4.2.webp';
 
@@ -21,12 +18,9 @@ import householdFilterMachine from '../assets/images/products/household-filter2.
 
 import householdMachine1Water from '../assets/images/product-details/household-filter-1.1.webp';
 import householdMachine1Part from '../assets/images/product-details/household-filter-1.2.webp';
-
 import householdMachine2Part from '../assets/images/product-details/household-filter-2.2.webp';
-
 import householdMachine3Water from '../assets/images/product-details/household-filter-3.1.webp';
 import householdMachine3Part from '../assets/images/product-details/household-filter-3.2.webp';
-
 import householdMachine4Water from '../assets/images/product-details/household-filter-4.1.webp';
 import householdMachine4Part from '../assets/images/product-details/household-filter-4.2.webp';
 
@@ -52,27 +46,18 @@ import filterMistBox1 from '../assets/images/product-details/filter-mist-4.2.web
 import filterMistBox2 from '../assets/images/product-details/filter-mist-4.3.webp';
 
 import productImage from '../assets/images/product-details/water-vending-custom.webp';
-
 import product1Image from '../assets/images/product-details/household-filter-custom-1.webp';
-
 import product2Image from '../assets/images/product-details/household-filter-custom-2.webp';
-
 import product3Image from '../assets/images/product-details/household-filter-custom-3.webp';
-
 import product4Image from '../assets/images/product-details/household-filter-custom-4.webp';
 
 import productFilter from '../assets/images/product-details/filter-custom.webp';
 
 import filterImage from '../assets/images/product-details/water-vending-filter.webp';
-
 import filter1Image from '../assets/images/product-details/household-filter-1.webp';
-
 import filter2Image from '../assets/images/product-details/household-filter-2.webp';
-
 import filter3Image from '../assets/images/product-details/household-filter-3.webp';
-
 import filter4Image from '../assets/images/product-details/household-filter-4.webp';
-
 import filter from '../assets/images/product-details/filter.webp';
 
 import type { ProductTranslationKey } from '../types/cms';
@@ -97,7 +82,6 @@ export interface Product {
   specificationImage?: string;
   filterImage?: string;
   specifications?: ProductSpecification[];
-  shopUrl?: string;
 }
 
 const product001: Product = {
@@ -137,7 +121,6 @@ const product001: Product = {
       value: '170cm × 78cm',
     },
   ],
-  shopUrl: '',
 };
 
 const product002: Product = {
@@ -146,12 +129,10 @@ const product002: Product = {
   image: waterVendingTwo,
   images: [waterVendingTwo, waterVending2Back, waterVending2People],
   price: '$1,500',
-  originalPrice: '$1,700',
   translationKey: 'product002',
   specificationImage: productImage,
   filterImage: filterImage,
   specifications: [],
-  shopUrl: '',
 };
 
 const product003: Product = {
@@ -166,7 +147,6 @@ const product003: Product = {
   specificationImage: productImage,
   filterImage: filterImage,
   specifications: [],
-  shopUrl: '',
 };
 
 const product004: Product = {
@@ -175,12 +155,10 @@ const product004: Product = {
   image: waterVendingFour,
   images: [waterVendingFour, waterVending4Back, waterVending4People],
   price: '$1,500',
-  originalPrice: '$1,700',
   translationKey: 'product004',
   specificationImage: productImage,
   filterImage: filterImage,
   specifications: [],
-  shopUrl: '',
 };
 
 const product005: Product = {
@@ -194,7 +172,6 @@ const product005: Product = {
   specificationImage: product1Image,
   filterImage: filter1Image,
   specifications: [],
-  shopUrl: '',
 };
 
 const product006: Product = {
@@ -203,12 +180,10 @@ const product006: Product = {
   image: householdFilter,
   images: [householdFilter, householdMachine2Part, householdMachine1Water],
   price: '$1,500',
-  originalPrice: '$1,700',
   translationKey: 'product006',
   specificationImage: product2Image,
   filterImage: filter2Image,
   specifications: [],
-  shopUrl: '',
 };
 
 const product007: Product = {
@@ -223,7 +198,6 @@ const product007: Product = {
   specificationImage: product3Image,
   filterImage: filter3Image,
   specifications: [],
-  shopUrl: '',
 };
 
 const product008: Product = {
@@ -236,12 +210,10 @@ const product008: Product = {
     householdMachine4Water,
   ],
   price: '$1,500',
-  originalPrice: '$1,700',
   translationKey: 'product008',
   specificationImage: product4Image,
   filterImage: filter4Image,
   specifications: [],
-  shopUrl: '',
 };
 
 const product009: Product = {
@@ -260,7 +232,6 @@ const product009: Product = {
   specificationImage: productFilter,
   filterImage: filter,
   specifications: [],
-  shopUrl: '',
 };
 
 const product010: Product = {
@@ -269,12 +240,10 @@ const product010: Product = {
   image: filterLG,
   images: [filterLG, filterLGBox, filterLGBox1, filterLGBox2],
   price: '$1,500',
-  originalPrice: '$1,700',
   translationKey: 'product010',
   specificationImage: productFilter,
   filterImage: filter,
   specifications: [],
-  shopUrl: '',
 };
 
 const product011: Product = {
@@ -288,7 +257,6 @@ const product011: Product = {
   specificationImage: productFilter,
   filterImage: filter,
   specifications: [],
-  shopUrl: '',
 };
 
 const product012: Product = {
@@ -297,13 +265,11 @@ const product012: Product = {
   image: filterMist,
   images: [filterMist, filterMistBox, filterMistBox1, filterMistBox2],
   price: '$1,500',
-  originalPrice: '$1,700',
-  isNew: true,
   translationKey: 'product012',
+  isNew: true,
   specificationImage: productFilter,
   filterImage: filter,
   specifications: [],
-  shopUrl: '',
 };
 
 export const mockProducts: Product[] = [

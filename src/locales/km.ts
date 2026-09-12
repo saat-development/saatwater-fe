@@ -258,12 +258,62 @@ const km = {
     thumbnail: 'រូបភាពតូច',
     specialOffer: 'ការផ្តល់ជូនពិសេស',
     specialPromotionalPrice: 'តម្លៃពិសេសសម្រាប់ការផ្សព្វផ្សាយ',
-    shopOnSaatMenu: 'ទិញតាម SaatMenu',
+    buyNow: 'ទិញឥឡូវនេះ',
     onlineShoppingAvailableSoon: 'ការទិញទំនិញតាមអនឡាញនឹងមានក្នុងពេលឆាប់ៗនេះ។',
     quantity: 'ចំនួន',
     decreaseQuantity: 'បន្ថយចំនួន',
     increaseQuantity: 'បង្កើនចំនួន',
     features: 'លក្ខណៈពិសេស',
+  },
+
+  buyProduct: {
+    title: 'សាកសួរអំពីផលិតផល',
+    product: 'ផលិតផល',
+    customerInformation: 'ព័ត៌មានអតិថិជន',
+    name: 'ឈ្មោះ',
+    phoneNumber: 'លេខទូរស័ព្ទ',
+    quantity: 'ចំនួន',
+    currentPrice: 'តម្លៃបច្ចុប្បន្ន',
+    originalPrice: 'តម្លៃដើម',
+    off: 'បញ្ចុះ',
+    orderSummary: 'សង្ខេបការសាកសួរ',
+    subtotal: 'សរុបរង',
+    discount: 'បញ្ចុះតម្លៃ',
+    total: 'សរុប',
+    cancel: 'បោះបង់',
+    confirm: 'ដាក់ស្នើការសាកសួរ',
+    enterName: 'បញ្ចូលឈ្មោះរបស់អ្នក',
+    enterPhone: '+855 XX XXX XXX',
+    nameRequired: 'សូមបញ្ចូលឈ្មោះរបស់អ្នក។',
+    phoneRequired: 'សូមបញ្ចូលលេខទូរស័ព្ទរបស់អ្នក។',
+  },
+
+  purchaseSuccess: {
+    title: 'បានដាក់ស្នើការសាកសួរ',
+    description:
+      'សូមអរគុណសម្រាប់ការចាប់អារម្មណ៍របស់អ្នក។ ការសាកសួរអំពីផលិតផលរបស់អ្នកត្រូវបានដាក់ស្នើដោយជោគជ័យ។',
+    referenceId: 'លេខយោងការសាកសួរ',
+
+    previewTitle: 'ការមើលជាមុននៃសំណើទិញ',
+    previewDescription:
+      'នេះជាការមើលជាមុននៃសំណើទិញរបស់អ្នក។ មិនទាន់មានការបញ្ជាទិញ ឬការសាកសួរណាមួយត្រូវបានដាក់ស្នើទេ។',
+    previewOnly: 'សម្រាប់ការមើលជាមុនប៉ុណ្ណោះ',
+    previewNotice:
+      'ព័ត៌មានរបស់អ្នកត្រូវបានបង្ហាញសម្រាប់ពិនិត្យប៉ុណ្ណោះ។ វាមិនត្រូវបានផ្ញើទៅក្រុមការងារ ឬរក្សាទុកជាការសាកសួរទេ។',
+
+    product: 'ផលិតផល',
+    quantity: 'ចំនួន',
+    customerInformation: 'ព័ត៌មានអតិថិជន',
+    name: 'ឈ្មោះ',
+    phoneNumber: 'លេខទូរស័ព្ទ',
+    orderSummary: 'សង្ខេបការសាកសួរ',
+    subtotal: 'សរុបរង',
+    discount: 'បញ្ចុះតម្លៃ',
+    total: 'សរុប',
+    inquiryReceived: 'ការសាកសួររបស់អ្នកត្រូវបានទទួល',
+    confirmationMessage:
+      'ក្រុមការងាររបស់យើងនឹងទាក់ទងអ្នកតាមរយៈលេខទូរស័ព្ទដែលបានផ្តល់ ដើម្បីពិភាក្សាអំពីផលិតផល និងជំហានបន្ទាប់។',
+    continueShopping: 'បន្តការទិញទំនិញ',
   },
 
   productDetail: {
@@ -272,7 +322,7 @@ const km = {
     viewProductImage: 'មើលរូបភាពផលិតផល',
     specialOffer: 'ការផ្តល់ជូនពិសេស',
     specialPromotionalPrice: 'តម្លៃពិសេសសម្រាប់ការផ្សព្វផ្សាយ',
-    shopOnSaatMenu: 'ទិញតាម SaatMenu',
+    buyNow: 'ទិញឥឡូវនេះ',
     onlineShoppingSoon: 'ការទិញទំនិញតាមអនឡាញនឹងមានក្នុងពេលឆាប់ៗនេះ។',
     waterVending: 'ម៉ាស៊ីនលក់ទឹក',
     homeFilter: 'តម្រងទឹកសម្រាប់គេហដ្ឋាន',
@@ -360,7 +410,7 @@ const km = {
     },
     new: 'ថ្មី',
     viewDetails: 'មើលព័ត៌មានលម្អិតរបស់ {product}',
-    shopNow: 'ទិញឥឡូវនេះ',
+    buyNow: 'ទិញឥឡូវនេះ',
   },
 
   productDetailCTA: {
@@ -1800,7 +1850,7 @@ const km = {
         'ស្វែងរកដំណោះស្រាយទឹកឆ្លាតវៃរបស់យើង ដែលរចនាឡើងដើម្បីផ្តល់ទឹកស្អាត មានសុវត្ថិភាព និងងាយស្រួលសម្រាប់មនុស្សគ្រប់រូប។',
       viewAll: 'មើលទាំងអស់',
       new: 'ថ្មី',
-      shopNow: 'ទិញឥឡូវនេះ',
+      buyNow: 'ទិញឥឡូវនេះ',
     },
 
     impactSection: {

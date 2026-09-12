@@ -2,8 +2,14 @@ import { useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
-import type { Product } from '../../data/mockProducts';
 import { useLanguage } from '../../contexts/LanguageContext';
+import type { Product } from '../../data/mockProducts';
+import type { PurchaseData } from '../../types/purchase';
+import { formatPrice } from '../../utils/formatPrice';
+import { getNumericPrice } from '../../utils/getNumericPrice';
+
+import BuyProductModal from './BuyProductModal';
+import PurchaseSuccess from './PurchaseSuccess';
 
 interface ProductDetailHeroProps {
   product: Product;
@@ -30,6 +36,21 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
 
   const [selectedImage, setSelectedImage] = useState(0);
   const [quantity, setQuantity] = useState(1);
+  const [isBuyModalOpen, setIsBuyModalOpen] = useState(false);
+  const [purchaseData, setPurchaseData] = useState<PurchaseData | null>(null);
+  const [isSuccessOpen, setIsSuccessOpen] = useState(false);
+  const [inquiryReference, setInquiryReference] = useState('');
+
+  const currentPrice = getNumericPrice(product.price);
+
+  const originalPrice = product.originalPrice
+    ? getNumericPrice(product.originalPrice)
+    : currentPrice;
+
+  const hasDiscount =
+    Boolean(product.originalPrice) && originalPrice > currentPrice;
+
+  const discountAmount = hasDiscount ? originalPrice - currentPrice : 0;
 
   const locationState = location.state as ProductDetailLocationState | null;
 
@@ -66,13 +87,40 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
     setQuantity((current) => current + 1);
   };
 
+  const handleOpenBuyModal = () => {
+    setIsBuyModalOpen(true);
+  };
+
+  const handleCloseBuyModal = () => {
+    setIsBuyModalOpen(false);
+  };
+
+  const handleContinuePurchase = (data: PurchaseData) => {
+    setPurchaseData(data);
+    setInquiryReference(`SAAT-${Date.now()}`);
+    setIsBuyModalOpen(false);
+    setIsSuccessOpen(true);
+  };
+
+  const handleCloseSuccess = () => {
+    setIsSuccessOpen(false);
+    setPurchaseData(null);
+    setInquiryReference('');
+  };
+
+  const handleContinueShopping = () => {
+    handleCloseSuccess();
+    setQuantity(1);
+    handleBack();
+  };
+
   return (
     <section className="overflow-hidden bg-gradient-to-b from-[#f4f9ff] to-white">
       <div className="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 md:py-12 lg:px-8 lg:py-16">
         <button
           type="button"
           onClick={handleBack}
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#003178] transition hover:text-[#1769e8]"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#003178] transition hover:text-[#1769e8] focus:outline-none focus:ring-2 focus:ring-[#1769e8] focus:ring-offset-2"
         >
           <ArrowLeft size={16} />
           {t.productDetailHero.backToProducts}
@@ -145,20 +193,20 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
                   {product.price}
                 </span>
 
-                {product.originalPrice && (
+                {hasDiscount && (
                   <>
                     <span className="text-lg text-slate-400 line-through">
                       {product.originalPrice}
                     </span>
 
                     <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-600">
-                      {t.productDetailHero.specialOffer}
+                      {formatPrice(discountAmount)} {t.buyProduct.off}
                     </span>
                   </>
                 )}
               </div>
 
-              {product.originalPrice && (
+              {hasDiscount && (
                 <p className="mt-2 text-sm text-slate-500">
                   {t.productDetailHero.specialPromotionalPrice}
                 </p>
@@ -177,7 +225,7 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
                     onClick={handleDecreaseQuantity}
                     disabled={quantity === 1}
                     aria-label={t.productDetailHero.decreaseQuantity}
-                    className="flex h-11 w-10 items-center justify-center bg-[#f4f9ff] text-xl font-semibold text-[#0f2f6d] transition hover:bg-[#e3efff] disabled:cursor-not-allowed disabled:opacity-40 sm:w-11"
+                    className="flex h-11 w-10 items-center justify-center bg-[#f4f9ff] text-xl font-semibold text-[#0f2f6d] transition hover:bg-[#e3efff] disabled:cursor-not-allowed disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#1769e8] sm:w-11"
                   >
                     −
                   </button>
@@ -193,7 +241,7 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
                     type="button"
                     onClick={handleIncreaseQuantity}
                     aria-label={t.productDetailHero.increaseQuantity}
-                    className="flex h-11 w-10 items-center justify-center bg-[#f4f9ff] text-xl font-semibold text-[#0f2f6d] transition hover:bg-[#e3efff] sm:w-11"
+                    className="flex h-11 w-10 items-center justify-center bg-[#f4f9ff] text-xl font-semibold text-[#0f2f6d] transition hover:bg-[#e3efff] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#1769e8] sm:w-11"
                   >
                     +
                   </button>
@@ -201,43 +249,42 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
               </div>
 
               <div className="min-w-0 flex-1">
-                {product.shopUrl ? (
-                  <a
-                    href={product.shopUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[#0f2f6d] px-3 text-xs font-semibold text-white transition hover:bg-[#123f82] sm:gap-2 sm:px-4 sm:text-sm md:h-12 md:px-5"
-                  >
-                    <span className="truncate">
-                      {t.productDetailHero.shopOnSaatMenu}
-                    </span>
+                <button
+                  type="button"
+                  onClick={handleOpenBuyModal}
+                  className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[#0f2f6d] px-3 text-xs font-semibold text-white transition hover:bg-[#123f82] active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-[#1769e8] focus:ring-offset-2 sm:gap-2 sm:px-4 sm:text-sm md:h-12 md:px-5"
+                >
+                  <span className="truncate">{t.productDetailHero.buyNow}</span>
 
-                    <ArrowRight size={18} className="shrink-0" />
-                  </a>
-                ) : (
-                  <button
-                    type="button"
-                    disabled
-                    className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-slate-300 px-3 text-xs font-semibold text-white sm:gap-2 sm:px-4 sm:text-sm md:h-12 md:px-5"
-                  >
-                    <span className="truncate">
-                      {t.productDetailHero.shopOnSaatMenu}
-                    </span>
-
-                    <ArrowRight size={18} className="shrink-0" />
-                  </button>
-                )}
+                  <ArrowRight size={18} className="shrink-0" />
+                </button>
               </div>
             </div>
-
-            {!product.shopUrl && (
-              <p className="mt-2 text-xs text-slate-500">
-                {t.productDetailHero.onlineShoppingAvailableSoon}
-              </p>
-            )}
           </div>
         </div>
       </div>
+
+      {isBuyModalOpen && (
+        <BuyProductModal
+          product={product}
+          productName={content.name}
+          initialQuantity={quantity}
+          isOpen={isBuyModalOpen}
+          onClose={handleCloseBuyModal}
+          onContinue={handleContinuePurchase}
+        />
+      )}
+
+      {purchaseData && (
+        <PurchaseSuccess
+          purchaseData={purchaseData}
+          productName={content.name}
+          inquiryReference={inquiryReference}
+          isOpen={isSuccessOpen}
+          onClose={handleCloseSuccess}
+          onContinueShopping={handleContinueShopping}
+        />
+      )}
     </section>
   );
 }

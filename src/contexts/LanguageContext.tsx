@@ -39,7 +39,7 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
   const [language, setLanguageState] = useState<Language>(() => {
     const savedLanguage = localStorage.getItem('language');
 
-    return savedLanguage === 'KM' ? 'KM' : 'EN';
+    return savedLanguage === 'EN' ? 'EN' : 'KM';
   });
 
   const setLanguage = useCallback((newLanguage: Language) => {

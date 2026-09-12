@@ -253,8 +253,7 @@ const en = {
     thumbnail: 'thumbnail',
     specialOffer: 'Special Offer',
     specialPromotionalPrice: 'Special promotional price',
-    shopOnSaatMenu: 'Shop on SaatMenu',
-    onlineShoppingAvailableSoon: 'Online shopping will be available soon.',
+    buyNow: 'Buy now',
     quantity: 'Quantity',
     decreaseQuantity: 'Decrease quantity',
     increaseQuantity: 'Increase quantity',
@@ -267,11 +266,62 @@ const en = {
     viewProductImage: 'View product image',
     specialOffer: 'Special Offer',
     specialPromotionalPrice: 'Special promotional price',
-    shopOnSaatMenu: 'Shop on SaatMenu',
+    buyNow: 'Buy now',
     onlineShoppingSoon: 'Online shopping will be available soon.',
     waterVending: 'Water Vending',
     homeFilter: 'Home Filter',
     replacementFilter: 'Replacement Filter',
+  },
+
+  buyProduct: {
+    title: 'Product Inquiry',
+    product: 'Product',
+    customerInformation: 'Customer Information',
+    name: 'Name',
+    phoneNumber: 'Phone Number',
+    quantity: 'Quantity',
+    currentPrice: 'Current Price',
+    originalPrice: 'Original Price',
+    off: 'OFF',
+    orderSummary: 'Inquiry Summary',
+    subtotal: 'Subtotal',
+    discount: 'Discount',
+    total: 'Total',
+    cancel: 'Cancel',
+    confirm: 'Submit Inquiry',
+    enterName: 'Enter your name',
+    enterPhone: '+855 XX XXX XXX',
+    nameRequired: 'Please enter your name.',
+    phoneRequired: 'Please enter your phone number.',
+  },
+
+  purchaseSuccess: {
+    title: 'Inquiry Submitted',
+    description:
+      'Thank you for your interest. Your product inquiry has been submitted successfully.',
+
+    referenceId: 'Inquiry Reference',
+
+    previewTitle: 'Purchase Request Preview',
+    previewDescription:
+      'This is a preview of your purchase request. No order or inquiry has been submitted yet.',
+    previewOnly: 'Preview only',
+    previewNotice:
+      'Your information has only been displayed for review. It has not been sent to our team or stored as an inquiry.',
+
+    product: 'Product',
+    quantity: 'Quantity',
+    customerInformation: 'Customer Information',
+    name: 'Name',
+    phoneNumber: 'Phone Number',
+    orderSummary: 'Inquiry Summary',
+    subtotal: 'Subtotal',
+    discount: 'Discount',
+    total: 'Total',
+    inquiryReceived: 'Your inquiry has been received',
+    confirmationMessage:
+      'Our team will contact you using the phone number provided to discuss the product and next steps.',
+    continueShopping: 'Continue Shopping',
   },
 
   productFeatures: {
@@ -355,7 +405,7 @@ const en = {
     },
     new: 'New',
     viewDetails: 'View {product} details',
-    shopNow: 'Shop Now',
+    buyNow: 'Buy Now',
   },
 
   productDetailCTA: {
@@ -1969,7 +2019,7 @@ const en = {
         'Explore our smart water solutions designed to provide clean, safe, and convenient water for everyone.',
       viewAll: 'View All',
       new: 'New',
-      shopNow: 'Shop Now',
+      buyNow: 'Buy Now',
     },
 
     impactSection: {
