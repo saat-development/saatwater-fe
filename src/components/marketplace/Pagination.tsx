@@ -37,7 +37,24 @@ export default function Pagination({
         onClick={handlePrevious}
         disabled={currentPage === 1}
         aria-label="Previous page"
-        className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-[#003178] hover:text-[#003178] disabled:cursor-not-allowed disabled:opacity-40"
+        className="
+          flex
+          h-10
+          w-10
+          items-center
+          justify-center
+          rounded-lg
+          border
+          border-[#D9E8E5]
+          bg-white
+          text-[#405A56]
+          transition-colors
+          hover:border-[#33A897]
+          hover:bg-[#F4FBF9]
+          hover:text-[#247D72]
+          disabled:cursor-not-allowed
+          disabled:opacity-40
+        "
       >
         <ChevronLeft size={18} />
       </button>
@@ -56,8 +73,8 @@ export default function Pagination({
               className={[
                 'flex h-10 min-w-10 items-center justify-center rounded-lg px-3 text-sm font-medium transition-colors',
                 isActive
-                  ? 'bg-[#003178] text-white'
-                  : 'border border-slate-200 bg-white text-slate-700 hover:border-[#003178] hover:text-[#003178]',
+                  ? 'bg-[#33A897] text-white hover:bg-[#247D72]'
+                  : 'border border-[#D9E8E5] bg-white text-[#405A56] hover:border-[#33A897] hover:bg-[#F4FBF9] hover:text-[#247D72]',
               ].join(' ')}
             >
               {page}
@@ -71,7 +88,24 @@ export default function Pagination({
         onClick={handleNext}
         disabled={currentPage === totalPages}
         aria-label="Next page"
-        className="flex h-10 w-10 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-600 transition-colors hover:border-[#003178] hover:text-[#003178] disabled:cursor-not-allowed disabled:opacity-40"
+        className="
+          flex
+          h-10
+          w-10
+          items-center
+          justify-center
+          rounded-lg
+          border
+          border-[#D9E8E5]
+          bg-white
+          text-[#405A56]
+          transition-colors
+          hover:border-[#33A897]
+          hover:bg-[#F4FBF9]
+          hover:text-[#247D72]
+          disabled:cursor-not-allowed
+          disabled:opacity-40
+        "
       >
         <ChevronRight size={18} />
       </button>

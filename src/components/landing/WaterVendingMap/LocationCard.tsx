@@ -156,7 +156,7 @@ const LocationCard = ({ location }: LocationCardProps) => {
             bg-white
             shadow-2xl
             ring-1
-            ring-black/5
+            ring-[#D9E8E5]
           "
         >
           <div className="p-3.5 md:p-4">
@@ -168,7 +168,7 @@ const LocationCard = ({ location }: LocationCardProps) => {
                   shrink-0
                   overflow-hidden
                   rounded-xl
-                  bg-[#0F2F6D]/5
+                  bg-[#F4FBF9]
                   md:h-[125px]
                   md:w-[100px]
                 "
@@ -206,15 +206,15 @@ const LocationCard = ({ location }: LocationCardProps) => {
                     items-center
                     justify-center
                     rounded-full
-                    text-[#0F2F6D]
+                    text-[#247D72]
                     transition-all
                     duration-200
                     hover:translate-x-0.5
-                    hover:bg-[#0F2F6D]/10
-                    hover:text-[#0f4fcf]
+                    hover:bg-[#DDF3EF]
+                    hover:text-[#33A897]
                     focus:outline-none
                     focus:ring-2
-                    focus:ring-[#0F2F6D]/30
+                    focus:ring-[#33A897]/30
                     active:scale-95
                   "
                   aria-label={t.locationCard.viewDetails}
@@ -229,7 +229,7 @@ const LocationCard = ({ location }: LocationCardProps) => {
                     text-sm
                     font-bold
                     leading-5
-                    text-slate-900
+                    text-[#183331]
                     md:text-base
                     md:leading-6
                   "
@@ -244,7 +244,7 @@ const LocationCard = ({ location }: LocationCardProps) => {
                       truncate
                       text-[11px]
                       font-medium
-                      text-[#0F2F6D]
+                      text-[#247D72]
                       md:text-xs
                     "
                   >
@@ -260,7 +260,7 @@ const LocationCard = ({ location }: LocationCardProps) => {
                       items-start
                       gap-2
                       text-xs
-                      text-slate-500
+                      text-[#607572]
                       md:text-sm
                     "
                   >
@@ -269,6 +269,7 @@ const LocationCard = ({ location }: LocationCardProps) => {
                         h-4
                         w-4
                         shrink-0
+                        text-[#33A897]
                         md:h-[18px]
                         md:w-[18px]
                       "
@@ -289,13 +290,13 @@ const LocationCard = ({ location }: LocationCardProps) => {
                       md:text-sm
                     "
                   >
-                    <ClockIcon className="h-4 w-4 shrink-0 text-[#0F2F6D]" />
+                    <ClockIcon className="h-4 w-4 shrink-0 text-[#33A897]" />
 
                     <span
                       className="
                         truncate
                         font-medium
-                        text-slate-500
+                        text-[#607572]
                       "
                     >
                       {openingHours}

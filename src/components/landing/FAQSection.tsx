@@ -1,4 +1,5 @@
 import { useState } from 'react';
+
 import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronDown, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -16,9 +17,9 @@ export default function FAQSection() {
 
   return (
     <section className="relative overflow-hidden bg-white py-14 sm:py-16 md:py-20 lg:py-24">
-      <div className="pointer-events-none absolute -right-40 top-0 h-80 w-80 rounded-full bg-blue-50 blur-3xl" />
+      <div className="pointer-events-none absolute -right-40 top-0 h-80 w-80 rounded-full bg-[#DDF3EF]/60 blur-3xl" />
 
-      <div className="pointer-events-none absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-cyan-50 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -left-40 h-80 w-80 rounded-full bg-[#DDF3EF]/40 blur-3xl" />
 
       <div className="relative mx-auto max-w-5xl px-5 sm:px-6 md:px-8 lg:px-10">
         <motion.div
@@ -28,19 +29,19 @@ export default function FAQSection() {
           transition={{ duration: 0.6 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="inline-flex rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#0F2F6D]">
+          <span className="inline-flex rounded-full border border-[#D9E8E5] bg-[#DDF3EF] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#247D72]">
             {t.home.faqSection.badge}
           </span>
 
-          <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#183331] sm:text-4xl lg:text-5xl">
             {t.home.faqSection.title}
 
-            <span className="block text-[#1769E8]">
+            <span className="block text-[#33A897]">
               {t.home.faqSection.title2}
             </span>
           </h2>
 
-          <p className="mt-4 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+          <p className="mt-4 text-sm leading-6 text-[#607572] sm:text-base sm:leading-7">
             {t.home.faqSection.description}
           </p>
         </motion.div>
@@ -61,8 +62,8 @@ export default function FAQSection() {
                 }}
                 className={`overflow-hidden rounded-2xl border transition-all duration-300 ${
                   isOpen
-                    ? 'border-blue-100 bg-blue-50/40 shadow-sm'
-                    : 'border-slate-200 bg-white hover:border-blue-100'
+                    ? 'border-[#33A897]/40 bg-[#F4FBF9] shadow-sm'
+                    : 'border-[#D9E8E5] bg-white hover:border-[#33A897]/40'
                 }`}
               >
                 <button
@@ -73,7 +74,7 @@ export default function FAQSection() {
                 >
                   <span
                     className={`text-sm font-semibold leading-6 sm:text-base ${
-                      isOpen ? 'text-[#0F2F6D]' : 'text-slate-900'
+                      isOpen ? 'text-[#247D72]' : 'text-[#183331]'
                     }`}
                   >
                     {faq.question}
@@ -82,8 +83,8 @@ export default function FAQSection() {
                   <span
                     className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition ${
                       isOpen
-                        ? 'bg-[#1769E8] text-white'
-                        : 'bg-slate-100 text-slate-600'
+                        ? 'bg-[#33A897] text-white'
+                        : 'bg-[#DDF3EF] text-[#247D72]'
                     }`}
                   >
                     <ChevronDown
@@ -103,7 +104,7 @@ export default function FAQSection() {
                       transition={{ duration: 0.25 }}
                     >
                       <div className="px-4 pb-5 pr-14 sm:px-6 sm:pb-6">
-                        <p className="text-sm leading-6 text-slate-600 sm:leading-7">
+                        <p className="text-sm leading-6 text-[#607572] sm:leading-7">
                           {faq.answer}
                         </p>
                       </div>
@@ -122,15 +123,14 @@ export default function FAQSection() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="mt-8 flex flex-col items-center justify-center gap-3 text-center sm:flex-row"
         >
-          <div className="flex items-center gap-2 text-sm text-slate-500">
-            <MessageCircle className="h-4 w-4 text-[#1769E8]" />
-
+          <div className="flex items-center gap-2 text-sm text-[#607572]">
+            <MessageCircle className="h-4 w-4 text-[#33A897]" />
             {t.home.faqSection.stillHaveQuestions}
           </div>
 
           <Link
             to="/contact"
-            className="text-sm font-semibold text-[#1769E8] transition hover:text-[#0F2F6D]"
+            className="text-sm font-semibold text-[#247D72] transition hover:text-[#33A897]"
           >
             {t.home.faqSection.talkToTeam}
           </Link>

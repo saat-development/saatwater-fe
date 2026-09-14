@@ -28,18 +28,18 @@ export default function ContactInfo() {
   ];
 
   return (
-    <section className="border-b border-slate-200 bg-white">
+    <section className="border-b border-[#D9E8E5] bg-white">
       <div className="mx-auto max-w-7xl px-6 py-12 sm:px-8 md:py-16 lg:px-12 lg:py-20">
         <div className="mx-auto max-w-3xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-[#1769e8]">
+          <p className="text-sm font-semibold uppercase tracking-wider text-[#247D72]">
             {t.contactInfo.badge}
           </p>
 
-          <h2 className="mt-2 text-3xl font-bold text-slate-900 sm:text-4xl">
+          <h2 className="mt-2 text-3xl font-bold text-[#183331] sm:text-4xl">
             {t.contactInfo.title}
           </h2>
 
-          <p className="mt-4 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+          <p className="mt-4 text-sm leading-6 text-[#607572] sm:text-base sm:leading-7">
             {t.contactInfo.description}
           </p>
         </div>
@@ -59,21 +59,21 @@ export default function ContactInfo() {
                   ? 'noopener noreferrer'
                   : undefined
               }
-              className="group rounded-2xl border border-slate-200 bg-white p-5 transition duration-200 hover:-translate-y-1 hover:border-blue-200 hover:shadow-md md:p-6"
+              className="group rounded-2xl border border-[#D9E8E5] bg-white p-5 transition duration-200 hover:-translate-y-1 hover:border-[#33A897] hover:shadow-md hover:shadow-[#247D72]/10 md:p-6"
             >
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#1769e8] md:text-sm">
+              <p className="text-xs font-semibold uppercase tracking-wider text-[#247D72] md:text-sm">
                 {item.title}
               </p>
 
-              <p className="mt-2 break-words text-base font-bold text-slate-900 md:text-lg">
+              <p className="mt-2 break-words text-base font-bold text-[#183331] md:text-lg">
                 {item.value}
               </p>
 
-              <p className="mt-2 text-sm leading-6 text-slate-500">
+              <p className="mt-2 text-sm leading-6 text-[#607572]">
                 {item.description}
               </p>
 
-              <span className="mt-4 inline-flex text-sm font-semibold text-[#0f2f6d] transition-colors group-hover:text-[#1769e8]">
+              <span className="mt-4 inline-flex text-sm font-semibold text-[#247D72] transition-colors group-hover:text-[#33A897]">
                 {item.action}
               </span>
             </a>

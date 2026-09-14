@@ -30,15 +30,15 @@ export default function ProductSpecifications({
     <section id="specifications" className="bg-white">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-16 lg:px-8 lg:py-20">
         <div className="mx-auto max-w-2xl text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-[#1769E8]">
+          <p className="text-sm font-semibold uppercase tracking-wider text-[#247D72]">
             {t.productSpecifications.badge}
           </p>
 
-          <h2 className="mt-2 text-2xl font-bold text-[#0F2F6D] sm:text-3xl lg:text-4xl">
+          <h2 className="mt-2 text-2xl font-bold text-[#183331] sm:text-3xl lg:text-4xl">
             {t.productSpecifications.title}
           </h2>
 
-          <p className="mt-4 text-sm leading-6 text-slate-600 sm:text-base">
+          <p className="mt-4 text-sm leading-6 text-[#607572] sm:text-base">
             {t.productSpecifications.description}
           </p>
         </div>
@@ -49,7 +49,7 @@ export default function ProductSpecifications({
           }`}
         >
           {image && (
-            <div className="flex min-h-[300px] items-center justify-center rounded-3xl bg-[#F4F9FF] p-6 sm:min-h-[400px] sm:p-8 lg:min-h-[500px]">
+            <div className="flex min-h-[300px] items-center justify-center rounded-3xl border border-[#D9E8E5] bg-[#F4FBF9] p-6 sm:min-h-[400px] sm:p-8 lg:min-h-[500px]">
               <img
                 src={image}
                 alt={imageAlt || t.productSpecifications.imageAlt}
@@ -58,9 +58,9 @@ export default function ProductSpecifications({
             </div>
           )}
 
-          <div className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm">
-            <div className="border-b border-slate-100 bg-slate-50 px-5 py-4 sm:px-6">
-              <h3 className="text-base font-bold text-[#0F2F6D] sm:text-lg">
+          <div className="overflow-hidden rounded-2xl border border-[#D9E8E5] bg-white shadow-sm">
+            <div className="border-b border-[#D9E8E5] bg-[#F4FBF9] px-5 py-4 sm:px-6">
+              <h3 className="text-base font-bold text-[#183331] sm:text-lg">
                 {t.productSpecifications.detailed}
               </h3>
             </div>
@@ -71,15 +71,15 @@ export default function ProductSpecifications({
                   key={`${specification.label}-${index}`}
                   className={`grid grid-cols-1 gap-1 px-5 py-4 sm:grid-cols-2 sm:gap-6 sm:px-6 sm:py-5 ${
                     index !== translatedSpecifications.length - 1
-                      ? 'border-b border-slate-100'
+                      ? 'border-b border-[#D9E8E5]'
                       : ''
                   }`}
                 >
-                  <span className="text-sm font-medium text-slate-500">
+                  <span className="text-sm font-medium text-[#8A9A97]">
                     {specification.label}
                   </span>
 
-                  <span className="text-sm font-semibold text-slate-900 sm:text-right">
+                  <span className="text-sm font-semibold text-[#183331] sm:text-right">
                     {specification.value}
                   </span>
                 </div>

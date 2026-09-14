@@ -28,11 +28,8 @@ export default function ProductCard({
   const { t } = useLanguage();
 
   const [isBuyModalOpen, setIsBuyModalOpen] = useState(false);
-
   const [purchaseData, setPurchaseData] = useState<PurchaseData | null>(null);
-
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
-
   const [inquiryReference, setInquiryReference] = useState('');
 
   const productName = t.products[product.translationKey].name;
@@ -75,7 +72,7 @@ export default function ProductCard({
 
   return (
     <>
-      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg">
+      <article className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#D9E8E5] bg-white transition duration-300 hover:-translate-y-1 hover:border-[#33A897] hover:shadow-lg hover:shadow-[#247D72]/10">
         <Link
           to={`/products/${product.id}`}
           state={{
@@ -88,9 +85,9 @@ export default function ProductCard({
             productName
           )}
         >
-          <div className="relative flex h-72 w-full items-center justify-center overflow-hidden bg-slate-50 p-4 sm:h-80">
+          <div className="relative flex h-72 w-full items-center justify-center overflow-hidden bg-[#F4FBF9] p-4 sm:h-80">
             {product.isNew && (
-              <span className="absolute left-4 top-4 z-10 rounded-full bg-[#1769e8] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+              <span className="absolute left-4 top-4 z-10 rounded-full bg-[#33A897] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
                 {t.relatedProducts.new}
               </span>
             )}
@@ -104,15 +101,15 @@ export default function ProductCard({
           </div>
 
           <div className="flex flex-1 flex-col p-5 md:p-6">
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#003178]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#247D72]">
               {categoryLabel}
             </p>
 
-            <h2 className="mt-3 text-xl font-semibold text-slate-900 transition-colors group-hover:text-[#1769e8]">
+            <h2 className="mt-3 text-xl font-semibold text-[#183331] transition-colors group-hover:text-[#247D72]">
               {productName}
             </h2>
 
-            <p className="mt-3 line-clamp-2 text-sm leading-6 text-slate-600">
+            <p className="mt-3 line-clamp-2 text-sm leading-6 text-[#607572]">
               {t.products[product.translationKey].description}
             </p>
           </div>
@@ -120,13 +117,13 @@ export default function ProductCard({
 
         <div className="flex items-center justify-between gap-4 p-5 pt-0 md:p-6 md:pt-0">
           <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="text-lg font-bold text-[#003178]">
+            <span className="text-lg font-bold text-[#247D72]">
               {formatPrice(currentPrice)}
             </span>
 
             {hasDiscount && (
               <>
-                <span className="text-sm font-medium text-slate-400 line-through">
+                <span className="text-sm font-medium text-[#8A9A97] line-through">
                   {formatPrice(originalPrice)}
                 </span>
 
@@ -140,7 +137,7 @@ export default function ProductCard({
           <button
             type="button"
             onClick={handleBuy}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#003178] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0f4a9c]"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#33A897] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#247D72]"
           >
             {t.relatedProducts.buyNow}
             <ArrowRight size={16} />

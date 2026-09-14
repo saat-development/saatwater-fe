@@ -76,7 +76,7 @@ const LocationDetail = ({
         flex
         items-center
         justify-center
-        bg-slate-950/55
+        bg-[#183331]/55
         p-2
         backdrop-blur-sm
         md:p-4
@@ -111,7 +111,7 @@ const LocationDetail = ({
             relative
             shrink-0
             border-b
-            border-slate-100
+            border-[#D9E8E5]
             bg-white
             px-4
             py-4
@@ -133,16 +133,16 @@ const LocationDetail = ({
               items-center
               justify-center
               rounded-full
-              bg-slate-100
+              bg-[#F4FBF9]
               text-xl
               leading-none
-              text-slate-500
+              text-[#607572]
               transition
-              hover:bg-slate-200
-              hover:text-slate-800
+              hover:bg-[#DDF3EF]
+              hover:text-[#247D72]
               focus:outline-none
               focus:ring-2
-              focus:ring-[#0F2F6D]/30
+              focus:ring-[#33A897]/30
               active:scale-95
               md:right-4
               md:top-4
@@ -159,7 +159,7 @@ const LocationDetail = ({
                 font-semibold
                 uppercase
                 tracking-[0.18em]
-                text-[#0F2F6D]
+                text-[#247D72]
                 md:text-xs
               "
             >
@@ -174,7 +174,7 @@ const LocationDetail = ({
                 text-lg
                 font-bold
                 leading-6
-                text-slate-900
+                text-[#183331]
                 md:text-2xl
                 md:leading-8
               "
@@ -231,7 +231,7 @@ const LocationDetail = ({
                   <div
                     className="
                       rounded-2xl
-                      bg-slate-50
+                      bg-[#F4FBF9]
                       p-3.5
                       md:p-4
                     "
@@ -246,7 +246,7 @@ const LocationDetail = ({
                           items-center
                           justify-center
                           rounded-xl
-                          bg-[#0F2F6D]/10
+                          bg-[#DDF3EF]
                           md:h-10
                           md:w-10
                         "
@@ -261,7 +261,7 @@ const LocationDetail = ({
                             font-semibold
                             uppercase
                             tracking-wider
-                            text-slate-400
+                            text-[#8A9A97]
                             md:text-xs
                           "
                         >
@@ -274,7 +274,7 @@ const LocationDetail = ({
                             text-xs
                             font-medium
                             leading-5
-                            text-[#0F2F6D]
+                            text-[#247D72]
                             md:text-sm
                           "
                         >
@@ -286,7 +286,7 @@ const LocationDetail = ({
                             className="
                               mt-1
                               text-xs
-                              text-slate-500
+                              text-[#607572]
                               md:text-sm
                             "
                           >
@@ -302,7 +302,7 @@ const LocationDetail = ({
                   <div
                     className="
                       rounded-2xl
-                      bg-slate-50
+                      bg-[#F4FBF9]
                       p-3.5
                       md:p-4
                     "
@@ -318,7 +318,7 @@ const LocationDetail = ({
                           justify-center
                           overflow-hidden
                           rounded-xl
-                          bg-[#0F2F6D]/10
+                          bg-[#DDF3EF]
                           md:h-10
                           md:w-10
                         "
@@ -340,7 +340,7 @@ const LocationDetail = ({
                             font-semibold
                             uppercase
                             tracking-wider
-                            text-slate-400
+                            text-[#8A9A97]
                             md:text-xs
                           "
                         >
@@ -353,7 +353,7 @@ const LocationDetail = ({
                             truncate
                             text-xs
                             font-semibold
-                            text-slate-700
+                            text-[#405A56]
                             md:text-sm
                           "
                         >
@@ -368,7 +368,7 @@ const LocationDetail = ({
                   <div
                     className="
                       rounded-2xl
-                      bg-slate-50
+                      bg-[#F4FBF9]
                       p-3.5
                       md:p-4
                     "
@@ -383,12 +383,12 @@ const LocationDetail = ({
                           items-center
                           justify-center
                           rounded-full
-                          bg-[#0F2F6D]/10
+                          bg-[#DDF3EF]
                           md:h-10
                           md:w-10
                         "
                       >
-                        <ClockIcon className="h-4 w-4 text-[#0F2F6D] md:h-5 md:w-5" />
+                        <ClockIcon className="h-4 w-4 text-[#33A897] md:h-5 md:w-5" />
                       </div>
 
                       <div className="min-w-0">
@@ -398,7 +398,7 @@ const LocationDetail = ({
                             font-semibold
                             uppercase
                             tracking-wider
-                            text-slate-400
+                            text-[#8A9A97]
                             md:text-xs
                           "
                         >
@@ -411,7 +411,7 @@ const LocationDetail = ({
                             truncate
                             text-xs
                             font-semibold
-                            text-[#0F2F6D]
+                            text-[#247D72]
                             md:text-sm
                           "
                         >
@@ -426,7 +426,7 @@ const LocationDetail = ({
                   <div
                     className="
                       rounded-2xl
-                      bg-slate-50
+                      bg-[#F4FBF9]
                       p-3.5
                       md:p-4
                     "
@@ -463,7 +463,7 @@ const LocationDetail = ({
                             font-semibold
                             uppercase
                             tracking-wider
-                            text-slate-400
+                            text-[#8A9A97]
                             md:text-xs
                           "
                         >
@@ -475,7 +475,7 @@ const LocationDetail = ({
                             mt-1
                             text-xs
                             font-semibold
-                            text-slate-700
+                            text-[#405A56]
                             md:text-sm
                           "
                         >
@@ -492,7 +492,7 @@ const LocationDetail = ({
                   order-first
                   overflow-hidden
                   rounded-2xl
-                  bg-slate-50
+                  bg-[#F4FBF9]
                   md:order-last
                 "
               >
@@ -523,7 +523,7 @@ const LocationDetail = ({
                   font-semibold
                   uppercase
                   tracking-wider
-                  text-slate-400
+                  text-[#8A9A97]
                   md:text-xs
                 "
               >
@@ -598,7 +598,7 @@ const LocationDetail = ({
                           line-clamp-2
                           text-[11px]
                           leading-4
-                          text-slate-500
+                          text-[#607572]
                           md:text-xs
                         "
                       >
@@ -638,7 +638,7 @@ const LocationDetail = ({
                     font-semibold
                     uppercase
                     tracking-wider
-                    text-slate-400
+                    text-[#8A9A97]
                     md:text-xs
                   "
                 >
@@ -651,12 +651,12 @@ const LocationDetail = ({
                       key={payment.code}
                       className="
                         rounded-full
-                        bg-[#0F2F6D]/10
+                        bg-[#DDF3EF]
                         px-3
                         py-1.5
                         text-xs
                         font-medium
-                        text-[#0F2F6D]
+                        text-[#247D72]
                       "
                     >
                       {payment.name}
@@ -678,7 +678,7 @@ const LocationDetail = ({
                   justify-center
                   gap-2
                   rounded-full
-                  bg-[#0F2F6D]
+                  bg-[#33A897]
                   px-4
                   py-3
                   text-sm
@@ -686,11 +686,11 @@ const LocationDetail = ({
                   text-white
                   shadow-sm
                   transition
-                  hover:bg-[#0f4fcf]
+                  hover:bg-[#247D72]
                   hover:shadow-md
                   focus:outline-none
                   focus:ring-2
-                  focus:ring-[#0F2F6D]/40
+                  focus:ring-[#33A897]/40
                   focus:ring-offset-2
                   active:scale-[0.99]
                   md:px-5
@@ -708,7 +708,7 @@ const LocationDetail = ({
                   text-center
                   text-[11px]
                   leading-5
-                  text-slate-400
+                  text-[#8A9A97]
                   md:mt-3
                   md:text-xs
                 "
@@ -731,7 +731,7 @@ export const LocationIcon = ({ className = '' }: IconProps) => {
         h-5
         w-5
         shrink-0
-        text-[#0F2F6D]
+        text-[#33A897]
         ${className}
       `}
       fill="none"
@@ -755,7 +755,7 @@ export const ClockIcon = ({ className = '' }: IconProps) => {
         h-4
         w-4
         shrink-0
-        text-[#0F2F6D]
+        text-[#33A897]
         ${className}
       `}
       fill="none"

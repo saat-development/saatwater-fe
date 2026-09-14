@@ -80,18 +80,18 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
 
   return (
     <>
-      <section className="bg-slate-50">
+      <section className="bg-[#F4FBF9]">
         <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-20">
           <div>
-            <p className="text-sm font-semibold uppercase tracking-wider text-[#1769E8]">
+            <p className="text-sm font-semibold uppercase tracking-wider text-[#247D72]">
               {t.relatedProducts.badge}
             </p>
 
-            <h2 className="mt-2 text-2xl font-bold text-[#0F2F6D] sm:text-3xl">
+            <h2 className="mt-2 text-2xl font-bold text-[#183331] sm:text-3xl">
               {t.relatedProducts.title}
             </h2>
 
-            <p className="mt-3 max-w-2xl text-sm leading-6 text-slate-600 sm:text-base">
+            <p className="mt-3 max-w-2xl text-sm leading-6 text-[#607572] sm:text-base">
               {t.relatedProducts.description}
             </p>
           </div>
@@ -116,7 +116,7 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
               return (
                 <article
                   key={product.id}
-                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white transition duration-300 hover:-translate-y-1 hover:shadow-lg"
+                  className="group flex h-full flex-col overflow-hidden rounded-2xl border border-[#D9E8E5] bg-white transition duration-300 hover:-translate-y-1 hover:border-[#33A897] hover:shadow-lg hover:shadow-[#247D72]/10"
                 >
                   <Link
                     to={`/products/${product.id}`}
@@ -130,9 +130,9 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
                       content.name
                     )}
                   >
-                    <div className="relative flex h-72 w-full items-center justify-center overflow-hidden bg-slate-50 p-4 sm:h-80">
+                    <div className="relative flex h-72 w-full items-center justify-center overflow-hidden bg-[#F4FBF9] p-4 sm:h-80">
                       {product.isNew && (
-                        <span className="absolute left-4 top-4 z-10 rounded-full bg-[#1769e8] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+                        <span className="absolute left-4 top-4 z-10 rounded-full bg-[#33A897] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
                           {t.relatedProducts.new}
                         </span>
                       )}
@@ -146,15 +146,15 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
                     </div>
 
                     <div className="flex flex-1 flex-col p-5 md:p-6">
-                      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#003178]">
+                      <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#247D72]">
                         {categoryLabels[product.category]}
                       </p>
 
-                      <h3 className="mt-3 text-xl font-semibold text-slate-900 transition-colors group-hover:text-[#1769e8]">
+                      <h3 className="mt-3 text-xl font-semibold text-[#183331] transition-colors group-hover:text-[#247D72]">
                         {content.name}
                       </h3>
 
-                      <p className="mt-3 line-clamp-2 text-sm leading-6 text-slate-600">
+                      <p className="mt-3 line-clamp-2 text-sm leading-6 text-[#607572]">
                         {content.description}
                       </p>
                     </div>
@@ -162,13 +162,13 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
 
                   <div className="flex items-center justify-between gap-4 p-5 pt-0 md:p-6 md:pt-0">
                     <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                      <span className="text-lg font-bold text-[#003178]">
+                      <span className="text-lg font-bold text-[#247D72]">
                         {formatPrice(currentPrice)}
                       </span>
 
                       {hasDiscount && (
                         <>
-                          <span className="text-sm font-medium text-slate-400 line-through">
+                          <span className="text-sm font-medium text-[#8A9A97] line-through">
                             {formatPrice(originalPrice)}
                           </span>
 
@@ -182,7 +182,7 @@ export default function RelatedProducts({ products }: RelatedProductsProps) {
                     <button
                       type="button"
                       onClick={() => handleBuyNow(product)}
-                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#003178] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#0f4a9c]"
+                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#33A897] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#247D72] focus:outline-none focus:ring-2 focus:ring-[#33A897]/40 focus:ring-offset-2"
                     >
                       {t.relatedProducts.buyNow}
                       <ArrowRight size={16} />

@@ -38,18 +38,18 @@ export default function CoreValues() {
   ];
 
   return (
-    <section className="bg-[#F7F9FF] py-16 md:py-20 lg:py-24">
+    <section className="bg-[#F4FBF9] py-16 md:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-10">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#0F2F6D] shadow-sm">
+          <span className="inline-flex rounded-full bg-[#DDF3EF] px-4 py-2 text-sm font-semibold text-[#247D72]">
             {t.coreValues.badge}
           </span>
 
-          <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#0F2F6D] md:text-4xl lg:text-5xl">
+          <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#183331] md:text-4xl lg:text-5xl">
             {t.coreValues.title}
           </h2>
 
-          <p className="mt-4 text-sm leading-7 text-slate-600 md:text-base md:leading-8">
+          <p className="mt-4 text-sm leading-7 text-[#607572] md:text-base md:leading-8">
             {t.coreValues.description}
           </p>
         </div>
@@ -61,23 +61,23 @@ export default function CoreValues() {
             return (
               <article
                 key={`${value.letter}-${value.title}`}
-                className="group rounded-2xl bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:shadow-md md:p-7 lg:p-8"
+                className="group rounded-2xl border border-[#D9E8E5] bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#33A897] hover:shadow-md hover:shadow-[#247D72]/10 md:p-7 lg:p-8"
               >
                 <div className="flex items-start gap-4 md:gap-5">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#0F2F6D] text-xl font-bold text-white transition-colors duration-300 group-hover:bg-[#1769E8] md:h-16 md:w-16 md:text-2xl">
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-[#33A897] text-xl font-bold text-white transition-colors duration-300 group-hover:bg-[#247D72] md:h-16 md:w-16 md:text-2xl">
                     {value.letter}
                   </div>
 
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start gap-2">
-                      <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#1769E8]" />
+                      <Icon className="mt-0.5 h-5 w-5 shrink-0 text-[#33A897]" />
 
-                      <h3 className="text-lg font-bold leading-6 text-[#0F2F6D] md:text-xl">
+                      <h3 className="text-lg font-bold leading-6 text-[#183331] md:text-xl">
                         {value.title}
                       </h3>
                     </div>
 
-                    <p className="mt-4 text-sm leading-7 text-slate-600 md:text-base md:leading-8">
+                    <p className="mt-4 text-sm leading-7 text-[#607572] md:text-base md:leading-8">
                       {value.description}
                     </p>
                   </div>

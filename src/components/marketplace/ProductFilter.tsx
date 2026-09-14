@@ -54,10 +54,10 @@ export default function ProductFilter({
               className={[
                 'shrink-0 rounded-full border px-4 py-2.5',
                 'text-sm font-medium transition-colors',
-                'focus:outline-none focus:ring-2 focus:ring-[#003178]/20',
+                'focus:outline-none focus:ring-2 focus:ring-[#33A897]/30',
                 isActive
-                  ? 'border-[#003178] bg-[#003178] text-white'
-                  : 'border-slate-200 bg-white text-slate-700 hover:border-[#003178] hover:text-[#003178]',
+                  ? 'border-[#33A897] bg-[#33A897] text-white'
+                  : 'border-[#D9E8E5] bg-white text-[#405A56] hover:border-[#33A897] hover:bg-[#F4FBF9] hover:text-[#247D72]',
               ].join(' ')}
             >
               {category.label}

@@ -105,7 +105,7 @@ export default function ProductCatalog() {
           aria-hidden="true"
         />
 
-        <div className="border-b border-slate-200 pb-4 md:pb-5">
+        <div className="border-b border-[#D9E8E5] pb-4 md:pb-5">
           <ProductFilter selectedCategory={selectedCategory} />
         </div>
 
@@ -113,12 +113,12 @@ export default function ProductCatalog() {
           <h2
             id="product-catalog-heading"
             tabIndex={-1}
-            className="text-2xl font-semibold text-[#0f2f6d] md:text-3xl"
+            className="text-2xl font-semibold text-[#183331] md:text-3xl"
           >
             {categoryLabels[selectedCategory]}
           </h2>
 
-          <p className="mt-3 text-sm text-slate-500">
+          <p className="mt-3 text-sm text-[#607572]">
             {t.productFilters.showing} {visibleProducts.length}{' '}
             {visibleProducts.length === 1
               ? t.productFilters.product

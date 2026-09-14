@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import { Mail, MapPin, Phone } from 'lucide-react';
 
-import logo from '../../assets/images/Logo.png';
+import logo from '../../assets/images/saatLogo.png';
 import { useLanguage } from '../../contexts/LanguageContext';
 
 const mapUrl = 'https://maps.app.goo.gl/oRcVb6fupGe1Gcd67';
@@ -11,21 +11,19 @@ export default function Footer() {
   const { t } = useLanguage();
 
   return (
-    <footer className="w-full bg-[#0f2f6d] text-white">
+    <footer className="w-full bg-[#EAF7F4] text-[#183331]">
       <div className="mx-auto max-w-screen-2xl px-5 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-10 md:gap-y-12 lg:grid-cols-4 lg:gap-12">
           <div className="space-y-4 md:col-span-2 lg:col-span-1">
-            <Link to="/" className="inline-flex items-center gap-3">
+            <Link to="/" className="inline-flex items-center">
               <img
                 src={logo}
-                alt="SAAT Water Logo"
-                className="h-11 w-11 rounded-full border-2 border-white object-cover"
+                alt="SAAT Water"
+                className="h-14 w-auto border-[#33A897] sm:h-16"
               />
-
-              <span className="text-xl font-bold sm:text-2xl">SAAT Water</span>
             </Link>
 
-            <p className="max-w-sm text-sm leading-relaxed text-slate-300">
+            <p className="max-w-sm text-sm leading-relaxed text-[#607572]">
               {t.footer.description}
             </p>
 
@@ -35,7 +33,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="SAAT Website"
-                className="text-slate-300 transition-colors duration-200 hover:text-white"
+                className="text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -59,7 +57,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="text-slate-300 transition-colors duration-200 hover:text-white"
+                className="text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -81,7 +79,7 @@ export default function Footer() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="text-slate-300 transition-colors duration-200 hover:text-white"
+                className="text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
               >
                 <svg
                   xmlns="http://www.w3.org/2000/svg"
@@ -103,7 +101,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 text-base font-semibold sm:text-lg">
+            <h3 className="mb-4 text-base font-semibold text-[#183331] sm:text-lg">
               {t.footer.quickLinks}
             </h3>
 
@@ -111,7 +109,7 @@ export default function Footer() {
               <li>
                 <Link
                   to="/"
-                  className="text-sm text-slate-300 transition-colors duration-200 hover:text-white"
+                  className="text-sm text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
                 >
                   {t.common.home}
                 </Link>
@@ -120,7 +118,7 @@ export default function Footer() {
               <li>
                 <Link
                   to="/products"
-                  className="text-sm text-slate-300 transition-colors duration-200 hover:text-white"
+                  className="text-sm text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
                 >
                   {t.common.products}
                 </Link>
@@ -129,7 +127,7 @@ export default function Footer() {
               <li>
                 <Link
                   to="/about"
-                  className="text-sm text-slate-300 transition-colors duration-200 hover:text-white"
+                  className="text-sm text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
                 >
                   {t.common.about}
                 </Link>
@@ -138,7 +136,7 @@ export default function Footer() {
               <li>
                 <Link
                   to="/contact"
-                  className="text-sm text-slate-300 transition-colors duration-200 hover:text-white"
+                  className="text-sm text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
                 >
                   {t.common.contact}
                 </Link>
@@ -147,7 +145,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 text-base font-semibold sm:text-lg">
+            <h3 className="mb-4 text-base font-semibold text-[#183331] sm:text-lg">
               {t.footer.ourProducts}
             </h3>
 
@@ -155,7 +153,7 @@ export default function Footer() {
               <li>
                 <Link
                   to="/products"
-                  className="text-sm text-slate-300 transition-colors duration-200 hover:text-white"
+                  className="text-sm text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
                 >
                   {t.footer.allProducts}
                 </Link>
@@ -164,7 +162,7 @@ export default function Footer() {
               <li>
                 <Link
                   to="/products?category=water-vending"
-                  className="text-sm text-slate-300 transition-colors duration-200 hover:text-white"
+                  className="text-sm text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
                 >
                   {t.footer.waterVending}
                 </Link>
@@ -173,7 +171,7 @@ export default function Footer() {
               <li>
                 <Link
                   to="/products?category=home-filter"
-                  className="text-sm text-slate-300 transition-colors duration-200 hover:text-white"
+                  className="text-sm text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
                 >
                   {t.footer.homeFilter}
                 </Link>
@@ -182,7 +180,7 @@ export default function Footer() {
               <li>
                 <Link
                   to="/products?category=replacement-filter"
-                  className="text-sm text-slate-300 transition-colors duration-200 hover:text-white"
+                  className="text-sm text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
                 >
                   {t.footer.replacementFilter}
                 </Link>
@@ -191,7 +189,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="mb-4 text-base font-semibold sm:text-lg">
+            <h3 className="mb-4 text-base font-semibold text-[#183331] sm:text-lg">
               {t.footer.contactUs}
             </h3>
 
@@ -202,9 +200,12 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={t.footer.openMap}
-                  className="flex items-start gap-3 text-sm text-slate-300 transition-colors duration-200 hover:text-white"
+                  className="flex items-start gap-3 text-sm text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
                 >
-                  <MapPin size={18} className="mt-0.5 shrink-0" />
+                  <MapPin
+                    size={18}
+                    className="mt-0.5 shrink-0 text-[#33A897]"
+                  />
 
                   <span>{t.footer.address}</span>
                 </a>
@@ -213,9 +214,9 @@ export default function Footer() {
               <li>
                 <a
                   href="tel:+85512345678"
-                  className="flex items-center gap-3 text-sm text-slate-300 transition-colors duration-200 hover:text-white"
+                  className="flex items-center gap-3 text-sm text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
                 >
-                  <Phone size={18} className="shrink-0" />
+                  <Phone size={18} className="shrink-0 text-[#33A897]" />
 
                   <span>+855 12 345 678</span>
                 </a>
@@ -224,9 +225,9 @@ export default function Footer() {
               <li>
                 <a
                   href="mailto:info@saatwater.com"
-                  className="flex items-center gap-3 text-sm text-slate-300 transition-colors duration-200 hover:text-white"
+                  className="flex items-center gap-3 text-sm text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
                 >
-                  <Mail size={18} className="shrink-0" />
+                  <Mail size={18} className="shrink-0 text-[#33A897]" />
 
                   <span className="break-all">info@saatwater.com</span>
                 </a>
@@ -235,8 +236,8 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-white/20 pt-6 text-center text-sm sm:mt-12 sm:pt-8">
-          <p className="text-slate-300">
+        <div className="mt-10 border-t border-[#D9E8E5] pt-6 text-center text-sm sm:mt-12 sm:pt-8">
+          <p className="text-[#607572]">
             {t.footer.copyright.replace('{year}', String(currentYear))}
           </p>
         </div>

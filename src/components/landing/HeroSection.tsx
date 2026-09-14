@@ -11,6 +11,7 @@ import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function HeroSection() {
   const { t } = useLanguage();
+
   const [currentImage, setCurrentImage] = useState(0);
 
   const heroImages = [
@@ -38,17 +39,17 @@ export default function HeroSection() {
 
   return (
     <section className="relative overflow-hidden bg-white">
-      <div className="pointer-events-none absolute inset-0 bg-blue-50/40" />
+      <div className="pointer-events-none absolute inset-0 bg-[#F4FBF9]/70" />
 
-      <div className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-blue-100/70 blur-3xl sm:h-96 sm:w-96" />
+      <div className="pointer-events-none absolute -right-32 -top-32 h-80 w-80 rounded-full bg-[#DDF3EF]/80 blur-3xl sm:h-96 sm:w-96" />
 
-      <div className="pointer-events-none absolute -bottom-40 -left-32 h-80 w-80 rounded-full bg-cyan-100/50 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -left-32 h-80 w-80 rounded-full bg-[#DDF3EF]/60 blur-3xl" />
 
-      <div className="pointer-events-none absolute right-[8%] top-[18%] hidden h-3 w-3 rounded-full bg-blue-300 sm:block" />
+      <div className="pointer-events-none absolute right-[8%] top-[18%] hidden h-3 w-3 rounded-full bg-[#5CC7B8] sm:block" />
 
-      <div className="pointer-events-none absolute right-[20%] top-[32%] hidden h-2 w-2 rounded-full bg-cyan-300 md:block" />
+      <div className="pointer-events-none absolute right-[20%] top-[32%] hidden h-2 w-2 rounded-full bg-[#33A897] md:block" />
 
-      <div className="pointer-events-none absolute bottom-[20%] right-[12%] hidden h-4 w-4 rounded-full bg-blue-200 lg:block" />
+      <div className="pointer-events-none absolute bottom-[20%] right-[12%] hidden h-4 w-4 rounded-full bg-[#DDF3EF] lg:block" />
 
       <div className="relative mx-auto max-w-7xl px-5 py-10 sm:py-14 md:px-8 md:py-16 lg:px-10 lg:py-20">
         <div className="grid items-center gap-8 md:grid-cols-2 md:gap-10 lg:gap-16">
@@ -68,7 +69,7 @@ export default function HeroSection() {
                 duration: 0.5,
                 delay: 0.15,
               }}
-              className="inline-flex rounded-full border border-blue-100 bg-blue-50 px-4 py-2 text-[11px] font-semibold uppercase tracking-wide text-blue-900 sm:text-xs"
+              className="inline-flex rounded-full border border-[#D9E8E5] bg-[#DDF3EF] px-4 py-2 text-[11px] font-semibold uppercase tracking-wide text-[#247D72] sm:text-xs"
             >
               {t.hero.badge}
             </motion.span>
@@ -80,7 +81,7 @@ export default function HeroSection() {
                 duration: 0.7,
                 delay: 0.25,
               }}
-              className="mx-auto mt-5 max-w-xl text-4xl font-bold leading-[1.08] tracking-tight text-slate-900 sm:text-5xl md:mx-0 md:text-5xl lg:text-6xl"
+              className="mx-auto mt-5 max-w-xl text-4xl font-bold leading-[1.08] tracking-tight text-[#183331] sm:text-5xl md:mx-0 md:text-5xl lg:text-6xl"
             >
               {t.hero.title}
             </motion.h1>
@@ -92,7 +93,7 @@ export default function HeroSection() {
                 duration: 0.6,
                 delay: 0.4,
               }}
-              className="mx-auto mt-5 max-w-lg text-sm leading-6 text-slate-600 sm:mt-6 sm:text-base sm:leading-7 md:mx-0"
+              className="mx-auto mt-5 max-w-lg text-sm leading-6 text-[#607572] sm:mt-6 sm:text-base sm:leading-7 md:mx-0"
             >
               {t.hero.description}
             </motion.p>
@@ -108,7 +109,7 @@ export default function HeroSection() {
             >
               <Link
                 to="/products"
-                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#1769E8] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition duration-300 hover:bg-[#0F2F6D]"
+                className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#33A897] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#33A897]/20 transition duration-300 hover:bg-[#247D72]"
               >
                 {t.hero.explore}
 
@@ -117,7 +118,7 @@ export default function HeroSection() {
 
               <Link
                 to="/about"
-                className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#0F2F6D] bg-white px-6 py-3 text-sm font-semibold text-[#0F2F6D] transition duration-300 hover:bg-blue-50"
+                className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#33A897] bg-white px-6 py-3 text-sm font-semibold text-[#247D72] transition duration-300 hover:bg-[#F4FBF9]"
               >
                 {t.hero.learnMore}
               </Link>
@@ -130,34 +131,34 @@ export default function HeroSection() {
                 duration: 0.6,
                 delay: 0.7,
               }}
-              className="mx-auto mt-8 grid max-w-md grid-cols-3 border-t border-slate-200 pt-6 md:mx-0 md:max-w-lg"
+              className="mx-auto mt-8 grid max-w-md grid-cols-3 border-t border-[#D9E8E5] pt-6 md:mx-0 md:max-w-lg"
             >
               <div className="px-2 text-center md:text-left">
-                <p className="text-sm font-bold text-slate-900 sm:text-base">
+                <p className="text-sm font-bold text-[#183331] sm:text-base">
                   {t.hero.smart}
                 </p>
 
-                <p className="mt-1 text-[11px] text-slate-500 sm:text-xs">
+                <p className="mt-1 text-[11px] text-[#607572] sm:text-xs">
                   {t.hero.technology}
                 </p>
               </div>
 
-              <div className="border-x border-slate-200 px-2 text-center md:text-left">
-                <p className="text-sm font-bold text-slate-900 sm:text-base">
+              <div className="border-x border-[#D9E8E5] px-2 text-center md:text-left">
+                <p className="text-sm font-bold text-[#183331] sm:text-base">
                   {t.hero.clean}
                 </p>
 
-                <p className="mt-1 text-[11px] text-slate-500 sm:text-xs">
+                <p className="mt-1 text-[11px] text-[#607572] sm:text-xs">
                   {t.hero.water}
                 </p>
               </div>
 
               <div className="px-2 text-center md:text-left">
-                <p className="text-sm font-bold text-slate-900 sm:text-base">
+                <p className="text-sm font-bold text-[#183331] sm:text-base">
                   {t.hero.sustainable}
                 </p>
 
-                <p className="mt-1 text-[11px] text-slate-500 sm:text-xs">
+                <p className="mt-1 text-[11px] text-[#607572] sm:text-xs">
                   {t.hero.future}
                 </p>
               </div>
@@ -174,9 +175,9 @@ export default function HeroSection() {
             }}
             className="relative flex justify-center md:justify-end"
           >
-            <div className="pointer-events-none absolute left-1/2 top-1/2 h-[240px] w-[240px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-100/80 blur-3xl sm:h-[320px] sm:w-[320px] md:h-[350px] md:w-[350px] lg:h-[440px] lg:w-[440px]" />
+            <div className="pointer-events-none absolute left-1/2 top-1/2 h-[240px] w-[240px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#DDF3EF]/90 blur-3xl sm:h-[320px] sm:w-[320px] md:h-[350px] md:w-[350px] lg:h-[440px] lg:w-[440px]" />
 
-            <div className="pointer-events-none absolute left-1/2 top-1/2 h-[230px] w-[230px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-blue-100/80 sm:h-[310px] sm:w-[310px] md:h-[340px] md:w-[340px] lg:h-[430px] lg:w-[430px]" />
+            <div className="pointer-events-none absolute left-1/2 top-1/2 h-[230px] w-[230px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#D9E8E5] sm:h-[310px] sm:w-[310px] md:h-[340px] md:w-[340px] lg:h-[430px] lg:w-[430px]" />
 
             <div className="relative z-10 w-full max-w-[280px] sm:max-w-sm md:max-w-md lg:max-w-lg">
               <AnimatePresence mode="wait">
@@ -221,8 +222,8 @@ export default function HeroSection() {
                   onClick={() => setCurrentImage(index)}
                   className={`h-2 rounded-full transition-all duration-300 ${
                     currentImage === index
-                      ? 'w-7 bg-[#1769E8]'
-                      : 'w-2 bg-blue-200 hover:bg-blue-300'
+                      ? 'w-7 bg-[#33A897]'
+                      : 'w-2 bg-[#D9E8E5] hover:bg-[#5CC7B8]'
                   }`}
                 />
               ))}
@@ -231,7 +232,7 @@ export default function HeroSection() {
         </div>
       </div>
 
-      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-blue-50/40 to-transparent sm:h-16" />
+      <div className="pointer-events-none absolute bottom-0 left-0 right-0 h-12 bg-gradient-to-t from-[#F4FBF9]/70 to-transparent sm:h-16" />
     </section>
   );
 }

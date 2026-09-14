@@ -13,10 +13,8 @@ import {
 } from '@googlemaps/markerclusterer';
 
 import { useLanguage } from '../../../contexts/LanguageContext';
-
 import type { Location } from '../../../types/location';
 import { getSaatWaterLocations } from '../../../api/locations';
-
 import { isSaatWaterVending, normalizeText } from '../../../utils/location';
 
 import LocationCard from './LocationCard';
@@ -84,7 +82,7 @@ function createVendingMachineMarkerIcon(selected: boolean, zoom: number) {
           C51 43 28 68 28 68Z
         "
         fill="#ffffff"
-        stroke="#0F2F6D"
+        stroke="#247D72"
         stroke-width="3"
       />
 
@@ -92,7 +90,7 @@ function createVendingMachineMarkerIcon(selected: boolean, zoom: number) {
         cx="28"
         cy="27"
         r="19"
-        fill="#0F2F6D"
+        fill="#247D72"
       />
 
       <rect
@@ -194,7 +192,7 @@ function createClusterIcon(count: number, zoom: number) {
         cx="24"
         cy="24"
         r="18"
-        fill="#0F2F6D"
+        fill="#247D72"
       />
 
       <text
@@ -436,7 +434,7 @@ function SearchResults({ search, locations, onSelect }: SearchResultsProps) {
         bg-white
         shadow-xl
         ring-1
-        ring-slate-200
+        ring-[#D9E8E5]
         md:left-auto
         md:right-4
         md:top-[72px]
@@ -448,7 +446,7 @@ function SearchResults({ search, locations, onSelect }: SearchResultsProps) {
       <div
         className="
           border-b
-          border-slate-100
+          border-[#D9E8E5]
           px-3
           py-2
           md:px-4
@@ -461,7 +459,7 @@ function SearchResults({ search, locations, onSelect }: SearchResultsProps) {
             font-semibold
             uppercase
             tracking-wider
-            text-slate-400
+            text-[#8A9A97]
             md:text-xs
           "
         >
@@ -497,13 +495,13 @@ function SearchResults({ search, locations, onSelect }: SearchResultsProps) {
                 items-start
                 gap-2.5
                 border-b
-                border-slate-100
+                border-[#D9E8E5]
                 px-3
                 py-2.5
                 text-left
                 transition
                 last:border-b-0
-                hover:bg-slate-50
+                hover:bg-[#F4FBF9]
                 md:gap-3
                 md:px-4
                 md:py-3
@@ -519,7 +517,7 @@ function SearchResults({ search, locations, onSelect }: SearchResultsProps) {
                   items-center
                   justify-center
                   rounded-full
-                  bg-[#0F2F6D]/10
+                  bg-[#DDF3EF]
                   md:h-9
                   md:w-9
                 "
@@ -529,7 +527,7 @@ function SearchResults({ search, locations, onSelect }: SearchResultsProps) {
                   className="
                     h-3.5
                     w-3.5
-                    text-[#0F2F6D]
+                    text-[#33A897]
                     md:h-4
                     md:w-4
                   "
@@ -550,7 +548,7 @@ function SearchResults({ search, locations, onSelect }: SearchResultsProps) {
                     truncate
                     text-xs
                     font-semibold
-                    text-slate-800
+                    text-[#183331]
                     md:text-sm
                   "
                 >
@@ -563,7 +561,7 @@ function SearchResults({ search, locations, onSelect }: SearchResultsProps) {
                       mt-0.5
                       truncate
                       text-[10px]
-                      text-slate-500
+                      text-[#607572]
                       md:text-xs
                     "
                   >
@@ -577,7 +575,7 @@ function SearchResults({ search, locations, onSelect }: SearchResultsProps) {
                       mt-1
                       text-[10px]
                       font-medium
-                      text-[#0F2F6D]
+                      text-[#247D72]
                       md:text-xs
                     "
                   >
@@ -593,7 +591,7 @@ function SearchResults({ search, locations, onSelect }: SearchResultsProps) {
                   h-3.5
                   w-3.5
                   shrink-0
-                  text-slate-400
+                  text-[#8A9A97]
                   md:mt-2
                   md:h-4
                   md:w-4
@@ -618,7 +616,7 @@ function SearchResults({ search, locations, onSelect }: SearchResultsProps) {
         <div
           className="
             border-t
-            border-slate-100
+            border-[#D9E8E5]
             px-3
             py-2
             md:px-4
@@ -628,7 +626,7 @@ function SearchResults({ search, locations, onSelect }: SearchResultsProps) {
           <p
             className="
               text-[10px]
-              text-slate-400
+              text-[#8A9A97]
               md:text-xs
             "
           >
@@ -812,7 +810,7 @@ export default function WaterVendingMapContent() {
         overflow-hidden
         rounded-xl
         border
-        border-slate-200
+        border-[#D9E8E5]
         bg-white
         shadow-sm
         md:rounded-2xl
@@ -858,7 +856,7 @@ export default function WaterVendingMapContent() {
                 py-2.5
                 shadow-xl
                 ring-1
-                ring-slate-200/80
+                ring-[#D9E8E5]
                 backdrop-blur-sm
                 md:gap-3
                 md:rounded-2xl
@@ -872,7 +870,7 @@ export default function WaterVendingMapContent() {
                   h-4
                   w-4
                   shrink-0
-                  text-[#0F2F6D]
+                  text-[#33A897]
                   md:h-5
                   md:w-5
                 "
@@ -897,9 +895,9 @@ export default function WaterVendingMapContent() {
                   w-full
                   bg-transparent
                   text-xs
-                  text-slate-800
+                  text-[#183331]
                   outline-none
-                  placeholder:text-slate-500
+                  placeholder:text-[#8A9A97]
                   md:text-sm
                 "
                 aria-label={t.waterVendingMap.searchAriaLabel}
@@ -918,10 +916,10 @@ export default function WaterVendingMapContent() {
                     justify-center
                     rounded-full
                     text-lg
-                    text-slate-400
+                    text-[#8A9A97]
                     transition
-                    hover:bg-slate-100
-                    hover:text-slate-700
+                    hover:bg-[#DDF3EF]
+                    hover:text-[#247D72]
                   "
                   aria-label={t.waterVendingMap.clearSearch}
                 >
@@ -941,27 +939,27 @@ export default function WaterVendingMapContent() {
         {!loading && !error && isMapsLoaded && locations.length > 0 && (
           <div
             className="
-                absolute
-                left-3
-                top-[66px]
-                z-20
-                rounded-full
-                bg-white/95
-                px-2.5
-                py-1
-                text-[10px]
-                font-medium
-                text-slate-600
-                shadow-md
-                ring-1
-                ring-slate-200/80
-                backdrop-blur-sm
-                md:left-4
-                md:top-[76px]
-                md:px-3
-                md:py-1.5
-                md:text-xs
-              "
+              absolute
+              left-3
+              top-[66px]
+              z-20
+              rounded-full
+              bg-white/95
+              px-2.5
+              py-1
+              text-[10px]
+              font-medium
+              text-[#607572]
+              shadow-md
+              ring-1
+              ring-[#D9E8E5]
+              backdrop-blur-sm
+              md:left-4
+              md:top-[76px]
+              md:px-3
+              md:py-1.5
+              md:text-xs
+            "
           >
             {filteredLocations.length}{' '}
             {filteredLocations.length === 1
@@ -1027,7 +1025,7 @@ export default function WaterVendingMapContent() {
                 py-2.5
                 text-xs
                 font-medium
-                text-slate-700
+                text-[#405A56]
                 shadow-lg
                 md:px-5
                 md:py-3
@@ -1041,8 +1039,8 @@ export default function WaterVendingMapContent() {
                   animate-spin
                   rounded-full
                   border-2
-                  border-slate-200
-                  border-t-[#0F2F6D]
+                  border-[#D9E8E5]
+                  border-t-[#33A897]
                 "
               />
 
@@ -1054,45 +1052,45 @@ export default function WaterVendingMapContent() {
         {!loading && !error && isMapsLoading && (
           <div
             className="
-                absolute
-                inset-0
-                z-40
-                flex
-                items-center
-                justify-center
-                bg-white/60
-                p-4
-                backdrop-blur-sm
-              "
+              absolute
+              inset-0
+              z-40
+              flex
+              items-center
+              justify-center
+              bg-white/60
+              p-4
+              backdrop-blur-sm
+            "
           >
             <div
               className="
-                  flex
-                  items-center
-                  gap-3
-                  rounded-xl
-                  bg-white
-                  px-4
-                  py-2.5
-                  text-xs
-                  font-medium
-                  text-slate-700
-                  shadow-lg
-                  md:px-5
-                  md:py-3
-                  md:text-sm
-                "
+                flex
+                items-center
+                gap-3
+                rounded-xl
+                bg-white
+                px-4
+                py-2.5
+                text-xs
+                font-medium
+                text-[#405A56]
+                shadow-lg
+                md:px-5
+                md:py-3
+                md:text-sm
+              "
             >
               <span
                 className="
-                    h-4
-                    w-4
-                    animate-spin
-                    rounded-full
-                    border-2
-                    border-slate-200
-                    border-t-[#0F2F6D]
-                  "
+                  h-4
+                  w-4
+                  animate-spin
+                  rounded-full
+                  border-2
+                  border-[#D9E8E5]
+                  border-t-[#33A897]
+                "
               />
 
               {t.waterVendingMap.loadingMap}
@@ -1161,7 +1159,7 @@ export default function WaterVendingMapContent() {
                 mt-3
                 text-sm
                 font-semibold
-                text-slate-800
+                text-[#183331]
                 md:text-base
               "
             >
@@ -1173,7 +1171,7 @@ export default function WaterVendingMapContent() {
                 mt-1.5
                 text-xs
                 leading-5
-                text-slate-500
+                text-[#607572]
                 md:text-sm
               "
             >
@@ -1185,43 +1183,43 @@ export default function WaterVendingMapContent() {
         {!loading && !error && isMapsFailed && (
           <div
             className="
-                absolute
-                left-3
-                right-3
-                top-1/2
-                z-50
-                mx-auto
-                max-w-md
-                -translate-y-1/2
-                rounded-2xl
-                bg-white
-                p-5
-                text-center
-                shadow-xl
-                ring-1
-                ring-red-100
-                md:left-4
-                md:right-auto
-                md:top-auto
-                md:bottom-4
-                md:translate-y-0
-                md:w-[360px]
-                md:p-6
-                lg:w-[385px]
-              "
+              absolute
+              left-3
+              right-3
+              top-1/2
+              z-50
+              mx-auto
+              max-w-md
+              -translate-y-1/2
+              rounded-2xl
+              bg-white
+              p-5
+              text-center
+              shadow-xl
+              ring-1
+              ring-red-100
+              md:left-4
+              md:right-auto
+              md:top-auto
+              md:bottom-4
+              md:translate-y-0
+              md:w-[360px]
+              md:p-6
+              lg:w-[385px]
+            "
           >
             <div
               className="
-                  mx-auto
-                  flex
-                  h-12
-                  w-12
-                  items-center
-                  justify-center
-                  rounded-full
-                  bg-red-50
-                  text-red-600
-                "
+                mx-auto
+                flex
+                h-12
+                w-12
+                items-center
+                justify-center
+                rounded-full
+                bg-red-50
+                text-red-600
+              "
             >
               <svg
                 viewBox="0 0 24 24"
@@ -1247,24 +1245,24 @@ export default function WaterVendingMapContent() {
 
             <h3
               className="
-                  mt-3
-                  text-sm
-                  font-semibold
-                  text-slate-900
-                  md:text-base
-                "
+                mt-3
+                text-sm
+                font-semibold
+                text-[#183331]
+                md:text-base
+              "
             >
               {t.waterVendingMap.mapUnavailable}
             </h3>
 
             <p
               className="
-                  mt-1.5
-                  text-xs
-                  leading-5
-                  text-slate-500
-                  md:text-sm
-                "
+                mt-1.5
+                text-xs
+                leading-5
+                text-[#607572]
+                md:text-sm
+              "
             >
               {t.waterVendingMap.mapUnavailableDescription}
             </p>
@@ -1273,26 +1271,26 @@ export default function WaterVendingMapContent() {
               type="button"
               onClick={handleRetryMap}
               className="
-                  mt-4
-                  inline-flex
-                  min-h-10
-                  items-center
-                  justify-center
-                  rounded-full
-                  bg-[#0F2F6D]
-                  px-5
-                  py-2.5
-                  text-sm
-                  font-semibold
-                  text-white
-                  transition
-                  hover:bg-[#0f4fcf]
-                  focus:outline-none
-                  focus:ring-2
-                  focus:ring-[#0F2F6D]/30
-                  focus:ring-offset-2
-                  active:scale-[0.98]
-                "
+                mt-4
+                inline-flex
+                min-h-10
+                items-center
+                justify-center
+                rounded-full
+                bg-[#33A897]
+                px-5
+                py-2.5
+                text-sm
+                font-semibold
+                text-white
+                transition
+                hover:bg-[#247D72]
+                focus:outline-none
+                focus:ring-2
+                focus:ring-[#33A897]/30
+                focus:ring-offset-2
+                active:scale-[0.98]
+              "
             >
               {t.waterVendingMap.tryAgain}
             </button>
@@ -1302,37 +1300,37 @@ export default function WaterVendingMapContent() {
         {!loading && !error && isMapsFailed && locations.length > 0 && (
           <div
             className="
-                absolute
-                bottom-3
-                left-3
-                right-3
-                z-40
-                max-h-[220px]
-                overflow-y-auto
-                rounded-2xl
-                bg-white
-                p-3
-                shadow-xl
-                ring-1
-                ring-slate-200
-                md:bottom-4
-                md:left-4
-                md:right-auto
-                md:w-[360px]
-                md:max-h-[280px]
-                lg:w-[385px]
-              "
+              absolute
+              bottom-3
+              left-3
+              right-3
+              z-40
+              max-h-[220px]
+              overflow-y-auto
+              rounded-2xl
+              bg-white
+              p-3
+              shadow-xl
+              ring-1
+              ring-[#D9E8E5]
+              md:bottom-4
+              md:left-4
+              md:right-auto
+              md:w-[360px]
+              md:max-h-[280px]
+              lg:w-[385px]
+            "
           >
             <div className="mb-2 px-1">
               <p
                 className="
-                    text-[10px]
-                    font-semibold
-                    uppercase
-                    tracking-wider
-                    text-slate-400
-                    md:text-xs
-                  "
+                  text-[10px]
+                  font-semibold
+                  uppercase
+                  tracking-wider
+                  text-[#8A9A97]
+                  md:text-xs
+                "
               >
                 {t.waterVendingMap.availableLocations}
               </p>
@@ -1352,39 +1350,39 @@ export default function WaterVendingMapContent() {
                       setSearch('');
                     }}
                     className="
-                        flex
-                        w-full
-                        items-start
-                        gap-3
-                        rounded-xl
-                        p-2.5
-                        text-left
-                        transition
-                        hover:bg-slate-50
-                        focus:outline-none
-                        focus:ring-2
-                        focus:ring-[#0F2F6D]/20
-                      "
+                      flex
+                      w-full
+                      items-start
+                      gap-3
+                      rounded-xl
+                      p-2.5
+                      text-left
+                      transition
+                      hover:bg-[#F4FBF9]
+                      focus:outline-none
+                      focus:ring-2
+                      focus:ring-[#33A897]/20
+                    "
                   >
                     <div
                       className="
-                          flex
-                          h-9
-                          w-9
-                          shrink-0
-                          items-center
-                          justify-center
-                          rounded-full
-                          bg-[#0F2F6D]/10
-                        "
+                        flex
+                        h-9
+                        w-9
+                        shrink-0
+                        items-center
+                        justify-center
+                        rounded-full
+                        bg-[#DDF3EF]
+                      "
                     >
                       <svg
                         viewBox="0 0 24 24"
                         className="
-                            h-4
-                            w-4
-                            text-[#0F2F6D]
-                          "
+                          h-4
+                          w-4
+                          text-[#33A897]
+                        "
                         fill="none"
                         stroke="currentColor"
                         strokeWidth="2"
@@ -1399,12 +1397,12 @@ export default function WaterVendingMapContent() {
                     <div className="min-w-0 flex-1">
                       <p
                         className="
-                            truncate
-                            text-xs
-                            font-semibold
-                            text-slate-800
-                            md:text-sm
-                          "
+                          truncate
+                          text-xs
+                          font-semibold
+                          text-[#183331]
+                          md:text-sm
+                        "
                       >
                         {name}
                       </p>
@@ -1412,12 +1410,12 @@ export default function WaterVendingMapContent() {
                       {location.address && (
                         <p
                           className="
-                              mt-0.5
-                              truncate
-                              text-[10px]
-                              text-slate-500
-                              md:text-xs
-                            "
+                            mt-0.5
+                            truncate
+                            text-[10px]
+                            text-[#607572]
+                            md:text-xs
+                          "
                         >
                           {location.address}
                         </p>
@@ -1431,12 +1429,12 @@ export default function WaterVendingMapContent() {
             {locations.length > 10 && (
               <p
                 className="
-                    mt-2
-                    px-1
-                    text-[10px]
-                    text-slate-400
-                    md:text-xs
-                  "
+                  mt-2
+                  px-1
+                  text-[10px]
+                  text-[#8A9A97]
+                  md:text-xs
+                "
               >
                 {t.waterVendingMap.showingTenOf.replace(
                   '{count}',
@@ -1450,32 +1448,32 @@ export default function WaterVendingMapContent() {
         {!loading && !error && isMapsLoaded && locations.length === 0 && (
           <div
             className="
-                pointer-events-none
-                absolute
-                bottom-4
-                left-1/2
-                z-20
-                -translate-x-1/2
-              "
+              pointer-events-none
+              absolute
+              bottom-4
+              left-1/2
+              z-20
+              -translate-x-1/2
+            "
           >
             <div
               className="
-                  whitespace-nowrap
-                  rounded-full
-                  bg-white/95
-                  px-4
-                  py-2
-                  text-xs
-                  font-medium
-                  text-slate-600
-                  shadow-lg
-                  ring-1
-                  ring-slate-200
-                  backdrop-blur-sm
-                  md:px-5
-                  md:py-2.5
-                  md:text-sm
-                "
+                whitespace-nowrap
+                rounded-full
+                bg-white/95
+                px-4
+                py-2
+                text-xs
+                font-medium
+                text-[#607572]
+                shadow-lg
+                ring-1
+                ring-[#D9E8E5]
+                backdrop-blur-sm
+                md:px-5
+                md:py-2.5
+                md:text-sm
+              "
             >
               {t.waterVendingMap.noLocationsAvailable}
             </div>
@@ -1501,7 +1499,7 @@ export default function WaterVendingMapContent() {
                 py-3
                 shadow-xl
                 ring-1
-                ring-slate-200
+                ring-[#D9E8E5]
                 md:left-4
                 md:right-auto
                 md:top-[120px]
@@ -1520,7 +1518,7 @@ export default function WaterVendingMapContent() {
                   items-center
                   justify-center
                   rounded-full
-                  bg-slate-100
+                  bg-[#DDF3EF]
                   md:h-10
                   md:w-10
                 "
@@ -1530,7 +1528,7 @@ export default function WaterVendingMapContent() {
                   className="
                     h-4
                     w-4
-                    text-slate-500
+                    text-[#33A897]
                     md:h-5
                     md:w-5
                   "
@@ -1550,7 +1548,7 @@ export default function WaterVendingMapContent() {
                   mt-2
                   text-sm
                   font-semibold
-                  text-slate-800
+                  text-[#183331]
                   md:mt-3
                 "
               >
@@ -1562,7 +1560,7 @@ export default function WaterVendingMapContent() {
                   mt-1
                   text-[11px]
                   leading-4
-                  text-slate-500
+                  text-[#607572]
                   md:text-xs
                   md:leading-5
                 "
@@ -1577,8 +1575,9 @@ export default function WaterVendingMapContent() {
                   mt-2
                   text-[11px]
                   font-semibold
-                  text-[#0F2F6D]
+                  text-[#247D72]
                   transition
+                  hover:text-[#33A897]
                   hover:underline
                   md:mt-3
                   md:text-xs

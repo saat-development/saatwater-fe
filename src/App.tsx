@@ -3,6 +3,7 @@ import { BrowserRouter, useLocation } from 'react-router-dom';
 import { APIProvider } from '@vis.gl/react-google-maps';
 
 import AppRoutes from './routes/AppRoutes';
+import { useLanguage } from './contexts/LanguageContext';
 
 const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
@@ -36,13 +37,17 @@ function ScrollHandler() {
 }
 
 function App() {
+  const { language } = useLanguage();
+
   return (
-    <APIProvider apiKey={GOOGLE_MAPS_API_KEY}>
-      <BrowserRouter>
-        <ScrollHandler />
-        <AppRoutes />
-      </BrowserRouter>
-    </APIProvider>
+    <div className={language === 'KM' ? 'font-khmer' : ''}>
+      <APIProvider apiKey={GOOGLE_MAPS_API_KEY}>
+        <BrowserRouter>
+          <ScrollHandler />
+          <AppRoutes />
+        </BrowserRouter>
+      </APIProvider>
+    </div>
   );
 }
 

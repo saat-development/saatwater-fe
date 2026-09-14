@@ -37,10 +37,10 @@ export default function PartnersSection() {
   const { t } = useLanguage();
 
   return (
-    <section className="relative overflow-hidden bg-slate-50 py-14 sm:py-16 md:py-20 lg:py-24">
-      <div className="pointer-events-none absolute -left-40 top-0 h-80 w-80 rounded-full bg-blue-100/40 blur-3xl sm:h-96 sm:w-96" />
+    <section className="relative overflow-hidden bg-[#F4FBF9] py-14 sm:py-16 md:py-20 lg:py-24">
+      <div className="pointer-events-none absolute -left-40 top-0 h-80 w-80 rounded-full bg-[#DDF3EF]/70 blur-3xl sm:h-96 sm:w-96" />
 
-      <div className="pointer-events-none absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-cyan-100/40 blur-3xl sm:h-96 sm:w-96" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-80 w-80 rounded-full bg-[#DDF3EF]/50 blur-3xl sm:h-96 sm:w-96" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6 md:px-8 lg:px-10">
         <motion.div
@@ -50,18 +50,18 @@ export default function PartnersSection() {
           transition={{ duration: 0.6 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="inline-flex rounded-full border border-blue-100 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#0F2F6D]">
+          <span className="inline-flex rounded-full border border-[#D9E8E5] bg-[#DDF3EF] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#247D72]">
             {t.home.partnersSection.badge}
           </span>
 
-          <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#183331] sm:text-4xl lg:text-5xl">
             {t.home.partnersSection.title}{' '}
-            <span className="text-[#1769E8]">
+            <span className="text-[#33A897]">
               {t.home.partnersSection.title2}
             </span>
           </h2>
 
-          <p className="mt-4 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+          <p className="mt-4 text-sm leading-6 text-[#607572] sm:text-base sm:leading-7">
             {t.home.partnersSection.description}
           </p>
         </motion.div>
@@ -74,20 +74,20 @@ export default function PartnersSection() {
             transition={{ duration: 0.5 }}
           >
             <div className="mb-7 flex items-center justify-center gap-3 sm:mb-8">
-              <div className="h-px w-10 bg-blue-200 sm:w-16" />
+              <div className="h-px w-10 bg-[#D9E8E5] sm:w-16" />
 
-              <h3 className="text-xs font-bold uppercase tracking-widest text-[#0F2F6D] sm:text-sm">
+              <h3 className="text-xs font-bold uppercase tracking-widest text-[#247D72] sm:text-sm">
                 {t.home.partnersSection.supportedBy}
               </h3>
 
-              <div className="h-px w-10 bg-blue-200 sm:w-16" />
+              <div className="h-px w-10 bg-[#D9E8E5] sm:w-16" />
             </div>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
               {supportedBy.map((partner) => (
                 <div
                   key={partner.name}
-                  className="group flex flex-col items-center justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg sm:p-8"
+                  className="group flex flex-col items-center justify-between rounded-2xl border border-[#D9E8E5] bg-white p-6 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#33A897] hover:shadow-lg hover:shadow-[#247D72]/10 sm:p-8"
                 >
                   <div className="flex h-36 w-full items-center justify-center sm:h-40">
                     <img
@@ -100,13 +100,13 @@ export default function PartnersSection() {
                   </div>
 
                   <div className="mt-4 text-center">
-                    <h4 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                    <h4 className="text-xl font-bold tracking-tight text-[#183331] sm:text-2xl">
                       {partner.name === 'MAFF'
                         ? t.home.partnersSection.maffShort
                         : partner.name}
                     </h4>
 
-                    <p className="mt-1 text-xs text-slate-500 sm:text-sm">
+                    <p className="mt-1 text-xs text-[#607572] sm:text-sm">
                       {t.home.partnersSection[partner.translationKey]}
                     </p>
                   </div>
@@ -122,20 +122,20 @@ export default function PartnersSection() {
             transition={{ duration: 0.5, delay: 0.1 }}
           >
             <div className="mb-7 flex items-center justify-center gap-3 sm:mb-8">
-              <div className="h-px w-10 bg-blue-200 sm:w-16" />
+              <div className="h-px w-10 bg-[#D9E8E5] sm:w-16" />
 
-              <h3 className="text-xs font-bold uppercase tracking-widest text-[#0F2F6D] sm:text-sm">
+              <h3 className="text-xs font-bold uppercase tracking-widest text-[#247D72] sm:text-sm">
                 {t.home.partnersSection.strategicPartners}
               </h3>
 
-              <div className="h-px w-10 bg-blue-200 sm:w-16" />
+              <div className="h-px w-10 bg-[#D9E8E5] sm:w-16" />
             </div>
 
             <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8">
               {strategicPartners.map((partner) => (
                 <div
                   key={partner.name}
-                  className="group flex flex-col items-center justify-between rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-blue-200 hover:shadow-lg sm:p-8"
+                  className="group flex flex-col items-center justify-between rounded-2xl border border-[#D9E8E5] bg-white p-6 shadow-sm transition-all duration-300 ease-out hover:-translate-y-1 hover:border-[#33A897] hover:shadow-lg hover:shadow-[#247D72]/10 sm:p-8"
                 >
                   <div className="flex h-36 w-full items-center justify-center sm:h-40">
                     <img
@@ -148,11 +148,11 @@ export default function PartnersSection() {
                   </div>
 
                   <div className="mt-4 text-center">
-                    <h4 className="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">
+                    <h4 className="text-xl font-bold tracking-tight text-[#183331] sm:text-2xl">
                       {partner.name}
                     </h4>
 
-                    <p className="mt-1 text-xs text-slate-500 sm:text-sm">
+                    <p className="mt-1 text-xs text-[#607572] sm:text-sm">
                       {t.home.partnersSection[partner.translationKey]}
                     </p>
                   </div>
@@ -167,7 +167,7 @@ export default function PartnersSection() {
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5, delay: 0.3 }}
-          className="mx-auto mt-12 max-w-xl text-center text-xs leading-5 text-slate-600 sm:mt-16 sm:text-sm sm:leading-6"
+          className="mx-auto mt-12 max-w-xl text-center text-xs leading-5 text-[#607572] sm:mt-16 sm:text-sm sm:leading-6"
         >
           {t.home.partnersSection.closing}
         </motion.p>

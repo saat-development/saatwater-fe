@@ -115,12 +115,12 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
   };
 
   return (
-    <section className="overflow-hidden bg-gradient-to-b from-[#f4f9ff] to-white">
+    <section className="overflow-hidden bg-gradient-to-b from-[#F4FBF9] to-white">
       <div className="mx-auto max-w-screen-xl px-4 py-8 sm:px-6 md:py-12 lg:px-8 lg:py-16">
         <button
           type="button"
           onClick={handleBack}
-          className="inline-flex items-center gap-2 text-sm font-medium text-[#003178] transition hover:text-[#1769e8] focus:outline-none focus:ring-2 focus:ring-[#1769e8] focus:ring-offset-2"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#247D72] transition hover:text-[#33A897] focus:outline-none focus:ring-2 focus:ring-[#33A897]/40 focus:ring-offset-2"
         >
           <ArrowLeft size={16} />
           {t.productDetailHero.backToProducts}
@@ -128,9 +128,9 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
 
         <div className="mt-8 grid items-start gap-10 lg:grid-cols-2 lg:gap-16">
           <div>
-            <div className="relative flex h-72 items-center justify-center overflow-hidden rounded-3xl bg-slate-50 p-6 sm:h-96 sm:p-8 md:h-[420px] lg:h-[480px] lg:p-10">
+            <div className="relative flex h-72 items-center justify-center overflow-hidden rounded-3xl border border-[#D9E8E5] bg-[#F4FBF9] p-6 sm:h-96 sm:p-8 md:h-[420px] lg:h-[480px] lg:p-10">
               {product.isNew && (
-                <span className="absolute left-5 top-5 z-10 rounded-full bg-[#1769e8] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
+                <span className="absolute left-5 top-5 z-10 rounded-full bg-[#33A897] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
                   {t.productDetailHero.new}
                 </span>
               )}
@@ -151,10 +151,10 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
                       type="button"
                       onClick={() => setSelectedImage(index)}
                       aria-label={`${t.productDetailHero.viewImage} ${index + 1}`}
-                      className={`flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-slate-50 p-2 transition sm:h-24 sm:w-24 ${
+                      className={`flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-[#F4FBF9] p-2 transition sm:h-24 sm:w-24 ${
                         selectedImage === index
-                          ? 'border-2 border-[#1769e8] ring-2 ring-blue-100'
-                          : 'border border-slate-200 hover:border-[#1769e8]'
+                          ? 'border-2 border-[#33A897] ring-2 ring-[#DDF3EF]'
+                          : 'border border-[#D9E8E5] hover:border-[#33A897]'
                       }`}
                     >
                       <img
@@ -167,7 +167,7 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
                   ))}
                 </div>
 
-                <p className="mt-2 text-center text-xs text-slate-400">
+                <p className="mt-2 text-center text-xs text-[#8A9A97]">
                   {selectedImage + 1} / {productImages.length}
                 </p>
               </div>
@@ -175,27 +175,27 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
           </div>
 
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#003178]">
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#247D72]">
               {categoryLabels[product.category]}
             </p>
 
-            <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#0f2f6d] sm:text-4xl lg:text-5xl">
+            <h1 className="mt-3 text-3xl font-bold tracking-tight text-[#183331] sm:text-4xl lg:text-5xl">
               {content.name}
             </h1>
 
-            <p className="mt-5 text-sm leading-7 text-slate-600 sm:text-base lg:text-lg">
+            <p className="mt-5 text-sm leading-7 text-[#607572] sm:text-base lg:text-lg">
               {content.description}
             </p>
 
             <div className="mt-8">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-3xl font-bold text-[#0f2f6d] sm:text-4xl">
+                <span className="text-3xl font-bold text-[#247D72] sm:text-4xl">
                   {product.price}
                 </span>
 
                 {hasDiscount && (
                   <>
-                    <span className="text-lg text-slate-400 line-through">
+                    <span className="text-lg text-[#8A9A97] line-through">
                       {product.originalPrice}
                     </span>
 
@@ -207,7 +207,7 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
               </div>
 
               {hasDiscount && (
-                <p className="mt-2 text-sm text-slate-500">
+                <p className="mt-2 text-sm text-[#607572]">
                   {t.productDetailHero.specialPromotionalPrice}
                 </p>
               )}
@@ -215,24 +215,24 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
 
             <div className="mt-6 flex w-full items-end gap-3 md:mt-8">
               <div className="min-w-0 flex-1">
-                <p className="mb-2 text-sm font-semibold text-[#0f2f6d]">
+                <p className="mb-2 text-sm font-semibold text-[#183331]">
                   {t.productDetailHero.quantity}
                 </p>
 
-                <div className="inline-flex h-11 items-center overflow-hidden rounded-xl border border-slate-200 bg-white">
+                <div className="inline-flex h-11 items-center overflow-hidden rounded-xl border border-[#D9E8E5] bg-white">
                   <button
                     type="button"
                     onClick={handleDecreaseQuantity}
                     disabled={quantity === 1}
                     aria-label={t.productDetailHero.decreaseQuantity}
-                    className="flex h-11 w-10 items-center justify-center bg-[#f4f9ff] text-xl font-semibold text-[#0f2f6d] transition hover:bg-[#e3efff] disabled:cursor-not-allowed disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#1769e8] sm:w-11"
+                    className="flex h-11 w-10 items-center justify-center bg-[#F4FBF9] text-xl font-semibold text-[#247D72] transition hover:bg-[#DDF3EF] disabled:cursor-not-allowed disabled:opacity-40 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#33A897] sm:w-11"
                   >
                     −
                   </button>
 
                   <span
                     aria-live="polite"
-                    className="flex h-11 min-w-10 items-center justify-center border-x border-slate-200 bg-white px-3 text-base font-semibold text-slate-900 sm:min-w-12 sm:px-4"
+                    className="flex h-11 min-w-10 items-center justify-center border-x border-[#D9E8E5] bg-white px-3 text-base font-semibold text-[#183331] sm:min-w-12 sm:px-4"
                   >
                     {quantity}
                   </span>
@@ -241,7 +241,7 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
                     type="button"
                     onClick={handleIncreaseQuantity}
                     aria-label={t.productDetailHero.increaseQuantity}
-                    className="flex h-11 w-10 items-center justify-center bg-[#f4f9ff] text-xl font-semibold text-[#0f2f6d] transition hover:bg-[#e3efff] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#1769e8] sm:w-11"
+                    className="flex h-11 w-10 items-center justify-center bg-[#F4FBF9] text-xl font-semibold text-[#247D72] transition hover:bg-[#DDF3EF] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[#33A897] sm:w-11"
                   >
                     +
                   </button>
@@ -252,7 +252,7 @@ export default function ProductDetailHero({ product }: ProductDetailHeroProps) {
                 <button
                   type="button"
                   onClick={handleOpenBuyModal}
-                  className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[#0f2f6d] px-3 text-xs font-semibold text-white transition hover:bg-[#123f82] active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-[#1769e8] focus:ring-offset-2 sm:gap-2 sm:px-4 sm:text-sm md:h-12 md:px-5"
+                  className="inline-flex h-11 w-full items-center justify-center gap-1.5 rounded-xl bg-[#33A897] px-3 text-xs font-semibold text-white transition hover:bg-[#247D72] active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-[#33A897] focus:ring-offset-2 sm:gap-2 sm:px-4 sm:text-sm md:h-12 md:px-5"
                 >
                   <span className="truncate">{t.productDetailHero.buyNow}</span>
 

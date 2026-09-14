@@ -59,6 +59,8 @@ export function LanguageProvider({ children }: LanguageProviderProps) {
 
   useEffect(() => {
     document.documentElement.lang = language === 'KM' ? 'km' : 'en';
+
+    document.documentElement.classList.toggle('khmer', language === 'KM');
   }, [language]);
 
   const value = useMemo(

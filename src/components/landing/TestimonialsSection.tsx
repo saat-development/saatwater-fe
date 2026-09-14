@@ -9,10 +9,10 @@ export default function TestimonialsSection() {
   const testimonials = t.home.testimonialsSection.testimonials;
 
   return (
-    <section className="relative overflow-hidden bg-slate-50 py-14 sm:py-16 md:py-20 lg:py-24">
-      <div className="pointer-events-none absolute -left-40 top-0 h-80 w-80 rounded-full bg-blue-100/50 blur-3xl" />
+    <section className="relative overflow-hidden bg-[#F4FBF9] py-14 sm:py-16 md:py-20 lg:py-24">
+      <div className="pointer-events-none absolute -left-40 top-0 h-80 w-80 rounded-full bg-[#DDF3EF]/70 blur-3xl" />
 
-      <div className="pointer-events-none absolute -bottom-40 -right-40 h-80 w-80 rounded-full bg-cyan-100/40 blur-3xl" />
+      <div className="pointer-events-none absolute -bottom-40 -right-40 h-80 w-80 rounded-full bg-[#DDF3EF]/50 blur-3xl" />
 
       <div className="relative mx-auto max-w-7xl px-5 sm:px-6 md:px-8 lg:px-10">
         <motion.div
@@ -22,18 +22,19 @@ export default function TestimonialsSection() {
           transition={{ duration: 0.6 }}
           className="mx-auto max-w-2xl text-center"
         >
-          <span className="inline-flex rounded-full border border-blue-100 bg-white px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#0F2F6D]">
+          <span className="inline-flex rounded-full border border-[#D9E8E5] bg-[#DDF3EF] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#247D72]">
             {t.home.testimonialsSection.badge}
           </span>
 
-          <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-slate-900 sm:text-4xl lg:text-5xl">
+          <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#183331] sm:text-4xl lg:text-5xl">
             {t.home.testimonialsSection.title}
-            <span className="block text-[#1769E8]">
+
+            <span className="block text-[#33A897]">
               {t.home.testimonialsSection.title2}
             </span>
           </h2>
 
-          <p className="mt-4 text-sm leading-6 text-slate-600 sm:text-base sm:leading-7">
+          <p className="mt-4 text-sm leading-6 text-[#607572] sm:text-base sm:leading-7">
             {t.home.testimonialsSection.description}
           </p>
         </motion.div>
@@ -49,10 +50,10 @@ export default function TestimonialsSection() {
                 duration: 0.5,
                 delay: index * 0.1,
               }}
-              className="group relative flex h-full flex-col rounded-2xl border border-slate-200 bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-blue-100 hover:shadow-xl hover:shadow-blue-900/5 sm:p-6"
+              className="group relative flex h-full flex-col rounded-2xl border border-[#D9E8E5] bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#33A897] hover:shadow-xl hover:shadow-[#247D72]/10 sm:p-6"
             >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-blue-50">
-                <Quote className="h-5 w-5 text-[#1769E8]" />
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DDF3EF]">
+                <Quote className="h-5 w-5 text-[#33A897]" />
               </div>
 
               <div
@@ -62,26 +63,26 @@ export default function TestimonialsSection() {
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star
                     key={star}
-                    className="h-4 w-4 fill-current text-[#1769E8]"
+                    className="h-4 w-4 fill-current text-[#33A897]"
                   />
                 ))}
               </div>
 
-              <p className="mt-4 flex-1 text-sm leading-6 text-slate-600">
+              <p className="mt-4 flex-1 text-sm leading-6 text-[#607572]">
                 “{testimonial.message}”
               </p>
 
-              <div className="mt-6 flex items-center gap-3 border-t border-slate-100 pt-5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0F2F6D] text-sm font-bold text-white">
+              <div className="mt-6 flex items-center gap-3 border-t border-[#D9E8E5] pt-5">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#247D72] text-sm font-bold text-white">
                   {testimonial.name.charAt(0)}
                 </div>
 
                 <div className="min-w-0">
-                  <h3 className="truncate text-sm font-bold text-slate-900">
+                  <h3 className="truncate text-sm font-bold text-[#183331]">
                     {testimonial.name}
                   </h3>
 
-                  <p className="mt-0.5 text-xs text-slate-500">
+                  <p className="mt-0.5 text-xs text-[#607572]">
                     {testimonial.role}
                   </p>
                 </div>

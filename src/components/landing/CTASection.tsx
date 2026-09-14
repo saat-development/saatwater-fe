@@ -8,19 +8,19 @@ export default function CTASection() {
   const { t } = useLanguage();
 
   return (
-    <section className="bg-slate-100 py-10 sm:py-12 md:py-14 lg:py-16">
+    <section className="bg-[#F4FBF9] py-10 sm:py-12 md:py-14 lg:py-16">
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.6 }}
-          className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#0b3b82] to-[#1769e8] px-6 py-9 sm:px-8 sm:py-11 md:px-10 md:py-12 lg:px-14 lg:py-14"
+          className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-[#247D72] to-[#33A897] px-6 py-9 sm:px-8 sm:py-11 md:px-10 md:py-12 lg:px-14 lg:py-14"
         >
           <div className="pointer-events-none absolute inset-0">
             <div className="absolute -right-20 -top-20 h-64 w-64 rounded-full bg-white/5 blur-3xl" />
 
-            <div className="absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-cyan-300/10 blur-3xl" />
+            <div className="absolute -bottom-24 left-1/3 h-64 w-64 rounded-full bg-[#DDF3EF]/15 blur-3xl" />
 
             <div className="absolute left-[45%] top-8 h-2 w-2 rounded-full bg-white/20" />
 
@@ -78,7 +78,7 @@ export default function CTASection() {
                 duration: 0.5,
                 delay: 0.1,
               }}
-              className="inline-flex rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-blue-100"
+              className="inline-flex rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#DDF3EF]"
             >
               {t.cta.badge}
             </motion.span>
@@ -95,7 +95,7 @@ export default function CTASection() {
             >
               {t.cta.title}
 
-              <span className="block text-blue-100">{t.cta.title2}</span>
+              <span className="block text-[#DDF3EF]">{t.cta.title2}</span>
             </motion.h2>
 
             <motion.p
@@ -106,7 +106,7 @@ export default function CTASection() {
                 duration: 0.6,
                 delay: 0.25,
               }}
-              className="mt-4 max-w-md text-sm leading-6 text-blue-100/80 sm:text-base sm:leading-7"
+              className="mt-4 max-w-md text-sm leading-6 text-white/80 sm:text-base sm:leading-7"
             >
               {t.cta.description}
             </motion.p>
@@ -123,7 +123,7 @@ export default function CTASection() {
             >
               <Link
                 to="/products"
-                className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#0f2f6d] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-blue-50 hover:shadow-lg sm:w-auto"
+                className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#247D72] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F4FBF9] hover:shadow-lg sm:w-auto"
               >
                 {t.cta.explore}
 

@@ -11,7 +11,7 @@ export default function WaterVendingMap() {
 
   if (!GOOGLE_MAPS_API_KEY) {
     return (
-      <section className="bg-slate-50">
+      <section className="bg-[#F4FBF9]">
         <div
           className="
             mx-auto
@@ -31,7 +31,7 @@ export default function WaterVendingMap() {
                 font-semibold
                 uppercase
                 tracking-wider
-                text-blue-600
+                text-[#247D72]
                 md:text-xs
                 lg:text-sm
               "
@@ -45,7 +45,7 @@ export default function WaterVendingMap() {
                 text-2xl
                 font-bold
                 leading-tight
-                text-slate-900
+                text-[#183331]
                 md:text-3xl
                 lg:text-4xl
               "
@@ -62,7 +62,7 @@ export default function WaterVendingMap() {
                 max-w-2xl
                 text-xs
                 leading-5
-                text-slate-600
+                text-[#607572]
                 md:text-sm
                 md:leading-6
                 lg:text-base
@@ -81,7 +81,7 @@ export default function WaterVendingMap() {
               justify-center
               rounded-xl
               border
-              border-red-100
+              border-[#D9E8E5]
               bg-white
               p-6
               text-center
@@ -102,8 +102,8 @@ export default function WaterVendingMap() {
                   items-center
                   justify-center
                   rounded-full
-                  bg-red-50
-                  text-red-600
+                  bg-[#DDF3EF]
+                  text-[#33A897]
                 "
               >
                 <svg
@@ -133,7 +133,7 @@ export default function WaterVendingMap() {
                   mt-4
                   text-base
                   font-semibold
-                  text-slate-900
+                  text-[#183331]
                   md:text-lg
                 "
               >
@@ -145,7 +145,7 @@ export default function WaterVendingMap() {
                   mt-2
                   text-xs
                   leading-5
-                  text-slate-500
+                  text-[#607572]
                   md:text-sm
                   md:leading-6
                 "
@@ -161,7 +161,7 @@ export default function WaterVendingMap() {
 
   return (
     <APIProvider apiKey={GOOGLE_MAPS_API_KEY}>
-      <section className="bg-slate-50">
+      <section className="bg-[#F4FBF9]">
         <div
           className="
             mx-auto
@@ -188,7 +188,7 @@ export default function WaterVendingMap() {
                 font-semibold
                 uppercase
                 tracking-wider
-                text-blue-600
+                text-[#247D72]
                 md:text-xs
                 lg:text-sm
               "
@@ -202,7 +202,7 @@ export default function WaterVendingMap() {
                 text-2xl
                 font-bold
                 leading-tight
-                text-slate-900
+                text-[#183331]
                 md:text-3xl
                 lg:text-4xl
               "
@@ -219,7 +219,7 @@ export default function WaterVendingMap() {
                 max-w-2xl
                 text-xs
                 leading-5
-                text-slate-600
+                text-[#607572]
                 md:text-sm
                 md:leading-6
                 lg:text-base

@@ -1,25 +1,24 @@
 import { useMemo, useState } from 'react';
-import { Link, useLocation } from 'react-router-dom';
-import { ChevronDown, Globe, Menu, Search, ShoppingCart } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import { ChevronDown, Globe, Menu, Search } from 'lucide-react';
 
 import { mockProducts } from '../../data/mockProducts';
-import logo from '../../assets/images/Logo.png';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { formatPrice } from '../../utils/formatPrice';
+import { getNumericPrice } from '../../utils/getNumericPrice';
 
+import logo from '../../assets/images/saatLogo.png';
 import Navbar from './Navbar';
 import Sidebar from './Sidebar';
 import ProductSearch from './ProductSearch';
 
 export default function Header() {
-  const location = useLocation();
   const { language, setLanguage, t } = useLanguage();
 
   const [openLanguage, setOpenLanguage] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState('');
-
-  const isCartActive = location.pathname.startsWith('/cart');
 
   const handleLanguageChange = (lang: 'EN' | 'KM') => {
     setLanguage(lang);
@@ -76,11 +75,9 @@ export default function Header() {
       home: 'home-filter',
       'home filter': 'home-filter',
       'home filters': 'home-filter',
-
       vending: 'water-vending',
       'water vending': 'water-vending',
       'water vending machine': 'water-vending',
-
       replacement: 'replacement-filter',
       'replacement filter': 'replacement-filter',
       'replacement filters': 'replacement-filter',
@@ -97,7 +94,6 @@ export default function Header() {
     return mockProducts
       .map((product) => {
         const content = t.products[product.translationKey];
-
         const name = content.name.toLowerCase();
 
         const category = product.category.toLowerCase().replace(/-/g, ' ');
@@ -152,8 +148,8 @@ export default function Header() {
           z-40
           w-full
           border-b
-          border-slate-200/80
-          bg-white/90
+          border-[#D9E8E5]
+          bg-white/95
           backdrop-blur
         "
       >
@@ -183,10 +179,10 @@ export default function Header() {
               shrink-0
               items-center
               justify-center
-              text-slate-700
+              text-[#183331]
               transition-colors
               duration-200
-              hover:text-[#003178]
+              hover:text-[#33A897]
               focus:outline-none
               md:hidden
             "
@@ -205,36 +201,19 @@ export default function Header() {
               min-w-0
               shrink
               items-center
-              gap-2
-              sm:gap-2.5
               md:hidden
             "
           >
             <img
               src={logo}
-              alt="SAAT Water Logo"
+              alt="SAAT Water"
               className="
-                h-9
-                w-9
+                h-auto
+                w-20
                 shrink-0
                 object-contain
-                sm:h-10
-                sm:w-10
               "
             />
-
-            <span
-              className="
-                truncate
-                text-2xl
-                font-bold
-                tracking-tight
-                text-[#003178]
-                sm:text-2xl
-              "
-            >
-              SAAT Water
-            </span>
           </Link>
 
           <Link
@@ -244,33 +223,20 @@ export default function Header() {
               hidden
               shrink-0
               items-center
-              gap-2
               md:flex
-              lg:gap-3
             "
           >
             <img
               src={logo}
-              alt="SAAT Water Logo"
+              alt="SAAT Water"
               className="
-                h-10
-                w-10
+                h-auto
+                w-24
+                shrink-0
                 object-contain
-                lg:h-11
-                lg:w-11
+                lg:w-28
               "
             />
-
-            <span
-              className="
-                text-2xl
-                font-bold
-                tracking-tight
-                text-[#003178]
-              "
-            >
-              SAAT Water
-            </span>
           </Link>
 
           <div
@@ -313,13 +279,13 @@ export default function Header() {
                   items-center
                   rounded-full
                   border
-                  border-slate-200
+                  border-[#D9E8E5]
                   bg-white
                   transition-all
                   duration-200
-                  focus-within:border-[#003178]/40
+                  focus-within:border-[#33A897]
                   focus-within:ring-2
-                  focus-within:ring-[#003178]/10
+                  focus-within:ring-[#33A897]/15
                   min-[900px]:w-[160px]
                   lg:w-[190px]
                   xl:w-[210px]
@@ -332,10 +298,10 @@ export default function Header() {
                   className="
                     ml-2.5
                     shrink-0
-                    text-slate-400
+                    text-[#607572]
                     transition-colors
                     duration-200
-                    group-focus-within:text-[#003178]
+                    group-focus-within:text-[#33A897]
                     lg:ml-3
                     lg:size-[18px]
                   "
@@ -354,8 +320,8 @@ export default function Header() {
                     bg-transparent
                     px-1.5
                     text-xs
-                    text-slate-700
-                    placeholder:text-slate-400
+                    text-[#183331]
+                    placeholder:text-[#607572]
                     focus:outline-none
                     lg:px-2.5
                     lg:text-sm
@@ -380,10 +346,10 @@ export default function Header() {
                       rounded-md
                       text-lg
                       leading-none
-                      text-slate-400
+                      text-[#607572]
                       transition-colors
-                      hover:bg-slate-100
-                      hover:text-slate-700
+                      hover:bg-[#F4FBF9]
+                      hover:text-[#247D72]
                       focus:outline-none
                     "
                   >
@@ -399,15 +365,15 @@ export default function Header() {
                     right-0
                     top-12
                     z-50
-                    w-[300px]
+                    w-[320px]
                     overflow-hidden
                     rounded-2xl
                     border
-                    border-slate-200
+                    border-[#D9E8E5]
                     bg-white
                     shadow-xl
-                    lg:w-[360px]
-                    xl:w-[400px]
+                    lg:w-[380px]
+                    xl:w-[420px]
                   "
                 >
                   {desktopSearchResults.length > 0 ? (
@@ -415,7 +381,7 @@ export default function Header() {
                       <div
                         className="
                           border-b
-                          border-slate-100
+                          border-[#D9E8E5]
                           px-4
                           py-3
                         "
@@ -426,7 +392,7 @@ export default function Header() {
                             font-semibold
                             uppercase
                             tracking-wide
-                            text-slate-400
+                            text-[#607572]
                           "
                         >
                           {t.search.products}
@@ -435,13 +401,27 @@ export default function Header() {
 
                       <div
                         className="
-                          max-h-[360px]
+                          max-h-[380px]
                           overflow-y-auto
                           p-2
                         "
                       >
                         {desktopSearchResults.map((product) => {
                           const content = t.products[product.translationKey];
+
+                          const currentPrice = getNumericPrice(product.price);
+
+                          const originalPrice = product.originalPrice
+                            ? getNumericPrice(product.originalPrice)
+                            : currentPrice;
+
+                          const hasDiscount =
+                            Boolean(product.originalPrice) &&
+                            originalPrice > currentPrice;
+
+                          const discountAmount = hasDiscount
+                            ? originalPrice - currentPrice
+                            : 0;
 
                           return (
                             <Link
@@ -457,7 +437,7 @@ export default function Header() {
                                 px-3
                                 py-3
                                 transition-colors
-                                hover:bg-slate-50
+                                hover:bg-[#F4FBF9]
                               "
                             >
                               <div
@@ -470,7 +450,7 @@ export default function Header() {
                                   justify-center
                                   overflow-hidden
                                   rounded-lg
-                                  bg-[#F7F9FC]
+                                  bg-[#F4FBF9]
                                 "
                               >
                                 <img
@@ -491,7 +471,7 @@ export default function Header() {
                                     truncate
                                     text-sm
                                     font-semibold
-                                    text-slate-800
+                                    text-[#183331]
                                   "
                                 >
                                   {content.name}
@@ -503,31 +483,73 @@ export default function Header() {
                                     truncate
                                     text-xs
                                     capitalize
-                                    text-slate-500
+                                    text-[#607572]
                                   "
                                 >
                                   {product.category.replace(/-/g, ' ')}
                                 </p>
 
-                                <p
+                                <div
                                   className="
-                                    mt-1
-                                    text-xs
-                                    font-semibold
-                                    text-[#003178]
+                                    mt-1.5
+                                    flex
+                                    flex-wrap
+                                    items-center
+                                    gap-x-2
+                                    gap-y-1
                                   "
                                 >
-                                  {product.price}
-                                </p>
+                                  <span
+                                    className="
+                                      text-sm
+                                      font-bold
+                                      text-[#247D72]
+                                    "
+                                  >
+                                    {formatPrice(currentPrice)}
+                                  </span>
+
+                                  {hasDiscount && (
+                                    <>
+                                      <span
+                                        className="
+                                          text-xs
+                                          font-medium
+                                          text-[#8A9A97]
+                                          line-through
+                                        "
+                                      >
+                                        {formatPrice(originalPrice)}
+                                      </span>
+
+                                      <span
+                                        className="
+                                          rounded-md
+                                          bg-red-50
+                                          px-1.5
+                                          py-0.5
+                                          text-[9px]
+                                          font-bold
+                                          uppercase
+                                          tracking-wide
+                                          text-red-600
+                                        "
+                                      >
+                                        {formatPrice(discountAmount)}{' '}
+                                        {t.buyProduct.off}
+                                      </span>
+                                    </>
+                                  )}
+                                </div>
                               </div>
 
                               <span
                                 className="
                                   shrink-0
                                   text-lg
-                                  text-slate-300
+                                  text-[#B5C9C5]
                                   transition-colors
-                                  group-hover:text-[#003178]
+                                  group-hover:text-[#33A897]
                                 "
                               >
                                 →
@@ -540,7 +562,7 @@ export default function Header() {
                       <div
                         className="
                           border-t
-                          border-slate-100
+                          border-[#D9E8E5]
                           p-2
                         "
                       >
@@ -556,9 +578,9 @@ export default function Header() {
                             py-2.5
                             text-sm
                             font-semibold
-                            text-[#003178]
+                            text-[#247D72]
                             transition-colors
-                            hover:bg-[#EFF0FF]
+                            hover:bg-[#DDF3EF]
                           "
                         >
                           {t.search.viewAll}
@@ -578,7 +600,7 @@ export default function Header() {
                         strokeWidth={1.8}
                         className="
                           mx-auto
-                          text-slate-400
+                          text-[#607572]
                         "
                       />
 
@@ -587,7 +609,7 @@ export default function Header() {
                           mt-3
                           text-sm
                           font-semibold
-                          text-slate-700
+                          text-[#183331]
                         "
                       >
                         {t.search.noResults}
@@ -597,7 +619,7 @@ export default function Header() {
                         className="
                           mt-1
                           text-xs
-                          text-slate-500
+                          text-[#607572]
                         "
                       >
                         {t.search.noResultsDescription}
@@ -626,37 +648,13 @@ export default function Header() {
                 md:hidden
                 ${
                   isSearchOpen
-                    ? 'text-[#003178]'
-                    : 'text-slate-700 hover:text-[#003178]'
+                    ? 'text-[#33A897]'
+                    : 'text-[#183331] hover:text-[#33A897]'
                 }
               `}
             >
               <Search size={20} strokeWidth={2} />
             </button>
-
-            <Link
-              to="/cart"
-              onClick={resetSearch}
-              aria-label={t.accessibility.openCart}
-              className={`
-                inline-flex
-                h-10
-                w-10
-                shrink-0
-                items-center
-                justify-center
-                transition-colors
-                duration-200
-                focus:outline-none
-                ${
-                  isCartActive
-                    ? 'text-[#003178]'
-                    : 'text-slate-700 hover:text-[#003178]'
-                }
-              `}
-            >
-              <ShoppingCart size={20} strokeWidth={2} />
-            </Link>
 
             <div
               className="
@@ -690,11 +688,11 @@ export default function Header() {
                   duration-200
                   focus:outline-none
                   focus:ring-2
-                  focus:ring-[#003178]/20
+                  focus:ring-[#33A897]/20
                   ${
                     openLanguage
-                      ? 'border-[#003178] bg-[#EFF0FF] text-[#003178]'
-                      : 'border-slate-200 bg-white text-slate-700 hover:border-[#003178] hover:text-[#003178]'
+                      ? 'border-[#33A897] bg-[#DDF3EF] text-[#247D72]'
+                      : 'border-[#D9E8E5] bg-white text-[#183331] hover:border-[#33A897] hover:text-[#247D72]'
                   }
                 `}
               >
@@ -725,7 +723,7 @@ export default function Header() {
                     overflow-hidden
                     rounded-2xl
                     border
-                    border-slate-200
+                    border-[#D9E8E5]
                     bg-white
                     shadow-xl
                   "
@@ -746,10 +744,11 @@ export default function Header() {
                       py-2.5
                       text-left
                       text-sm
+                      transition-colors
                       ${
                         language === 'EN'
-                          ? 'bg-[#EFF0FF] font-semibold text-[#003178]'
-                          : 'bg-white text-slate-700'
+                          ? 'bg-[#DDF3EF] font-semibold text-[#247D72]'
+                          : 'bg-white text-[#183331] hover:bg-[#F4FBF9]'
                       }
                     `}
                   >
@@ -759,7 +758,7 @@ export default function Header() {
                       <span
                         className="
                           font-semibold
-                          text-[#003178]
+                          text-[#33A897]
                         "
                       >
                         ✓
@@ -781,10 +780,11 @@ export default function Header() {
                       py-2.5
                       text-left
                       text-sm
+                      transition-colors
                       ${
                         language === 'KM'
-                          ? 'bg-[#EFF0FF] font-semibold text-[#003178]'
-                          : 'bg-white text-slate-700'
+                          ? 'bg-[#DDF3EF] font-semibold text-[#247D72]'
+                          : 'bg-white text-[#183331] hover:bg-[#F4FBF9]'
                       }
                     `}
                   >
@@ -794,7 +794,7 @@ export default function Header() {
                       <span
                         className="
                           font-semibold
-                          text-[#003178]
+                          text-[#33A897]
                         "
                       >
                         ✓

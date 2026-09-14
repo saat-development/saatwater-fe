@@ -12,10 +12,22 @@ export default function Navbar({ isMobile = false, onItemClick }: NavbarProps) {
   const { t } = useLanguage();
 
   const navItems = [
-    { label: t.common.home, path: '/' },
-    { label: t.common.products, path: '/products' },
-    { label: t.common.about, path: '/about' },
-    { label: t.common.contact, path: '/contact' },
+    {
+      label: t.common.home,
+      path: '/',
+    },
+    {
+      label: t.common.products,
+      path: '/products',
+    },
+    {
+      label: t.common.about,
+      path: '/about',
+    },
+    {
+      label: t.common.contact,
+      path: '/contact',
+    },
   ];
 
   const getActivePath = () => {
@@ -63,8 +75,8 @@ export default function Navbar({ isMobile = false, onItemClick }: NavbarProps) {
                 duration-200
                 ${
                   isActive
-                    ? 'bg-[#EFF0FF] text-[#003178]'
-                    : 'text-slate-700 hover:bg-slate-50 hover:text-[#003178]'
+                    ? 'bg-[#DDF3EF] text-[#247D72]'
+                    : 'text-[#183331] hover:bg-[#F4FBF9] hover:text-[#247D72]'
                 }
               `}
             >
@@ -83,15 +95,15 @@ export default function Navbar({ isMobile = false, onItemClick }: NavbarProps) {
         flex-1
         items-center
         justify-center
-        gap-3
+        gap-2
         text-sm
         font-semibold
         md:flex
-        min-[800px]:gap-4
-        min-[900px]:gap-5
-        lg:gap-7
-        xl:gap-9
-        xl:text-base
+        min-[800px]:gap-3
+        min-[900px]:gap-4
+        lg:gap-5
+        xl:gap-6
+        xl:text-sm
       "
     >
       {navItems.map((item) => {
@@ -110,8 +122,8 @@ export default function Navbar({ isMobile = false, onItemClick }: NavbarProps) {
               duration-200
               ${
                 isActive
-                  ? 'border-[#003178] text-[#003178]'
-                  : 'border-transparent text-[#434652] hover:border-transparent hover:text-[#003178]'
+                  ? 'border-[#33A897] text-[#33A897]'
+                  : 'border-transparent text-[#183331] hover:border-transparent hover:text-[#247D72]'
               }
             `}
           >

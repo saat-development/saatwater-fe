@@ -26,12 +26,12 @@ export default function ProductGrid({
 
   if (products.length === 0) {
     return (
-      <div className="rounded-2xl border border-dashed border-slate-300 bg-slate-50 px-6 py-16 text-center">
-        <h3 className="text-lg font-semibold text-[#0f2f6d]">
+      <div className="rounded-2xl border border-dashed border-[#D9E8E5] bg-[#F4FBF9] px-6 py-16 text-center">
+        <h3 className="text-lg font-semibold text-[#183331]">
           {t.productFilters.noProducts}
         </h3>
 
-        <p className="mt-2 text-sm text-slate-500">
+        <p className="mt-2 text-sm text-[#607572]">
           {t.productFilters.noProductsDescription}
         </p>
       </div>

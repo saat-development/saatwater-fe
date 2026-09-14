@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ChevronDown, Globe, X } from 'lucide-react';
 
 import Navbar from './Navbar';
-import logo from '../../assets/images/Logo.png';
+import logo from '../../assets/images/saatLogo.png';
 
 import { useLanguage } from '../../contexts/LanguageContext';
 
@@ -66,33 +66,21 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
             to="/"
             onClick={handleClose}
             className="
-              flex min-w-0 items-center
-              gap-2.5
-              sm:gap-3
+              flex min-w-0 shrink
+              items-center
             "
           >
             <img
               src={logo}
-              alt="SAAT Water Logo"
+              alt="SAAT Water"
               className="
-                h-9 w-9 shrink-0
+                h-auto
+                w-24
+                shrink-0
                 object-contain
-                sm:h-10 sm:w-10
+                sm:w-28
               "
             />
-
-            <span
-              className="
-                truncate
-                text-2xl
-                font-semibold
-                tracking-tight
-                text-[#003178]
-                sm:text-2xl
-              "
-            >
-              SAAT Water
-            </span>
           </Link>
 
           <button
@@ -101,16 +89,19 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
             aria-label="Close navigation menu"
             className="
               ml-3
-              inline-flex shrink-0
-              h-9 w-9
-              items-center justify-center
+              inline-flex
+              h-9
+              w-9
+              shrink-0
+              items-center
+              justify-center
               text-slate-600
               transition-colors
               duration-200
-              hover:text-[#003178]
+              hover:text-[#33A897]
               focus:outline-none
               focus:ring-2
-              focus:ring-[#003178]/20
+              focus:ring-[#33A897]/20
               sm:h-10
               sm:w-10
             "
@@ -161,17 +152,17 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
               text-slate-700
               transition-all
               duration-200
-              hover:border-[#003178]
-              hover:text-[#003178]
+              hover:border-[#33A897]
+              hover:text-[#33A897]
               focus:outline-none
               focus:ring-2
-              focus:ring-[#003178]/20
+              focus:ring-[#33A897]/20
               sm:py-3
             "
           >
             <span className="flex items-center gap-2">
               <Globe size={16} strokeWidth={2} />
-              <span>{language}</span>
+              <span>{language === 'KM' ? 'ខ្មែរ' : 'English'}</span>
             </span>
 
             <ChevronDown
@@ -213,8 +204,8 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                   duration-200
                   ${
                     language === 'EN'
-                      ? 'bg-slate-100 font-semibold text-[#003178]'
-                      : 'text-slate-700 hover:bg-[#003178] hover:text-white'
+                      ? 'bg-slate-100 font-semibold text-[#33A897]'
+                      : 'text-slate-700 hover:bg-[#33A897] hover:text-white'
                   }
                 `}
               >
@@ -237,8 +228,8 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
                   duration-200
                   ${
                     language === 'KM'
-                      ? 'bg-slate-100 font-semibold text-[#003178]'
-                      : 'text-slate-700 hover:bg-[#003178] hover:text-white'
+                      ? 'bg-slate-100 font-semibold text-[#33A897]'
+                      : 'text-slate-700 hover:bg-[#33A897] hover:text-white'
                   }
                 `}
               >

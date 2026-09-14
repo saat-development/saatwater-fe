@@ -43,15 +43,15 @@ export default function AboutGallery() {
     <section className="bg-slate-50 py-16 md:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-10">
         <div className="mx-auto max-w-3xl text-center">
-          <span className="inline-flex items-center rounded-full bg-blue-50 px-4 py-2 text-sm font-semibold text-blue-700">
+          <span className="inline-flex items-center rounded-full bg-[#DDF3EF] px-4 py-2 text-sm font-semibold text-[#247D72]">
             {t.aboutGallery.badge}
           </span>
 
-          <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#0F2F6D] md:text-4xl lg:text-5xl">
+          <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#183331] md:text-4xl lg:text-5xl">
             {t.aboutGallery.title}
           </h2>
 
-          <p className="mt-4 text-base leading-7 text-slate-600 md:text-lg md:leading-8">
+          <p className="mt-4 text-base leading-7 text-[#607572] md:text-lg md:leading-8">
             {t.aboutGallery.description}
           </p>
         </div>

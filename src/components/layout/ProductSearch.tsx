@@ -1,9 +1,13 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
+
 import { Link } from 'react-router-dom';
+
 import { ArrowRight, Search, X } from 'lucide-react';
 
 import { mockProducts } from '../../data/mockProducts';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { formatPrice } from '../../utils/formatPrice';
+import { getNumericPrice } from '../../utils/getNumericPrice';
 
 interface ProductSearchProps {
   isOpen: boolean;
@@ -74,11 +78,9 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
       home: 'home-filter',
       'home filter': 'home-filter',
       'home filters': 'home-filter',
-
       vending: 'water-vending',
       'water vending': 'water-vending',
       'water vending machine': 'water-vending',
-
       replacement: 'replacement-filter',
       'replacement filter': 'replacement-filter',
       'replacement filters': 'replacement-filter',
@@ -95,7 +97,6 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
     return mockProducts
       .map((product) => {
         const content = t.products[product.translationKey];
-
         const name = content.name.toLowerCase();
 
         const category = product.category.toLowerCase();
@@ -193,7 +194,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
             overflow-hidden
             rounded-2xl
             border
-            border-slate-200
+            border-[#D9E8E5]
             bg-white
             shadow-2xl
           "
@@ -204,17 +205,14 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
               items-center
               gap-3
               border-b
-              border-slate-200
+              border-[#D9E8E5]
               px-4
             "
           >
             <Search
               size={19}
               strokeWidth={2}
-              className="
-                shrink-0
-                text-[#003178]
-              "
+              className="shrink-0 text-[#247D72]"
             />
 
             <input
@@ -230,9 +228,9 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                 bg-transparent
                 py-4
                 text-sm
-                text-slate-800
+                text-[#183331]
                 outline-none
-                placeholder:text-slate-400
+                placeholder:text-[#607572]
               "
             />
 
@@ -247,9 +245,9 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                 shrink-0
                 items-center
                 justify-center
-                text-slate-400
+                text-[#607572]
                 transition-colors
-                hover:text-[#003178]
+                hover:text-[#33A897]
                 focus:outline-none
               "
             >
@@ -265,7 +263,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                   font-semibold
                   uppercase
                   tracking-wide
-                  text-slate-400
+                  text-[#607572]
                 "
               >
                 {t.search.title}
@@ -276,35 +274,29 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                   mt-2
                   text-sm
                   leading-6
-                  text-slate-500
+                  text-[#607572]
                 "
               >
                 {t.search.description}
               </p>
 
-              <div
-                className="
-                  mt-5
-                  flex
-                  flex-wrap
-                  gap-2
-                "
-              >
+              <div className="mt-5 flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => handlePopularSearch('water vending')}
                   className="
                     rounded-full
                     border
-                    border-slate-200
+                    border-[#D9E8E5]
                     px-3
                     py-1.5
                     text-xs
                     font-medium
-                    text-slate-600
+                    text-[#183331]
                     transition-colors
-                    hover:border-[#003178]
-                    hover:text-[#003178]
+                    hover:border-[#33A897]
+                    hover:bg-[#F4FBF9]
+                    hover:text-[#247D72]
                   "
                 >
                   {t.search.waterVending}
@@ -316,15 +308,16 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                   className="
                     rounded-full
                     border
-                    border-slate-200
+                    border-[#D9E8E5]
                     px-3
                     py-1.5
                     text-xs
                     font-medium
-                    text-slate-600
+                    text-[#183331]
                     transition-colors
-                    hover:border-[#003178]
-                    hover:text-[#003178]
+                    hover:border-[#33A897]
+                    hover:bg-[#F4FBF9]
+                    hover:text-[#247D72]
                   "
                 >
                   {t.search.homeFilter}
@@ -336,15 +329,16 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                   className="
                     rounded-full
                     border
-                    border-slate-200
+                    border-[#D9E8E5]
                     px-3
                     py-1.5
                     text-xs
                     font-medium
-                    text-slate-600
+                    text-[#183331]
                     transition-colors
-                    hover:border-[#003178]
-                    hover:text-[#003178]
+                    hover:border-[#33A897]
+                    hover:bg-[#F4FBF9]
+                    hover:text-[#247D72]
                   "
                 >
                   {t.search.replacementFilters}
@@ -360,7 +354,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                     font-semibold
                     uppercase
                     tracking-wide
-                    text-slate-400
+                    text-[#607572]
                   "
                 >
                   {t.search.products}
@@ -378,6 +372,20 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                 {filteredProducts.map((product) => {
                   const content = t.products[product.translationKey];
 
+                  const currentPrice = getNumericPrice(product.price);
+
+                  const originalPrice = product.originalPrice
+                    ? getNumericPrice(product.originalPrice)
+                    : currentPrice;
+
+                  const hasDiscount =
+                    Boolean(product.originalPrice) &&
+                    originalPrice > currentPrice;
+
+                  const discountAmount = hasDiscount
+                    ? originalPrice - currentPrice
+                    : 0;
+
                   return (
                     <Link
                       key={product.id}
@@ -392,7 +400,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                         px-3
                         py-3
                         transition-colors
-                        hover:bg-slate-50
+                        hover:bg-[#F4FBF9]
                       "
                     >
                       <div
@@ -405,7 +413,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                           justify-center
                           overflow-hidden
                           rounded-lg
-                          bg-[#F7F9FC]
+                          bg-[#F4FBF9]
                         "
                       >
                         <img
@@ -426,7 +434,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                             truncate
                             text-sm
                             font-semibold
-                            text-slate-800
+                            text-[#183331]
                           "
                         >
                           {content.name}
@@ -438,22 +446,63 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                             truncate
                             text-xs
                             capitalize
-                            text-slate-500
+                            text-[#607572]
                           "
                         >
                           {product.category.replace(/-/g, ' ')}
                         </p>
 
-                        <p
+                        <div
                           className="
-                            mt-1
-                            text-xs
-                            font-semibold
-                            text-[#003178]
+                            mt-1.5
+                            flex
+                            flex-wrap
+                            items-center
+                            gap-x-2
+                            gap-y-1
                           "
                         >
-                          {product.price}
-                        </p>
+                          <span
+                            className="
+                              text-sm
+                              font-bold
+                              text-[#247D72]
+                            "
+                          >
+                            {formatPrice(currentPrice)}
+                          </span>
+
+                          {hasDiscount && (
+                            <>
+                              <span
+                                className="
+                                  text-xs
+                                  font-medium
+                                  text-[#8A9A97]
+                                  line-through
+                                "
+                              >
+                                {formatPrice(originalPrice)}
+                              </span>
+
+                              <span
+                                className="
+                                  rounded-md
+                                  bg-red-50
+                                  px-1.5
+                                  py-0.5
+                                  text-[9px]
+                                  font-bold
+                                  uppercase
+                                  tracking-wide
+                                  text-red-600
+                                "
+                              >
+                                {formatPrice(discountAmount)} {t.buyProduct.off}
+                              </span>
+                            </>
+                          )}
+                        </div>
                       </div>
 
                       <ArrowRight
@@ -461,9 +510,9 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                         strokeWidth={2}
                         className="
                           shrink-0
-                          text-slate-300
+                          text-[#B5C9C5]
                           transition-colors
-                          group-hover:text-[#003178]
+                          group-hover:text-[#33A897]
                         "
                       />
                     </Link>
@@ -474,7 +523,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
               <div
                 className="
                   border-t
-                  border-slate-100
+                  border-[#D9E8E5]
                   p-3
                 "
               >
@@ -491,9 +540,9 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                     py-2.5
                     text-sm
                     font-semibold
-                    text-[#003178]
+                    text-[#247D72]
                     transition-colors
-                    hover:bg-[#EFF0FF]
+                    hover:bg-[#DDF3EF]
                   "
                 >
                   {t.search.viewAll}
@@ -519,13 +568,13 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                   items-center
                   justify-center
                   rounded-full
-                  bg-slate-50
+                  bg-[#F4FBF9]
                 "
               >
                 <Search
                   size={22}
                   strokeWidth={1.8}
-                  className="text-slate-400"
+                  className="text-[#607572]"
                 />
               </div>
 
@@ -534,7 +583,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                   mt-4
                   text-sm
                   font-semibold
-                  text-slate-700
+                  text-[#183331]
                 "
               >
                 {t.search.noResults}
@@ -545,7 +594,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                   mt-1
                   text-xs
                   leading-5
-                  text-slate-500
+                  text-[#607572]
                 "
               >
                 {t.search.noResultsDescription}
