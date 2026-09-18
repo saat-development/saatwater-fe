@@ -1,55 +1,52 @@
 import { Link } from 'react-router-dom';
 
-import type { ProductCategory } from '../../data/mockProducts';
 import { useLanguage } from '../../contexts/LanguageContext';
 
-export type MarketplaceCategory = 'all' | ProductCategory;
+/**
+ * Opaque tab identifier: 'all', or the current catalog's category key.
+ * When Catalog.isFromSaatMenu is true this is a real SaatMenu categoryId;
+ * when false it's one of the fixed mock slugs ('water-vending', etc).
+ */
+export type MarketplaceCategory = string;
+
+export interface CategoryTab {
+  key: MarketplaceCategory;
+  label: string;
+}
 
 interface ProductFilterProps {
+  categories: CategoryTab[];
   selectedCategory: MarketplaceCategory;
 }
 
 export default function ProductFilter({
+  categories,
   selectedCategory,
 }: ProductFilterProps) {
   const { t } = useLanguage();
 
-  const categories: {
-    key: MarketplaceCategory;
-    label: string;
-  }[] = [
+  const tabs: CategoryTab[] = [
     {
       key: 'all',
       label: t.productFilters.all,
     },
-    {
-      key: 'water-vending',
-      label: t.productFilters.waterVending,
-    },
-    {
-      key: 'home-filter',
-      label: t.productFilters.homeFilter,
-    },
-    {
-      key: 'replacement-filter',
-      label: t.productFilters.replacementFilter,
-    },
+    ...categories,
   ];
 
   return (
     <div className="overflow-x-auto pb-2">
       <div className="flex min-w-max gap-2">
-        {categories.map((category) => {
-          const isActive = category.key === selectedCategory;
+        {tabs.map((tab) => {
+          const isActive = tab.key === selectedCategory;
 
           const href =
-            category.key === 'all'
+            tab.key === 'all'
               ? '/products'
-              : `/products?category=${category.key}`;
+              : `/products?category=${encodeURIComponent(tab.key)}`;
 
           return (
             <Link
-              key={category.key}
+              key={tab.key}
               to={href}
               className={[
                 'shrink-0 rounded-full border px-4 py-2.5',
@@ -60,7 +57,7 @@ export default function ProductFilter({
                   : 'border-[#D9E8E5] bg-white text-[#405A56] hover:border-[#33A897] hover:bg-[#F4FBF9] hover:text-[#247D72]',
               ].join(' ')}
             >
-              {category.label}
+              {tab.label}
             </Link>
           );
         })}

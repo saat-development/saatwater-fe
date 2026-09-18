@@ -1,13 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-
 import { Link } from 'react-router-dom';
-
 import { ArrowRight, Search, X } from 'lucide-react';
 
-import { mockProducts } from '../../data/mockProducts';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { useCatalog } from '../../hooks/useCatalog';
 import { formatPrice } from '../../utils/formatPrice';
-import { getNumericPrice } from '../../utils/getNumericPrice';
+import { getProductPricing } from '../../utils/getNumericPrice';
+import { getProductContentKeyForProduct } from '../../utils/productContent';
 
 interface ProductSearchProps {
   isOpen: boolean;
@@ -16,6 +15,7 @@ interface ProductSearchProps {
 
 export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
   const { t } = useLanguage();
+  const { data: catalog } = useCatalog();
 
   const [query, setQuery] = useState('');
 
@@ -23,17 +23,23 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      return;
+    }
 
     const timer = setTimeout(() => {
       inputRef.current?.focus();
     }, 100);
 
-    return () => clearTimeout(timer);
+    return () => {
+      clearTimeout(timer);
+    };
   }, [isOpen]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      return;
+    }
 
     const handleClickOutside = (event: MouseEvent) => {
       if (
@@ -52,7 +58,9 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
   }, [isOpen, onClose]);
 
   useEffect(() => {
-    if (!isOpen) return;
+    if (!isOpen) {
+      return;
+    }
 
     const handleEscape = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -68,6 +76,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
   }, [isOpen, onClose]);
 
   const filteredProducts = useMemo(() => {
+    const products = catalog?.products ?? [];
     const searchTerm = query.trim().toLowerCase();
 
     if (!searchTerm) {
@@ -86,30 +95,31 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
       'replacement filters': 'replacement-filter',
     };
 
-    const categoryMatch = categoryAliases[searchTerm];
+    // These aliases only resolve to the fixed mock category slugs, so they
+    // only apply when the catalog is actually the mock fallback (real
+    // SaatMenu category names won't match them) — otherwise fall through to
+    // the general text search below.
+    const categoryMatch =
+      catalog?.isFromSaatMenu === false
+        ? categoryAliases[searchTerm]
+        : undefined;
 
     if (categoryMatch) {
-      return mockProducts
-        .filter((product) => product.category === categoryMatch)
+      return products
+        .filter((product) => product.categoryName === categoryMatch)
         .slice(0, 6);
     }
 
-    return mockProducts
+    return products
       .map((product) => {
-        const content = t.products[product.translationKey];
-        const name = content.name.toLowerCase();
+        const contentKey = getProductContentKeyForProduct(product);
+        const productName = contentKey
+          ? t.products[contentKey].name
+          : product.name;
+        const name = productName.toLowerCase();
+        const category = product.categoryName.toLowerCase();
 
-        const category = product.category.toLowerCase();
-
-        const secondaryText = [
-          content.description,
-          ...content.features,
-          ...content.filters.flatMap((filter) => [
-            filter.name,
-            filter.type,
-            filter.purpose,
-          ]),
-        ]
+        const secondaryText = [product.description, product.categoryName]
           .join(' ')
           .toLowerCase();
 
@@ -140,7 +150,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
       .sort((a, b) => b.score - a.score)
       .slice(0, 6)
       .map((item) => item.product);
-  }, [query, t]);
+  }, [catalog, query, t]);
 
   const handleProductClick = () => {
     setQuery('');
@@ -169,7 +179,6 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
           top-[72px]
           z-40
           bg-black/20
-          md:hidden
         "
         onClick={onClose}
         aria-hidden="true"
@@ -179,14 +188,19 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
         ref={searchRef}
         className="
           fixed
-          left-4
-          right-4
+          left-3
+          right-3
           top-[84px]
           z-50
           sm:left-auto
           sm:right-6
           sm:w-[420px]
-          lg:hidden
+          md:right-8
+          md:w-[460px]
+          lg:right-10
+          lg:w-[500px]
+          xl:right-16
+          xl:w-[540px]
         "
       >
         <div
@@ -206,7 +220,8 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
               gap-3
               border-b
               border-[#D9E8E5]
-              px-4
+              px-3
+              sm:px-4
             "
           >
             <Search
@@ -226,11 +241,12 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                 min-w-0
                 flex-1
                 bg-transparent
-                py-4
+                py-3.5
                 text-sm
                 text-[#183331]
                 outline-none
                 placeholder:text-[#607572]
+                sm:py-4
               "
             />
 
@@ -256,7 +272,14 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
           </div>
 
           {!query.trim() ? (
-            <div className="px-5 py-6">
+            <div
+              className="
+                px-4
+                py-5
+                sm:px-5
+                sm:py-6
+              "
+            >
               <p
                 className="
                   text-xs
@@ -280,7 +303,14 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                 {t.search.description}
               </p>
 
-              <div className="mt-5 flex flex-wrap gap-2">
+              <div
+                className="
+                  mt-5
+                  flex
+                  flex-wrap
+                  gap-2
+                "
+              >
                 <button
                   type="button"
                   onClick={() => handlePopularSearch('water vending')}
@@ -347,7 +377,14 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
             </div>
           ) : filteredProducts.length > 0 ? (
             <div>
-              <div className="px-5 pb-2 pt-4">
+              <div
+                className="
+                  px-4
+                  pb-2
+                  pt-4
+                  sm:px-5
+                "
+              >
                 <p
                   className="
                     text-xs
@@ -363,28 +400,25 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
 
               <div
                 className="
-                  max-h-[390px]
+                  max-h-[360px]
                   overflow-y-auto
-                  px-2
+                  px-1.5
                   pb-2
+                  sm:max-h-[390px]
+                  sm:px-2
                 "
               >
                 {filteredProducts.map((product) => {
-                  const content = t.products[product.translationKey];
-
-                  const currentPrice = getNumericPrice(product.price);
-
-                  const originalPrice = product.originalPrice
-                    ? getNumericPrice(product.originalPrice)
-                    : currentPrice;
-
-                  const hasDiscount =
-                    Boolean(product.originalPrice) &&
-                    originalPrice > currentPrice;
-
-                  const discountAmount = hasDiscount
-                    ? originalPrice - currentPrice
-                    : 0;
+                  const contentKey = getProductContentKeyForProduct(product);
+                  const productName = contentKey
+                    ? t.products[contentKey].name
+                    : product.name;
+                  const {
+                    currentPrice,
+                    originalPrice,
+                    discountLabel,
+                    hasDiscount,
+                  } = getProductPricing(product);
 
                   return (
                     <Link
@@ -395,30 +429,34 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                         group
                         flex
                         items-center
-                        gap-3
+                        gap-2.5
                         rounded-xl
-                        px-3
+                        px-2.5
                         py-3
                         transition-colors
                         hover:bg-[#F4FBF9]
+                        sm:gap-3
+                        sm:px-3
                       "
                     >
                       <div
                         className="
                           flex
-                          h-14
-                          w-14
+                          h-12
+                          w-12
                           shrink-0
                           items-center
                           justify-center
                           overflow-hidden
                           rounded-lg
                           bg-[#F4FBF9]
+                          sm:h-14
+                          sm:w-14
                         "
                       >
                         <img
                           src={product.image}
-                          alt={content.name}
+                          alt={productName}
                           className="
                             h-full
                             w-full
@@ -428,7 +466,12 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                         />
                       </div>
 
-                      <div className="min-w-0 flex-1">
+                      <div
+                        className="
+                          min-w-0
+                          flex-1
+                        "
+                      >
                         <p
                           className="
                             truncate
@@ -437,7 +480,7 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                             text-[#183331]
                           "
                         >
-                          {content.name}
+                          {productName}
                         </p>
 
                         <p
@@ -449,11 +492,13 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                             text-[#607572]
                           "
                         >
-                          {product.category.replace(/-/g, ' ')}
+                          {product.categoryName.replace(/-/g, ' ')}
                         </p>
 
                         <div
                           className="
+                            min-w-0
+                            max-w-full
                             mt-1.5
                             flex
                             flex-wrap
@@ -464,42 +509,51 @@ export default function ProductSearch({ isOpen, onClose }: ProductSearchProps) {
                         >
                           <span
                             className="
+                              shrink-0
+                              whitespace-nowrap
                               text-sm
                               font-bold
                               text-[#247D72]
                             "
                           >
-                            {formatPrice(currentPrice)}
+                            {formatPrice(currentPrice, product.currency)}
                           </span>
 
-                          {hasDiscount && (
+                          {hasDiscount && originalPrice !== undefined && (
                             <>
                               <span
                                 className="
+                                  shrink-0
+                                  whitespace-nowrap
                                   text-xs
-                                  font-medium
                                   text-[#8A9A97]
                                   line-through
                                 "
                               >
-                                {formatPrice(originalPrice)}
+                                {formatPrice(originalPrice, product.currency)}
                               </span>
 
-                              <span
-                                className="
-                                  rounded-md
-                                  bg-red-50
-                                  px-1.5
-                                  py-0.5
-                                  text-[9px]
-                                  font-bold
-                                  uppercase
-                                  tracking-wide
-                                  text-red-600
-                                "
-                              >
-                                {formatPrice(discountAmount)} {t.buyProduct.off}
-                              </span>
+                              {discountLabel && (
+                                <span
+                                  className="
+                                    inline-flex
+                                    max-w-full
+                                    shrink-0
+                                    items-center
+                                    whitespace-nowrap
+                                    rounded-md
+                                    bg-[#FFF1F1]
+                                    px-2
+                                    py-0.5
+                                    text-[10px]
+                                    font-semibold
+                                    leading-4
+                                    text-[#D92D20]
+                                  "
+                                >
+                                  {discountLabel}
+                                </span>
+                              )}
                             </>
                           )}
                         </div>

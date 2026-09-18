@@ -76,6 +76,7 @@ export interface Product {
   image: string;
   images: string[];
   price: string;
+  currency: string;
   originalPrice?: string;
   isNew?: boolean;
   translationKey: ProductTranslationKey;
@@ -90,37 +91,12 @@ const product001: Product = {
   image: waterVendingOne,
   images: [waterVendingOne, waterVending1Back, waterVending1People],
   price: '$1,500',
+  currency: 'USD',
   originalPrice: '$1,700',
   isNew: true,
   translationKey: 'product001',
   specificationImage: productImage,
   filterImage: filterImage,
-  specifications: [
-    {
-      label: 'Water Purification',
-      value: '7-Stage RO',
-    },
-    {
-      label: 'pH Level',
-      value: '7.24',
-    },
-    {
-      label: 'Daily Capacity',
-      value: 'Up to 1,600 L/day',
-    },
-    {
-      label: 'Operation',
-      value: '24h Self-Service',
-    },
-    {
-      label: 'Payment',
-      value: 'KHQR + Cambodian Cash',
-    },
-    {
-      label: 'Dimensions',
-      value: '170cm × 78cm',
-    },
-  ],
 };
 
 const product002: Product = {
@@ -129,10 +105,10 @@ const product002: Product = {
   image: waterVendingTwo,
   images: [waterVendingTwo, waterVending2Back, waterVending2People],
   price: '$1,500',
+  currency: 'USD',
   translationKey: 'product002',
   specificationImage: productImage,
   filterImage: filterImage,
-  specifications: [],
 };
 
 const product003: Product = {
@@ -141,12 +117,12 @@ const product003: Product = {
   image: waterVendingThree,
   images: [waterVendingThree, waterVending2Back, waterVending3People],
   price: '$1,500',
+  currency: 'USD',
   originalPrice: '$1,700',
   isNew: true,
   translationKey: 'product003',
   specificationImage: productImage,
   filterImage: filterImage,
-  specifications: [],
 };
 
 const product004: Product = {
@@ -155,10 +131,10 @@ const product004: Product = {
   image: waterVendingFour,
   images: [waterVendingFour, waterVending4Back, waterVending4People],
   price: '$1,500',
+  currency: 'USD',
   translationKey: 'product004',
   specificationImage: productImage,
   filterImage: filterImage,
-  specifications: [],
 };
 
 const product005: Product = {
@@ -167,11 +143,11 @@ const product005: Product = {
   image: householdMachine,
   images: [householdMachine, householdMachine1Part, householdMachine1Water],
   price: '$1,500',
+  currency: 'USD',
   originalPrice: '$1,700',
   translationKey: 'product005',
   specificationImage: product1Image,
   filterImage: filter1Image,
-  specifications: [],
 };
 
 const product006: Product = {
@@ -180,10 +156,10 @@ const product006: Product = {
   image: householdFilter,
   images: [householdFilter, householdMachine2Part, householdMachine1Water],
   price: '$1,500',
+  currency: 'USD',
   translationKey: 'product006',
   specificationImage: product2Image,
   filterImage: filter2Image,
-  specifications: [],
 };
 
 const product007: Product = {
@@ -192,12 +168,12 @@ const product007: Product = {
   image: waterDispenser,
   images: [waterDispenser, householdMachine3Part, householdMachine3Water],
   price: '$1,500',
+  currency: 'USD',
   originalPrice: '$1,700',
   isNew: true,
   translationKey: 'product007',
   specificationImage: product3Image,
   filterImage: filter3Image,
-  specifications: [],
 };
 
 const product008: Product = {
@@ -210,10 +186,10 @@ const product008: Product = {
     householdMachine4Water,
   ],
   price: '$1,500',
+  currency: 'USD',
   translationKey: 'product008',
   specificationImage: product4Image,
   filterImage: filter4Image,
-  specifications: [],
 };
 
 const product009: Product = {
@@ -227,11 +203,11 @@ const product009: Product = {
     filterSamsungBox2,
   ],
   price: '$1,500',
+  currency: 'USD',
   originalPrice: '$1,700',
   translationKey: 'product009',
   specificationImage: productFilter,
   filterImage: filter,
-  specifications: [],
 };
 
 const product010: Product = {
@@ -240,10 +216,10 @@ const product010: Product = {
   image: filterLG,
   images: [filterLG, filterLGBox, filterLGBox1, filterLGBox2],
   price: '$1,500',
+  currency: 'USD',
   translationKey: 'product010',
   specificationImage: productFilter,
   filterImage: filter,
-  specifications: [],
 };
 
 const product011: Product = {
@@ -252,11 +228,11 @@ const product011: Product = {
   image: filterPure,
   images: [filterPure, filterPureBox, filterPureBox1, filterPureBox2],
   price: '$1,500',
+  currency: 'USD',
   originalPrice: '$1,700',
   translationKey: 'product011',
   specificationImage: productFilter,
   filterImage: filter,
-  specifications: [],
 };
 
 const product012: Product = {
@@ -265,11 +241,11 @@ const product012: Product = {
   image: filterMist,
   images: [filterMist, filterMistBox, filterMistBox1, filterMistBox2],
   price: '$1,500',
+  currency: 'USD',
   translationKey: 'product012',
   isNew: true,
   specificationImage: productFilter,
   filterImage: filter,
-  specifications: [],
 };
 
 export const mockProducts: Product[] = [

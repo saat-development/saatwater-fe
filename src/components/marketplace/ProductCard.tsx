@@ -3,11 +3,14 @@ import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import { useLanguage } from '../../contexts/LanguageContext';
-import type { Product } from '../../data/mockProducts';
+import type { Product } from '@/types/product';
 import type { PurchaseData } from '../../types/purchase';
 import { formatPrice } from '../../utils/formatPrice';
-import { getNumericPrice } from '../../utils/getNumericPrice';
+import { getProductPricing } from '../../utils/getNumericPrice';
+import { getProductContentKeyForProduct } from '../../utils/productContent';
+import { pickDefaultVariant } from '../../utils/productVariant';
 import type { MarketplaceCategory } from './ProductFilter';
+import { placeProductOrder } from '@/services/order.service';
 
 import BuyProductModal from '../../components/product-detail/BuyProductModal';
 import PurchaseSuccess from '../../components/product-detail/PurchaseSuccess';
@@ -28,24 +31,62 @@ export default function ProductCard({
   const { t } = useLanguage();
 
   const [isBuyModalOpen, setIsBuyModalOpen] = useState(false);
+
+  /**
+   * Stable across a close/reopen of the same purchase attempt — this
+   * component stays mounted while BuyProductModal unmounts on close, so
+   * a retry after a timed-out order reuses the same key instead of the
+   * backend seeing it as a brand-new order. Rotated only once an order
+   * is confirmed, in handleContinue.
+   */
+  const [idempotencyKey, setIdempotencyKey] = useState('');
+
   const [purchaseData, setPurchaseData] = useState<PurchaseData | null>(null);
+
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
+
   const [inquiryReference, setInquiryReference] = useState('');
 
-  const productName = t.products[product.translationKey].name;
+  const contentKey = getProductContentKeyForProduct(product);
+  const content = contentKey ? t.products[contentKey] : undefined;
+  const productName = content?.name ?? product.name;
+  const productDescription = content?.description ?? product.description;
 
-  const currentPrice = getNumericPrice(product.price);
+  const productPricing = getProductPricing(product);
 
-  const originalPrice = product.originalPrice
-    ? getNumericPrice(product.originalPrice)
-    : currentPrice;
+  /**
+   * Direct-buy from the card skips the variant picker (see BuyProductModal),
+   * relying on pickDefaultVariant to select an orderable variant. When the
+   * product has variants but none of them are active, no orderable variant
+   * exists, so the card must not offer a direct-buy action even though the
+   * product itself is marked available — the customer should go through the
+   * detail page instead, which surfaces the unavailable variants properly.
+   */
+  const hasVariants = Boolean(product.variants && product.variants.length > 0);
+  const defaultVariant = hasVariants
+    ? pickDefaultVariant(product.variants)
+    : undefined;
+  const hasOrderableVariant = !hasVariants || Boolean(defaultVariant?.isActive);
+  const canDirectBuy = product.isAvailable !== false && hasOrderableVariant;
 
-  const hasDiscount =
-    Boolean(product.originalPrice) && originalPrice > currentPrice;
-
-  const discountAmount = hasDiscount ? originalPrice - currentPrice : 0;
+  /**
+   * The card must display the same price BuyProductModal will show and
+   * charge — that modal uses the default variant's own price when the
+   * product has variants (see BuyProductModal.tsx), not product.price.
+   * The backend does not provide variant-level discount data, so discount
+   * display only applies when there is no variant.
+   */
+  const currentPrice = defaultVariant
+    ? defaultVariant.price
+    : productPricing.currentPrice;
+  const originalPrice = defaultVariant
+    ? undefined
+    : productPricing.originalPrice;
+  const discountLabel = defaultVariant ? '' : productPricing.discountLabel;
+  const hasDiscount = defaultVariant ? false : productPricing.hasDiscount;
 
   const handleBuy = () => {
+    setIdempotencyKey((current) => current || crypto.randomUUID());
     setIsBuyModalOpen(true);
   };
 
@@ -53,9 +94,31 @@ export default function ProductCard({
     setIsBuyModalOpen(false);
   };
 
-  const handleContinue = (data: PurchaseData) => {
-    setPurchaseData(data);
-    setInquiryReference(`SAAT-${Date.now()}`);
+  const handleContinue = async (data: PurchaseData, idempotencyKey: string) => {
+    const invoice = await placeProductOrder({
+      productId: product.id,
+      productVariantId: data.variant?.id,
+      quantity: data.quantity,
+      customerName: data.name,
+      customerPhone: data.phone,
+      idempotencyKey,
+    });
+
+    setPurchaseData({
+      ...data,
+      subtotal: invoice.total,
+      discount: 0,
+      total: invoice.total,
+      currency: invoice.currency,
+      isPreview: false,
+    });
+
+    // Order confirmed — the next Buy click starts a new logical order
+    // and must get its own fresh key.
+    setIdempotencyKey('');
+
+    setInquiryReference(invoice.orderId);
+
     setIsBuyModalOpen(false);
     setIsSuccessOpen(true);
   };
@@ -86,12 +149,6 @@ export default function ProductCard({
           )}
         >
           <div className="relative flex h-72 w-full items-center justify-center overflow-hidden bg-[#F4FBF9] p-4 sm:h-80">
-            {product.isNew && (
-              <span className="absolute left-4 top-4 z-10 rounded-full bg-[#33A897] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-white">
-                {t.relatedProducts.new}
-              </span>
-            )}
-
             <img
               src={product.image}
               alt={productName}
@@ -109,37 +166,44 @@ export default function ProductCard({
               {productName}
             </h2>
 
-            <p className="mt-3 line-clamp-2 text-sm leading-6 text-[#607572]">
-              {t.products[product.translationKey].description}
-            </p>
+            {productDescription && (
+              <p className="mt-3 line-clamp-2 text-sm leading-6 text-[#607572]">
+                {productDescription}
+              </p>
+            )}
           </div>
         </Link>
 
         <div className="flex items-center justify-between gap-4 p-5 pt-0 md:p-6 md:pt-0">
-          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="text-lg font-bold text-[#247D72]">
-              {formatPrice(currentPrice)}
-            </span>
+          <div className="min-w-0">
+            <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="text-lg font-bold text-[#247D72]">
+                {formatPrice(currentPrice, product.currency)}
+              </span>
 
-            {hasDiscount && (
-              <>
-                <span className="text-sm font-medium text-[#8A9A97] line-through">
-                  {formatPrice(originalPrice)}
+              {hasDiscount && originalPrice && (
+                <span className="text-sm text-[#8A9A97] line-through">
+                  {formatPrice(originalPrice, product.currency)}
                 </span>
+              )}
+            </div>
 
-                <span className="rounded-md bg-red-50 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-red-600">
-                  {formatPrice(discountAmount)} {t.buyProduct.off}
-                </span>
-              </>
+            {hasDiscount && discountLabel && (
+              <span className="rounded-full bg-[#FFF1F1] px-3 py-1 text-xs font-semibold text-[#D92D20]">
+                {discountLabel}
+              </span>
             )}
           </div>
 
           <button
             type="button"
             onClick={handleBuy}
-            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#33A897] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#247D72]"
+            disabled={!canDirectBuy}
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#33A897] px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-[#247D72] focus:outline-none focus:ring-2 focus:ring-[#33A897]/40 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {t.relatedProducts.buyNow}
+            {canDirectBuy
+              ? t.relatedProducts.buyNow
+              : t.relatedProducts.unavailable}
             <ArrowRight size={16} />
           </button>
         </div>
@@ -151,6 +215,7 @@ export default function ProductCard({
           productName={productName}
           initialQuantity={1}
           isOpen={isBuyModalOpen}
+          idempotencyKey={idempotencyKey}
           onClose={handleCloseBuyModal}
           onContinue={handleContinue}
         />

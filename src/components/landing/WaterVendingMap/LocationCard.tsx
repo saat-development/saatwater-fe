@@ -299,7 +299,9 @@ const LocationCard = ({ location }: LocationCardProps) => {
                         text-[#607572]
                       "
                     >
-                      {openingHours}
+                      {openingHours.toLowerCase().includes('24')
+                        ? t.locationDetail.open24Hours
+                        : openingHours}
                     </span>
                   </div>
                 )}

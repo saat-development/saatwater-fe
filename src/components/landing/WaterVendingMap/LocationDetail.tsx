@@ -280,19 +280,6 @@ const LocationDetail = ({
                         >
                           {location.address}
                         </p>
-
-                        {location.province?.name && (
-                          <p
-                            className="
-                              mt-1
-                              text-xs
-                              text-[#607572]
-                              md:text-sm
-                            "
-                          >
-                            {location.province.name}
-                          </p>
-                        )}
                       </div>
                     </div>
                   </div>
@@ -415,7 +402,9 @@ const LocationDetail = ({
                             md:text-sm
                           "
                         >
-                          {openingHours}
+                          {openingHours.toLowerCase().includes('24')
+                            ? t.locationDetail.open24Hours
+                            : openingHours}
                         </p>
                       </div>
                     </div>
@@ -646,22 +635,33 @@ const LocationDetail = ({
                 </p>
 
                 <div className="mt-2 flex flex-wrap gap-2">
-                  {visiblePaymentMethods.map((payment) => (
-                    <span
-                      key={payment.code}
-                      className="
-                        rounded-full
-                        bg-[#DDF3EF]
-                        px-3
-                        py-1.5
-                        text-xs
-                        font-medium
-                        text-[#247D72]
-                      "
-                    >
-                      {payment.name}
-                    </span>
-                  ))}
+                  {visiblePaymentMethods.map((payment) => {
+                    const paymentName = payment.name.toLowerCase();
+
+                    const translatedPaymentName =
+                      paymentName === 'cash'
+                        ? t.locationDetail.cash
+                        : paymentName === 'khqr'
+                          ? t.locationDetail.khqr
+                          : payment.name;
+
+                    return (
+                      <span
+                        key={payment.code}
+                        className="
+                          rounded-full
+                          bg-[#DDF3EF]
+                          px-3
+                          py-1.5
+                          text-xs
+                          font-medium
+                          text-[#247D72]
+                        "
+                      >
+                        {translatedPaymentName}
+                      </span>
+                    );
+                  })}
                 </div>
               </div>
             )}

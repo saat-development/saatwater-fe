@@ -1,45 +1,102 @@
-import { useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { useLanguage } from '../../contexts/LanguageContext';
-import { mockProducts } from '../../data/mockProducts';
+import { useCatalog } from '../../hooks/useCatalog';
+import type { Product } from '../../types/product';
 import type { PurchaseData } from '../../types/purchase';
 import { formatPrice } from '../../utils/formatPrice';
-import { getNumericPrice } from '../../utils/getNumericPrice';
+import { getProductPricing } from '../../utils/getNumericPrice';
+import { getProductContentKeyForProduct } from '../../utils/productContent';
+import { pickDefaultVariant } from '../../utils/productVariant';
+import { placeProductOrder } from '@/services/order.service';
 
 import BuyProductModal from '../../components/product-detail/BuyProductModal';
 import PurchaseSuccess from '../../components/product-detail/PurchaseSuccess';
+
+const FEATURED_PRODUCT_IDS = ['product-001', 'product-008', 'product-006'];
 
 export default function FeaturedSection() {
   const { t } = useLanguage();
   const navigate = useNavigate();
 
-  const [selectedProduct, setSelectedProduct] = useState<
-    (typeof mockProducts)[number] | null
-  >(null);
+  const { data: catalog } = useCatalog();
+
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
 
   const [isBuyModalOpen, setIsBuyModalOpen] = useState(false);
+
+  /**
+   * Stable across a close/reopen of the same purchase attempt for a given
+   * product — this component stays mounted while BuyProductModal unmounts
+   * on close, so a retry after a timed-out order reuses the same key
+   * instead of the backend seeing it as a brand-new order. Rotated when an
+   * order is confirmed, and also whenever Buy Now targets a *different*
+   * product than the last key was generated for (this component handles
+   * multiple products, unlike ProductCard/ProductDetailHero, so an
+   * abandoned or failed attempt's key must never leak onto an unrelated
+   * product's order).
+   */
+  const [idempotencyKey, setIdempotencyKey] = useState('');
+  const idempotencyKeyProductIdRef = useRef<string | null>(null);
+
   const [purchaseData, setPurchaseData] = useState<PurchaseData | null>(null);
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
   const [inquiryReference, setInquiryReference] = useState('');
 
-  const featuredProductIds = ['product-001', 'product-008', 'product-006'];
+  /*
+   * Products come from the catalog API when available.
+   * The catalog service handles the mock-product fallback.
+   *
+   * Real SaatMenu product IDs don't match the fixed FEATURED_PRODUCT_IDS
+   * (those only exist in the local mock data), so when the backend call
+   * succeeds we feature the first available real products instead.
+   */
+  const featuredProducts = useMemo(() => {
+    const products = catalog?.products ?? [];
 
-  const featuredProducts = featuredProductIds
-    .map((id) => mockProducts.find((product) => product.id === id))
-    .filter((product): product is NonNullable<typeof product> =>
-      Boolean(product)
-    );
+    if (catalog?.isFromSaatMenu) {
+      return products
+        .filter((product) => product.isAvailable !== false)
+        .slice(0, FEATURED_PRODUCT_IDS.length);
+    }
 
-  const categoryLabels = {
+    return FEATURED_PRODUCT_IDS.map((id) =>
+      products.find((product) => product.id === id)
+    ).filter((product): product is Product => Boolean(product));
+  }, [catalog]);
+
+  const categoryLabels: Record<string, string> = {
     'water-vending': t.relatedProducts.categories.waterVending,
     'home-filter': t.relatedProducts.categories.homeFilter,
     'replacement-filter': t.relatedProducts.categories.replacementFilter,
   };
 
-  const handleBuyNow = (product: (typeof mockProducts)[number]) => {
+  const getProductName = (product: Product) => {
+    const contentKey = getProductContentKeyForProduct(product);
+
+    return contentKey ? t.products[contentKey].name : product.name;
+  };
+
+  const getProductDescription = (product: Product) => {
+    const contentKey = getProductContentKeyForProduct(product);
+
+    return contentKey
+      ? t.products[contentKey].description
+      : product.description;
+  };
+
+  const handleBuyNow = (product: Product) => {
     setSelectedProduct(product);
+
+    setIdempotencyKey((current) =>
+      current && idempotencyKeyProductIdRef.current === product.id
+        ? current
+        : crypto.randomUUID()
+    );
+    idempotencyKeyProductIdRef.current = product.id;
+
     setIsBuyModalOpen(true);
   };
 
@@ -48,9 +105,32 @@ export default function FeaturedSection() {
     setSelectedProduct(null);
   };
 
-  const handleContinuePurchase = (data: PurchaseData) => {
-    setPurchaseData(data);
-    setInquiryReference(`SAAT-${Date.now()}`);
+  const handleContinuePurchase = async (
+    data: PurchaseData,
+    idempotencyKey: string
+  ) => {
+    const invoice = await placeProductOrder({
+      productId: data.product.id,
+      productVariantId: data.variant?.id,
+      quantity: data.quantity,
+      customerName: data.name,
+      customerPhone: data.phone,
+      idempotencyKey,
+    });
+
+    setPurchaseData({
+      ...data,
+      subtotal: invoice.total,
+      discount: 0,
+      total: invoice.total,
+      currency: invoice.currency,
+      isPreview: false,
+    });
+    // Order confirmed — the next Buy click starts a new logical order
+    // and must get its own fresh key.
+    setIdempotencyKey('');
+
+    setInquiryReference(invoice.orderId);
     setIsBuyModalOpen(false);
     setIsSuccessOpen(true);
   };
@@ -112,118 +192,147 @@ export default function FeaturedSection() {
             </div>
           </motion.div>
 
-          <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
-            {featuredProducts.map((product, index) => {
-              const content = t.products[product.translationKey];
+          {featuredProducts.length > 0 && (
+            <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
+              {featuredProducts.map((product, index) => {
+                const productName = getProductName(product);
+                const productDescription = getProductDescription(product);
+                const productPricing = getProductPricing(product);
 
-              const currentPrice = getNumericPrice(product.price);
+                /**
+                 * Direct-buy skips the variant picker, relying on
+                 * pickDefaultVariant to select an orderable variant. When
+                 * the product has variants but none are active, there is
+                 * no orderable variant, so Shop Now must not be offered
+                 * even though the product itself is available.
+                 */
+                const hasVariants = Boolean(
+                  product.variants && product.variants.length > 0
+                );
+                const defaultVariant = hasVariants
+                  ? pickDefaultVariant(product.variants)
+                  : undefined;
+                const canDirectBuy =
+                  (!hasVariants || Boolean(defaultVariant?.isActive)) &&
+                  product.isAvailable !== false;
 
-              const originalPrice = product.originalPrice
-                ? getNumericPrice(product.originalPrice)
-                : currentPrice;
+                /**
+                 * Must match the price BuyProductModal will show and
+                 * charge — it uses the default variant's own price when
+                 * the product has variants, not product.price. The backend
+                 * does not provide variant-level discount data, so
+                 * discount display only applies when there is no variant.
+                 */
+                const currentPrice = defaultVariant
+                  ? defaultVariant.price
+                  : productPricing.currentPrice;
+                const originalPrice = defaultVariant
+                  ? undefined
+                  : productPricing.originalPrice;
+                const discountLabel = defaultVariant
+                  ? ''
+                  : productPricing.discountLabel;
+                const hasDiscount = defaultVariant
+                  ? false
+                  : productPricing.hasDiscount;
 
-              const hasDiscount =
-                Boolean(product.originalPrice) && originalPrice > currentPrice;
-
-              const discountAmount = hasDiscount
-                ? originalPrice - currentPrice
-                : 0;
-
-              return (
-                <motion.article
-                  key={product.id}
-                  initial={{ opacity: 0, y: 25 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{
-                    once: true,
-                    amount: 0.15,
-                  }}
-                  transition={{
-                    duration: 0.5,
-                    delay: index * 0.1,
-                  }}
-                  className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#D9E8E5] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#33A897] hover:shadow-xl hover:shadow-[#247D72]/10"
-                >
-                  <div>
-                    <Link to={`/products/${product.id}`} className="block">
-                      <div className="relative h-56 w-full overflow-hidden bg-[#F4FBF9] sm:h-64 md:h-72">
-                        <div className="pointer-events-none absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#DDF3EF]/80 blur-3xl transition-transform duration-500 group-hover:scale-125" />
-
-                        <img
-                          src={product.image}
-                          alt={content.name}
-                          loading="lazy"
-                          decoding="async"
-                          className="relative z-10 h-full w-full object-contain object-center transition-transform duration-500 group-hover:scale-105"
-                        />
-
-                        <span className="absolute left-4 top-4 z-20 rounded-full border border-[#D9E8E5] bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-[#247D72] shadow-sm backdrop-blur-sm sm:left-5 sm:top-5">
-                          {categoryLabels[product.category]}
-                        </span>
-
-                        {product.isNew && (
-                          <span className="absolute right-4 top-4 z-20 rounded-full bg-[#33A897] px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-sm sm:right-5 sm:top-5">
-                            {t.home.featuredSection.new}
-                          </span>
-                        )}
-                      </div>
-                    </Link>
-
-                    <div className="p-5 sm:p-6">
+                return (
+                  <motion.article
+                    key={product.id}
+                    initial={{ opacity: 0, y: 25 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{
+                      once: true,
+                      amount: 0.15,
+                    }}
+                    transition={{
+                      duration: 0.5,
+                      delay: index * 0.1,
+                    }}
+                    className="group flex flex-col justify-between overflow-hidden rounded-2xl border border-[#D9E8E5] bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#33A897] hover:shadow-xl hover:shadow-[#247D72]/10"
+                  >
+                    <div>
                       <Link to={`/products/${product.id}`} className="block">
-                        <h3 className="text-lg font-bold text-[#183331] transition-colors hover:text-[#247D72] sm:text-xl">
-                          {content.name}
-                        </h3>
+                        <div className="relative h-56 w-full overflow-hidden bg-[#F4FBF9] sm:h-64 md:h-72">
+                          <div className="pointer-events-none absolute left-1/2 top-1/2 h-48 w-48 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#DDF3EF]/80 blur-3xl transition-transform duration-500 group-hover:scale-125" />
+
+                          <img
+                            src={product.image}
+                            alt={productName}
+                            loading="lazy"
+                            decoding="async"
+                            className="relative z-10 h-full w-full object-contain object-center transition-transform duration-500 group-hover:scale-105"
+                          />
+
+                          <span className="absolute left-4 top-4 z-20 rounded-full border border-[#D9E8E5] bg-white/95 px-3 py-1.5 text-[10px] font-bold uppercase tracking-wide text-[#247D72] shadow-sm backdrop-blur-sm sm:left-5 sm:top-5">
+                            {categoryLabels[product.categoryName] ??
+                              product.categoryName}
+                          </span>
+                        </div>
                       </Link>
 
-                      <p className="mt-2 line-clamp-2 text-sm leading-6 text-[#607572]">
-                        {content.description}
-                      </p>
-                    </div>
-                  </div>
+                      <div className="p-5 sm:p-6">
+                        <Link to={`/products/${product.id}`} className="block">
+                          <h3 className="text-lg font-bold text-[#183331] transition-colors hover:text-[#247D72] sm:text-xl">
+                            {productName}
+                          </h3>
+                        </Link>
 
-                  <div className="p-5 pt-0 sm:p-6 sm:pt-0">
-                    <div className="flex items-center justify-between gap-3 border-t border-[#D9E8E5] pt-4">
-                      <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
-                        <span className="text-lg font-bold text-[#247D72]">
-                          {formatPrice(currentPrice)}
-                        </span>
-
-                        {hasDiscount && (
-                          <>
-                            <span className="text-sm font-medium text-[#8A9A97] line-through">
-                              {formatPrice(originalPrice)}
-                            </span>
-
-                            <span className="rounded-md bg-red-50 px-2 py-1 text-[10px] font-bold uppercase tracking-wide text-red-600">
-                              {formatPrice(discountAmount)} {t.buyProduct.off}
-                            </span>
-                          </>
+                        {productDescription && (
+                          <p className="mt-2 line-clamp-2 text-sm leading-6 text-[#607572]">
+                            {productDescription}
+                          </p>
                         )}
                       </div>
-
-                      <button
-                        type="button"
-                        onClick={() => handleBuyNow(product)}
-                        className="shrink-0 rounded-xl bg-[#33A897] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:bg-[#247D72] hover:shadow-md sm:px-5"
-                      >
-                        {t.home.featuredSection.buyNow}
-                      </button>
                     </div>
-                  </div>
-                </motion.article>
-              );
-            })}
-          </div>
+
+                    <div className="p-5 pt-0 sm:p-6 sm:pt-0">
+                      <div className="flex items-center justify-between gap-3 border-t border-[#D9E8E5] pt-4">
+                        <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
+                          <span className="text-lg font-bold text-[#247D72]">
+                            {formatPrice(currentPrice, product.currency)}
+                          </span>
+
+                          {hasDiscount && originalPrice && (
+                            <span className="text-sm text-[#8A9A97] line-through">
+                              {formatPrice(originalPrice, product.currency)}
+                            </span>
+                          )}
+
+                          {hasDiscount && discountLabel && (
+                            <span className="rounded-full bg-[#FFF1F1] px-3 py-1 text-xs font-semibold text-[#D92D20]">
+                              {discountLabel}
+                            </span>
+                          )}
+                        </div>
+
+                        <button
+                          type="button"
+                          onClick={() => handleBuyNow(product)}
+                          disabled={!canDirectBuy}
+                          className="shrink-0 rounded-xl bg-[#33A897] px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all duration-300 hover:bg-[#247D72] hover:shadow-md disabled:cursor-not-allowed disabled:opacity-50 sm:px-5"
+                        >
+                          {canDirectBuy
+                            ? t.home.featuredSection.buyNow
+                            : t.relatedProducts.unavailable}
+                        </button>
+                      </div>
+                    </div>
+                  </motion.article>
+                );
+              })}
+            </div>
+          )}
         </div>
       </section>
 
       {selectedProduct && (
         <BuyProductModal
           product={selectedProduct}
-          productName={t.products[selectedProduct.translationKey].name}
+          productName={getProductName(selectedProduct)}
           initialQuantity={1}
           isOpen={isBuyModalOpen}
+          idempotencyKey={idempotencyKey}
           onClose={handleCloseBuyModal}
           onContinue={handleContinuePurchase}
         />
@@ -232,7 +341,7 @@ export default function FeaturedSection() {
       {purchaseData && (
         <PurchaseSuccess
           purchaseData={purchaseData}
-          productName={t.products[purchaseData.product.translationKey].name}
+          productName={getProductName(selectedProduct ?? purchaseData.product)}
           inquiryReference={inquiryReference}
           isOpen={isSuccessOpen}
           onClose={handleCloseSuccess}

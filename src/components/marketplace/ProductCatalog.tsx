@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
-
 import { useSearchParams } from 'react-router-dom';
 
 import Pagination from './Pagination';
-import ProductFilter, { type MarketplaceCategory } from './ProductFilter';
+import ProductFilter, {
+  type CategoryTab,
+  type MarketplaceCategory,
+} from './ProductFilter';
 import ProductGrid from './ProductGrid';
 
-import { mockProducts } from '../../data/mockProducts';
+import { useCatalog } from '@/hooks/useCatalog';
 import { useLanguage } from '../../contexts/LanguageContext';
 
 export default function ProductCatalog() {
@@ -17,24 +19,83 @@ export default function ProductCatalog() {
 
   const catalogRef = useRef<HTMLDivElement>(null);
 
-  const categoryParam = searchParams.get('category');
+  const { data: catalog, isLoading, isError } = useCatalog();
+  const products = catalog?.products ?? [];
+  const isFromSaatMenu = catalog?.isFromSaatMenu ?? true;
 
   const selectedCategory: MarketplaceCategory =
-    categoryParam === 'water-vending' ||
-    categoryParam === 'home-filter' ||
-    categoryParam === 'replacement-filter'
-      ? categoryParam
-      : 'all';
+    searchParams.get('category') ?? 'all';
 
   const pageParam = Number(searchParams.get('page'));
 
   const currentPage =
     Number.isInteger(pageParam) && pageParam > 0 ? pageParam : 1;
 
+  /**
+   * Category tabs come from wherever the products themselves came from:
+   * - Backend reachable: real SaatMenu categories (fetchProductCategories),
+   *   matched to products by categoryId.
+   * - Backend unreachable: fixed mock category slugs, matched by
+   *   categoryName (see mockProducts.ts / Catalog.isFromSaatMenu). These
+   *   are translated locally since the mock data itself is English-only.
+   */
+  const mockCategoryLabels: Record<string, string> = {
+    'water-vending': t.productFilters.waterVending,
+    'home-filter': t.productFilters.homeFilter,
+    'replacement-filter': t.productFilters.replacementFilter,
+  };
+
+  const categoryTabs: CategoryTab[] = (catalog?.categories ?? []).map(
+    (category) => ({
+      key: category.id,
+      label: isFromSaatMenu
+        ? category.name
+        : (mockCategoryLabels[category.id] ?? category.name),
+    })
+  );
+
+  /**
+   * Legacy links (footer, bookmarks) still use the fixed mock category
+   * slugs (e.g. ?category=water-vending) even against a real API-backed
+   * catalog, where category.id is an opaque backend ID that never equals
+   * those slugs. Accept a product whose normalized category name matches
+   * one of these slugs (and its known plural/alias forms) so those links
+   * keep working instead of silently showing zero products.
+   */
+  const legacyCategorySlugAliases: Record<string, string[]> = {
+    'water-vending': ['water-vending', 'water-vending-machine'],
+    'home-filter': ['home-filter', 'home-filters'],
+    'replacement-filter': ['replacement-filter', 'replacement-filters'],
+  };
+
+  const normalizeCategorySlug = (name: string): string =>
+    name
+      .trim()
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-+|-+$/g, '');
+
+  const matchesSelectedCategory = (product: (typeof products)[number]) => {
+    if (isFromSaatMenu) {
+      if (product.categoryId === selectedCategory) {
+        return true;
+      }
+
+      const normalizedName = normalizeCategorySlug(product.categoryName);
+      const acceptedSlugs = legacyCategorySlugAliases[selectedCategory];
+
+      return acceptedSlugs
+        ? acceptedSlugs.includes(normalizedName)
+        : normalizedName === selectedCategory;
+    }
+
+    return product.categoryName === selectedCategory;
+  };
+
   const visibleProducts =
     selectedCategory === 'all'
-      ? mockProducts
-      : mockProducts.filter((product) => product.category === selectedCategory);
+      ? products
+      : products.filter(matchesSelectedCategory);
 
   const productsPerPage = 6;
 
@@ -50,12 +111,15 @@ export default function ProductCatalog() {
     startIndex + productsPerPage
   );
 
-  const categoryLabels: Record<MarketplaceCategory, string> = {
-    all: t.productFilters.all,
-    'water-vending': t.productFilters.waterVending,
-    'home-filter': t.productFilters.homeFilter,
-    'replacement-filter': t.productFilters.replacementFilter,
-  };
+  const selectedCategoryLabel =
+    selectedCategory === 'all'
+      ? t.productFilters.all
+      : (categoryTabs.find((tab) => tab.key === selectedCategory)?.label ??
+        // A legacy slug (e.g. from the footer links) won't match a real
+        // API category.id tab — show its translated label instead of
+        // silently falling back to "All" and masking the mismatch.
+        mockCategoryLabels[selectedCategory] ??
+        t.productFilters.all);
 
   useEffect(() => {
     if (window.location.hash !== '#products') {
@@ -69,6 +133,22 @@ export default function ProductCatalog() {
       });
     });
   }, []);
+
+  useEffect(() => {
+    /**
+     * If the current page becomes invalid after
+     * filtering, move back to the last valid page.
+     */
+    if (!isLoading && totalPages > 0 && currentPage > totalPages) {
+      const newSearchParams = new URLSearchParams(searchParams);
+
+      newSearchParams.set('page', String(totalPages));
+
+      setSearchParams(newSearchParams, {
+        replace: true,
+      });
+    }
+  }, [currentPage, isLoading, searchParams, setSearchParams, totalPages]);
 
   const handlePageChange = (page: number) => {
     const newSearchParams = new URLSearchParams(searchParams);
@@ -106,7 +186,10 @@ export default function ProductCatalog() {
         />
 
         <div className="border-b border-[#D9E8E5] pb-4 md:pb-5">
-          <ProductFilter selectedCategory={selectedCategory} />
+          <ProductFilter
+            categories={categoryTabs}
+            selectedCategory={selectedCategory}
+          />
         </div>
 
         <div className="mt-5 md:mt-6">
@@ -115,14 +198,19 @@ export default function ProductCatalog() {
             tabIndex={-1}
             className="text-2xl font-semibold text-[#183331] md:text-3xl"
           >
-            {categoryLabels[selectedCategory]}
+            {selectedCategoryLabel}
           </h2>
 
           <p className="mt-3 text-sm text-[#607572]">
-            {t.productFilters.showing} {visibleProducts.length}{' '}
-            {visibleProducts.length === 1
-              ? t.productFilters.product
-              : t.productFilters.products}
+            {isLoading
+              ? 'Loading products...'
+              : isError
+                ? 'Unable to load products. Showing available products.'
+                : `${t.productFilters.showing} ${visibleProducts.length} ${
+                    visibleProducts.length === 1
+                      ? t.productFilters.product
+                      : t.productFilters.products
+                  }`}
           </p>
 
           <p
@@ -136,14 +224,27 @@ export default function ProductCatalog() {
         </div>
 
         <div className="mt-6 md:mt-8">
-          <ProductGrid
-            products={paginatedProducts}
-            category={selectedCategory}
-            page={validCurrentPage}
-          />
+          {isLoading ? (
+            <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+              {Array.from({
+                length: 6,
+              }).map((_, index) => (
+                <div
+                  key={index}
+                  className="h-[420px] animate-pulse rounded-2xl bg-[#F4FBF9]"
+                />
+              ))}
+            </div>
+          ) : (
+            <ProductGrid
+              products={paginatedProducts}
+              category={selectedCategory}
+              page={validCurrentPage}
+            />
+          )}
         </div>
 
-        {totalPages > 1 && (
+        {!isLoading && totalPages > 1 && (
           <Pagination
             currentPage={validCurrentPage}
             totalPages={totalPages}

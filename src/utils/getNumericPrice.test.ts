@@ -1,44 +1,171 @@
 import { describe, expect, it } from 'vitest';
-import { getNumericPrice } from './getNumericPrice';
 
-describe('getNumericPrice', () => {
-  it('returns a number unchanged', () => {
-    expect(getNumericPrice(1500)).toBe(1500);
+import type { Product } from '../types/product';
+import { getProductPricing } from './getNumericPrice';
+
+type ProductPricingInput = Omit<Partial<Product>, 'price'> & {
+  price?: string | number;
+};
+
+const createProduct = (overrides: ProductPricingInput = {}): Product =>
+  ({
+    id: 'product-001',
+    name: 'Test Product',
+    price: 100,
+    currency: 'USD',
+    ...overrides,
+  }) as Product;
+
+describe('getProductPricing', () => {
+  it('should return the current price as a number', () => {
+    const product = createProduct({
+      price: 1500,
+    });
+
+    const result = getProductPricing(product);
+
+    expect(result.currentPrice).toBe(1500);
   });
 
-  it('returns zero for zero', () => {
-    expect(getNumericPrice(0)).toBe(0);
+  it('should convert a string price to a number', () => {
+    const product = createProduct({
+      price: '$1,500',
+    });
+
+    const result = getProductPricing(product);
+
+    expect(result.currentPrice).toBe(1500);
   });
 
-  it('converts a dollar price string to a number', () => {
-    expect(getNumericPrice('$1,500')).toBe(1500);
+  it('should return 0 when price is undefined', () => {
+    const product = createProduct({
+      price: undefined,
+    });
+
+    const result = getProductPricing(product);
+
+    expect(result.currentPrice).toBe(0);
   });
 
-  it('converts a price string with decimal places', () => {
-    expect(getNumericPrice('$1,500.50')).toBe(1500.5);
+  it('should calculate discount from originalPrice and current price', () => {
+    const product = createProduct({
+      price: 900,
+      originalPrice: 1000,
+    });
+
+    const result = getProductPricing(product);
+
+    expect(result.currentPrice).toBe(900);
+    expect(result.originalPrice).toBe(1000);
+    expect(result.discountAmount).toBe(100);
+    expect(result.hasDiscount).toBe(true);
+    expect(result.discountLabel).toBe('$100.00 OFF');
   });
 
-  it('converts a price string without a currency symbol', () => {
-    expect(getNumericPrice('1700')).toBe(1700);
+  it('should use discountPercentage when available', () => {
+    const product = createProduct({
+      price: 900,
+      originalPrice: 1000,
+      discountPercentage: 10,
+    });
+
+    const result = getProductPricing(product);
+
+    expect(result.discountAmount).toBe(100);
+    expect(result.hasDiscount).toBe(true);
+    expect(result.discountLabel).toBe('10% OFF');
   });
 
-  it('handles a price string with extra text', () => {
-    expect(getNumericPrice('USD $1,500')).toBe(1500);
+  it('should format the discount using the product currency', () => {
+    const product = createProduct({
+      price: 900,
+      originalPrice: 1000,
+      currency: 'USD',
+    });
+
+    const result = getProductPricing(product);
+
+    expect(result.discountAmount).toBe(100);
+    expect(result.hasDiscount).toBe(true);
+    expect(result.discountLabel).toBe('$100.00 OFF');
   });
 
-  it('returns zero for an empty string', () => {
-    expect(getNumericPrice('')).toBe(0);
+  it('should not show a discount when only discount amount is provided', () => {
+    const product = createProduct({
+      price: 900,
+      discount: 100,
+    });
+
+    const result = getProductPricing(product);
+
+    expect(result.discountAmount).toBe(0);
+    expect(result.hasDiscount).toBe(false);
+    expect(result.discountLabel).toBe('');
   });
 
-  it('returns zero for undefined', () => {
-    expect(getNumericPrice(undefined)).toBe(0);
+  it('should not show a discount when originalPrice is equal to current price', () => {
+    const product = createProduct({
+      price: 1000,
+      originalPrice: 1000,
+    });
+
+    const result = getProductPricing(product);
+
+    expect(result.discountAmount).toBe(0);
+    expect(result.hasDiscount).toBe(false);
+    expect(result.discountLabel).toBe('');
   });
 
-  it('returns zero for an invalid price string', () => {
-    expect(getNumericPrice('invalid')).toBe(0);
+  it('should not show a discount when originalPrice is lower than current price', () => {
+    const product = createProduct({
+      price: 1000,
+      originalPrice: 900,
+    });
+
+    const result = getProductPricing(product);
+
+    expect(result.discountAmount).toBe(0);
+    expect(result.hasDiscount).toBe(false);
+    expect(result.discountLabel).toBe('');
   });
 
-  it('handles negative prices', () => {
-    expect(getNumericPrice('-$50')).toBe(-50);
+  it('should not show a discount when no discount information exists', () => {
+    const product = createProduct({
+      price: 1000,
+    });
+
+    const result = getProductPricing(product);
+
+    expect(result.discountAmount).toBe(0);
+    expect(result.hasDiscount).toBe(false);
+    expect(result.discountLabel).toBe('');
+  });
+
+  it('should handle formatted price strings correctly', () => {
+    const product = createProduct({
+      price: '$1,350',
+      originalPrice: 1500,
+    });
+
+    const result = getProductPricing(product);
+
+    expect(result.currentPrice).toBe(1350);
+    expect(result.originalPrice).toBe(1500);
+    expect(result.discountAmount).toBe(150);
+    expect(result.hasDiscount).toBe(true);
+    expect(result.discountLabel).toBe('$150.00 OFF');
+  });
+
+  it('should not show a discount when discountPercentage exists without originalPrice', () => {
+    const product = createProduct({
+      price: 900,
+      discountPercentage: 10,
+    });
+
+    const result = getProductPricing(product);
+
+    expect(result.discountAmount).toBe(0);
+    expect(result.hasDiscount).toBe(false);
+    expect(result.discountLabel).toBe('');
   });
 });

@@ -1,7 +1,8 @@
 import { ArrowDown, Filter } from 'lucide-react';
 
-import type { Product } from '../../data/mockProducts';
 import { useLanguage } from '../../contexts/LanguageContext';
+
+import type { Product } from '../../types/product';
 
 interface ProductFiltersProps {
   product: Product;
@@ -9,15 +10,11 @@ interface ProductFiltersProps {
 
 export default function ProductFilters({ product }: ProductFiltersProps) {
   const { t } = useLanguage();
-  const content = t.products[product.translationKey];
-  const { filterImage } = product;
-  const filters = content.filters ?? [];
-
+  const productFiltration = t.productFiltration;
+  const filters = product.filters ?? [];
   if (filters.length === 0) {
     return null;
   }
-
-  const productFiltration = t.productFiltration;
 
   return (
     <section className="bg-[#F4FBF9]">
@@ -36,26 +33,18 @@ export default function ProductFilters({ product }: ProductFiltersProps) {
           </p>
         </div>
 
-        <div
-          className={`mx-auto mt-10 grid gap-10 ${
-            filterImage ? 'max-w-6xl lg:grid-cols-2 lg:gap-14' : 'max-w-4xl'
-          }`}
-        >
-          {filterImage && (
-            <div className="rounded-3xl border border-[#D9E8E5] bg-[#DDF3EF] p-4 sm:p-6 lg:sticky lg:top-24 lg:self-start">
-              <div className="flex min-h-[350px] items-center justify-center rounded-2xl bg-white p-6 shadow-sm sm:min-h-[450px] sm:p-8">
+        <div className="mx-auto mt-10 grid max-w-7xl items-start gap-10 lg:grid-cols-2">
+          {product.filterImage && (
+            <div className="rounded-3xl border border-[#D9E8E5] bg-[#DDF3EF] p-5 sm:p-7">
+              <div className="overflow-hidden rounded-2xl bg-white p-5 shadow-sm sm:p-7">
                 <img
-                  src={filterImage}
-                  alt={productFiltration.imageAlt}
-                  className="max-h-[420px] w-full object-contain"
+                  src={product.filterImage}
+                  alt={`${product.name} filtration stages`}
+                  className="mx-auto h-auto max-h-[32rem] w-full object-contain"
                 />
               </div>
-
-              <p className="mt-3 text-center text-xs leading-5 text-[#607572]">
-                {productFiltration.filtrationSystem.replace(
-                  '{product}',
-                  content.name
-                )}
+              <p className="mt-3 text-center text-xs text-[#607572]">
+                {product.name} filtration system
               </p>
             </div>
           )}

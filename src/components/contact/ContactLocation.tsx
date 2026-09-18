@@ -3,7 +3,7 @@ import { useLanguage } from '../../contexts/LanguageContext';
 const mapEmbedUrl =
   'https://www.google.com/maps?q=SAAT%20R%26D%20Center%20Kork%20Klang%20Sen%20Sok%20Phnom%20Penh%20Cambodia&output=embed';
 
-const mapUrl = 'https://maps.app.goo.gl/hzQeusv21bCHt6YQ9';
+const mapUrl = 'https://maps.app.goo.gl/kEy1XUNZAs5KPt8JA';
 
 export default function ContactLocation() {
   const { t } = useLanguage();

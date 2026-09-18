@@ -55,7 +55,7 @@ const en = {
     replacementFilter: 'Replacement Filters',
     contactUs: 'Contact Us',
     openMap: 'Open map',
-    address: 'SAAT R&D Center, Plov Lum, Phnom Penh, Cambodia',
+    address: 'SAAT R&D Center, Kork Klang, Sen Sok, Phnom Penh, Cambodia',
     phone: 'Call us',
     email: 'Email us',
     copyright: '© {year} SAAT Water. All rights reserved.',
@@ -75,6 +75,9 @@ const en = {
     location: 'Location',
     machineCode: 'Machine Code',
     openingHours: 'Opening Hours',
+    open24Hours: 'Open 24 Hours',
+    khqr: 'KHQR',
+    cash: 'Cash',
     machineStatus: 'Machine Status',
     waterAvailability: 'Water Availability',
     waterAvailable: 'Water Available',
@@ -258,6 +261,22 @@ const en = {
     decreaseQuantity: 'Decrease quantity',
     increaseQuantity: 'Increase quantity',
     features: 'Features',
+    selectVariant: 'Select Variant',
+    size: 'Size',
+    sku: 'SKU',
+    availability: 'Availability',
+    inStock: 'In Stock',
+    outOfStock: 'Out of Stock',
+    addToWishlist: 'Add to wishlist',
+    removeFromWishlist: 'Remove from wishlist',
+    descriptionTab: 'Description',
+    specificationsTab: 'Specifications',
+    productDescription: 'Product Description',
+    relatedProductsTitle: 'Related Products',
+    viewAll: 'View all',
+    add: 'Add',
+    total: 'Total',
+    shopNow: 'Shop Now',
   },
 
   productDetail: {
@@ -293,6 +312,10 @@ const en = {
     enterPhone: '+855 XX XXX XXX',
     nameRequired: 'Please enter your name.',
     phoneRequired: 'Please enter your phone number.',
+    invalidPhone: 'Please enter a valid Cambodian phone number.',
+    unavailableOption: 'Please select an available option.',
+    orderError: 'Unable to place your order. Please try again.',
+    placingOrder: 'Placing order...',
   },
 
   purchaseSuccess: {
@@ -405,7 +428,8 @@ const en = {
     },
     new: 'New',
     viewDetails: 'View {product} details',
-    buyNow: 'Buy Now',
+    buyNow: 'Shop Now',
+    unavailable: 'Unavailable',
   },
 
   productDetailCTA: {
@@ -2019,7 +2043,7 @@ const en = {
         'Explore our smart water solutions designed to provide clean, safe, and convenient water for everyone.',
       viewAll: 'View All',
       new: 'New',
-      buyNow: 'Buy Now',
+      buyNow: 'Shop Now',
     },
 
     impactSection: {

@@ -1,27 +1,18 @@
-import { Droplets, Gauge, Leaf, Settings } from 'lucide-react';
-import type { Product } from '../../data/mockProducts';
+import type { Product } from '../../types/product';
+
 import { useLanguage } from '../../contexts/LanguageContext';
 
 interface ProductBenefitsProps {
   product: Product;
 }
 
-const icons = [Droplets, Gauge, Settings, Leaf];
-
 export default function ProductBenefits({ product }: ProductBenefitsProps) {
   const { t } = useLanguage();
-
-  const content = t.products[product.translationKey];
-  const benefits = content.benefits ?? [];
+  const benefits = product.benefits ?? [];
 
   if (benefits.length === 0) {
     return null;
   }
-
-  const gridClassName =
-    benefits.length === 3
-      ? 'mx-auto grid max-w-5xl grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3'
-      : 'grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4';
 
   return (
     <section className="bg-white">
@@ -32,7 +23,7 @@ export default function ProductBenefits({ product }: ProductBenefitsProps) {
           </p>
 
           <h2 className="mt-2 text-2xl font-bold text-[#183331] sm:text-3xl lg:text-4xl">
-            {t.productBenefits.title} {content.name}
+            {t.productBenefits.title} {product.name}
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-[#607572] sm:text-base">
@@ -40,33 +31,21 @@ export default function ProductBenefits({ product }: ProductBenefitsProps) {
           </p>
         </div>
 
-        <div className={`${gridClassName} mt-10`}>
-          {benefits.map((benefit, index) => {
-            const Icon = icons[index % icons.length];
+        <div className="mt-10 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          {benefits.map((benefit) => (
+            <div
+              key={benefit.title}
+              className="group rounded-2xl border border-[#D9E8E5] bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#33A897] hover:shadow-md hover:shadow-[#247D72]/10"
+            >
+              <h3 className="text-base font-semibold leading-6 text-[#183331]">
+                {benefit.title}
+              </h3>
 
-            return (
-              <div
-                key={benefit.title}
-                className="group rounded-2xl border border-[#D9E8E5] bg-white p-6 shadow-sm transition duration-300 hover:-translate-y-1 hover:border-[#33A897] hover:shadow-md hover:shadow-[#247D72]/10"
-              >
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#DDF3EF] transition group-hover:bg-[#33A897]">
-                  <Icon
-                    size={22}
-                    strokeWidth={2}
-                    className="text-[#33A897] transition group-hover:text-white"
-                  />
-                </div>
-
-                <h3 className="mt-5 text-base font-semibold leading-6 text-[#183331]">
-                  {benefit.title}
-                </h3>
-
-                <p className="mt-2 text-sm leading-6 text-[#607572]">
-                  {benefit.description}
-                </p>
-              </div>
-            );
-          })}
+              <p className="mt-2 text-sm leading-6 text-[#607572]">
+                {benefit.description}
+              </p>
+            </div>
+          ))}
         </div>
       </div>
     </section>

@@ -1,7 +1,7 @@
 import { Routes, Route } from 'react-router-dom';
 import { MainLayout } from '../layouts/MainLayout';
 import Home from '../pages/Landing/Home';
-import Marketplace from '../pages/Landing/Marketplace';
+import Marketplace from '../pages/Marketplace/ProductList';
 import ProductDetail from '../pages/Marketplace/ProductDetail';
 import About from '../pages/Landing/About';
 import Contact from '../pages/Landing/Contact';

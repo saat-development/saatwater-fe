@@ -2,10 +2,11 @@ import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ChevronDown, Globe, Menu, Search } from 'lucide-react';
 
-import { mockProducts } from '../../data/mockProducts';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { useCatalog } from '../../hooks/useCatalog';
 import { formatPrice } from '../../utils/formatPrice';
-import { getNumericPrice } from '../../utils/getNumericPrice';
+import { getProductPricing } from '../../utils/getNumericPrice';
+import { getProductContentKeyForProduct } from '../../utils/productContent';
 
 import logo from '../../assets/images/saatLogo.png';
 import Navbar from './Navbar';
@@ -14,6 +15,7 @@ import ProductSearch from './ProductSearch';
 
 export default function Header() {
   const { language, setLanguage, t } = useLanguage();
+  const { data: catalog } = useCatalog();
 
   const [openLanguage, setOpenLanguage] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -65,6 +67,7 @@ export default function Header() {
   };
 
   const desktopSearchResults = useMemo(() => {
+    const products = catalog?.products ?? [];
     const searchTerm = searchQuery.trim().toLowerCase();
 
     if (!searchTerm) {
@@ -75,38 +78,42 @@ export default function Header() {
       home: 'home-filter',
       'home filter': 'home-filter',
       'home filters': 'home-filter',
+
       vending: 'water-vending',
       'water vending': 'water-vending',
       'water vending machine': 'water-vending',
+
       replacement: 'replacement-filter',
       'replacement filter': 'replacement-filter',
       'replacement filters': 'replacement-filter',
     };
 
-    const categoryMatch = categoryAliases[searchTerm];
+    // These aliases only resolve to the fixed mock category slugs, so they
+    // only apply when the catalog is actually the mock fallback (real
+    // SaatMenu category names won't match them) — otherwise fall through to
+    // the general text search below.
+    const categoryMatch =
+      catalog?.isFromSaatMenu === false
+        ? categoryAliases[searchTerm]
+        : undefined;
 
     if (categoryMatch) {
-      return mockProducts
-        .filter((product) => product.category === categoryMatch)
+      return products
+        .filter((product) => product.categoryName === categoryMatch)
         .slice(0, 5);
     }
 
-    return mockProducts
+    return products
       .map((product) => {
-        const content = t.products[product.translationKey];
-        const name = content.name.toLowerCase();
+        const contentKey = getProductContentKeyForProduct(product);
+        const productName = contentKey
+          ? t.products[contentKey].name
+          : product.name;
+        const name = productName.toLowerCase();
 
-        const category = product.category.toLowerCase().replace(/-/g, ' ');
+        const category = product.categoryName.toLowerCase().replace(/-/g, ' ');
 
-        const secondaryText = [
-          content.description,
-          ...content.features,
-          ...content.filters.flatMap((filter) => [
-            filter.name,
-            filter.type,
-            filter.purpose,
-          ]),
-        ]
+        const secondaryText = [product.description, product.categoryName]
           .join(' ')
           .toLowerCase();
 
@@ -137,7 +144,7 @@ export default function Header() {
       .sort((a, b) => b.score - a.score)
       .slice(0, 5)
       .map((item) => item.product);
-  }, [searchQuery, t]);
+  }, [searchQuery, catalog, t]);
 
   return (
     <>
@@ -157,13 +164,14 @@ export default function Header() {
           className="
             mx-auto
             flex
-            h-[72px]
-            max-w-screen-2xl
+            h-[64px]
+            w-full
+            max-w-7xl
             items-center
-            px-3
-            sm:px-5
-            md:px-6
-            lg:px-8
+            px-5
+            sm:px-6
+            md:px-8
+            lg:px-10
           "
         >
           <button
@@ -407,21 +415,17 @@ export default function Header() {
                         "
                       >
                         {desktopSearchResults.map((product) => {
-                          const content = t.products[product.translationKey];
-
-                          const currentPrice = getNumericPrice(product.price);
-
-                          const originalPrice = product.originalPrice
-                            ? getNumericPrice(product.originalPrice)
-                            : currentPrice;
-
-                          const hasDiscount =
-                            Boolean(product.originalPrice) &&
-                            originalPrice > currentPrice;
-
-                          const discountAmount = hasDiscount
-                            ? originalPrice - currentPrice
-                            : 0;
+                          const {
+                            currentPrice,
+                            originalPrice,
+                            discountLabel,
+                            hasDiscount,
+                          } = getProductPricing(product);
+                          const contentKey =
+                            getProductContentKeyForProduct(product);
+                          const productName = contentKey
+                            ? t.products[contentKey].name
+                            : product.name;
 
                           return (
                             <Link
@@ -455,7 +459,7 @@ export default function Header() {
                               >
                                 <img
                                   src={product.image}
-                                  alt={content.name}
+                                  alt={productName}
                                   className="
                                     h-full
                                     w-full
@@ -474,7 +478,7 @@ export default function Header() {
                                     text-[#183331]
                                   "
                                 >
-                                  {content.name}
+                                  {productName}
                                 </p>
 
                                 <p
@@ -486,59 +490,62 @@ export default function Header() {
                                     text-[#607572]
                                   "
                                 >
-                                  {product.category.replace(/-/g, ' ')}
+                                  {product.categoryName.replace(/-/g, ' ')}
                                 </p>
 
-                                <div
-                                  className="
-                                    mt-1.5
-                                    flex
-                                    flex-wrap
-                                    items-center
-                                    gap-x-2
-                                    gap-y-1
-                                  "
-                                >
+                                <div className="mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1">
                                   <span
                                     className="
+                                      shrink-0
+                                      whitespace-nowrap
                                       text-sm
                                       font-bold
                                       text-[#247D72]
                                     "
                                   >
-                                    {formatPrice(currentPrice)}
+                                    {formatPrice(
+                                      currentPrice,
+                                      product.currency
+                                    )}
                                   </span>
 
-                                  {hasDiscount && (
-                                    <>
+                                  {hasDiscount &&
+                                    originalPrice !== undefined && (
                                       <span
                                         className="
-                                          text-xs
-                                          font-medium
-                                          text-[#8A9A97]
-                                          line-through
-                                        "
+                                        shrink-0
+                                        whitespace-nowrap
+                                        text-xs
+                                        text-[#8A9A97]
+                                        line-through
+                                      "
                                       >
-                                        {formatPrice(originalPrice)}
+                                        {formatPrice(
+                                          originalPrice,
+                                          product.currency
+                                        )}
                                       </span>
+                                    )}
 
-                                      <span
-                                        className="
-                                          rounded-md
-                                          bg-red-50
-                                          px-1.5
-                                          py-0.5
-                                          text-[9px]
-                                          font-bold
-                                          uppercase
-                                          tracking-wide
-                                          text-red-600
-                                        "
-                                      >
-                                        {formatPrice(discountAmount)}{' '}
-                                        {t.buyProduct.off}
-                                      </span>
-                                    </>
+                                  {hasDiscount && discountLabel && (
+                                    <span
+                                      className="
+                                        inline-flex
+                                        shrink-0
+                                        items-center
+                                        whitespace-nowrap
+                                        rounded-md
+                                        bg-[#FFF1F1]
+                                        px-2
+                                        py-0.5
+                                        text-[10px]
+                                        font-semibold
+                                        leading-4
+                                        text-[#D92D20]
+                                      "
+                                    >
+                                      {discountLabel}
+                                    </span>
                                   )}
                                 </div>
                               </div>

@@ -56,7 +56,8 @@ const km = {
     replacementFilter: 'តម្រងជំនួស',
     contactUs: 'ទាក់ទងយើង',
     openMap: 'បើកផែនទី',
-    address: 'មជ្ឈមណ្ឌល R&D SAAT, ផ្លូវ Plov Lum, រាជធានីភ្នំពេញ, កម្ពុជា',
+    address:
+      'មជ្ឈមណ្ឌល R&D SAAT, សង្កាត់គោកឃ្លាំង, ខណ្ឌសែនសុខ, រាជធានីភ្នំពេញ, កម្ពុជា',
     phone: 'ហៅមកយើង',
     email: 'ផ្ញើអ៊ីមែលមកយើង',
     copyright: '© {year} SAAT Water. រក្សាសិទ្ធិគ្រប់យ៉ាង។',
@@ -76,6 +77,9 @@ const km = {
     location: 'ទីតាំង',
     machineCode: 'លេខកូដម៉ាស៊ីន',
     openingHours: 'ម៉ោងបើកដំណើរការ',
+    open24Hours: 'បើក ២៤ ម៉ោង',
+    khqr: 'KHQR',
+    cash: 'សាច់ប្រាក់',
     machineStatus: 'ស្ថានភាពម៉ាស៊ីន',
     waterAvailability: 'ស្ថានភាពទឹក',
     waterAvailable: 'មានទឹក',
@@ -176,7 +180,8 @@ const km = {
 
     visitUs: {
       title: 'មកកាន់យើង',
-      description: 'សង្កាត់គោកឃ្លាំង ខណ្ឌសែនសុខ រាជធានីភ្នំពេញ កម្ពុជា',
+      description:
+        'មជ្ឈមណ្ឌល R&D SAAT, សង្កាត់គោកឃ្លាំង, ខណ្ឌសែនសុខ, រាជធានីភ្នំពេញ, កម្ពុជា',
       action: 'មើលទីតាំង →',
     },
   },
@@ -264,6 +269,22 @@ const km = {
     decreaseQuantity: 'បន្ថយចំនួន',
     increaseQuantity: 'បង្កើនចំនួន',
     features: 'លក្ខណៈពិសេស',
+    selectVariant: 'ជ្រើសរើសប្រភេទ',
+    size: 'ទំហំ',
+    sku: 'លេខកូដទំនិញ',
+    availability: 'ភាពមាន',
+    inStock: 'មានស្តុក',
+    outOfStock: 'អស់ស្តុក',
+    addToWishlist: 'បន្ថែមទៅបញ្ជីចង់បាន',
+    removeFromWishlist: 'លុបចេញពីបញ្ជីចង់បាន',
+    descriptionTab: 'ការពិពណ៌នា',
+    specificationsTab: 'លក្ខណៈបច្ចេកទេស',
+    productDescription: 'ការពិពណ៌នាផលិតផល',
+    relatedProductsTitle: 'ផលិតផលពាក់ព័ន្ធ',
+    viewAll: 'មើលទាំងអស់',
+    add: 'បន្ថែម',
+    total: 'សរុប',
+    shopNow: 'ទិញឥឡូវនេះ',
   },
 
   buyProduct: {
@@ -286,6 +307,10 @@ const km = {
     enterPhone: '+855 XX XXX XXX',
     nameRequired: 'សូមបញ្ចូលឈ្មោះរបស់អ្នក។',
     phoneRequired: 'សូមបញ្ចូលលេខទូរស័ព្ទរបស់អ្នក។',
+    invalidPhone: 'សូមបញ្ចូលលេខទូរស័ព្ទកម្ពុជាដែលត្រឹមត្រូវ។',
+    unavailableOption: 'សូមជ្រើសរើសជម្រើសដែលនៅមាន។',
+    orderError: 'មិនអាចដាក់ការបញ្ជាទិញរបស់អ្នកបានទេ។ សូមព្យាយាមម្តងទៀត។',
+    placingOrder: 'កំពុងដាក់ការបញ្ជាទិញ...',
   },
 
   purchaseSuccess: {
@@ -411,6 +436,7 @@ const km = {
     new: 'ថ្មី',
     viewDetails: 'មើលព័ត៌មានលម្អិតរបស់ {product}',
     buyNow: 'ទិញឥឡូវនេះ',
+    unavailable: 'អស់ស្តុក',
   },
 
   productDetailCTA: {
