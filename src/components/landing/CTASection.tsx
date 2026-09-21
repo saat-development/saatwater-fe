@@ -3,9 +3,40 @@ import { ArrowRight, Phone } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import { useLanguage } from '../../contexts/LanguageContext';
+import { usePublicContent } from '../../hooks/usePublicContent';
+import {
+  indexHomeSections,
+  pickString,
+  pickTranslationStrict,
+} from '../../lib/content';
+import type { CtaContentJson } from '../../types/content';
 
 export default function CTASection() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  const { data: sections } = usePublicContent();
+
+  const ctaSection = indexHomeSections(sections).get('home-cta');
+
+  const translation = pickTranslationStrict(ctaSection, language);
+
+  const contentJson = (translation?.contentJson || {}) as CtaContentJson;
+
+  const badge = pickString(translation?.subtitle, t.cta.badge);
+  const title = pickString(
+    translation?.title,
+    `${t.cta.title} ${t.cta.title2}`
+  );
+  const description = pickString(translation?.description, t.cta.description);
+
+  const exploreText = pickString(translation?.buttonText, t.cta.explore);
+  const exploreUrl = pickString(translation?.buttonUrl, '/products');
+
+  const contactText = pickString(
+    contentJson.secondaryButtonText,
+    t.cta.contactUs
+  );
+  const contactUrl = pickString(contentJson.secondaryButtonUrl, '/contact');
 
   return (
     <section className="bg-[#F4FBF9] py-10 sm:py-12 md:py-14 lg:py-16">
@@ -80,7 +111,7 @@ export default function CTASection() {
               }}
               className="inline-flex rounded-full border border-white/20 bg-white/10 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-wider text-[#DDF3EF]"
             >
-              {t.cta.badge}
+              {badge}
             </motion.span>
 
             <motion.h2
@@ -93,9 +124,7 @@ export default function CTASection() {
               }}
               className="mt-4 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl"
             >
-              {t.cta.title}
-
-              <span className="block text-[#DDF3EF]">{t.cta.title2}</span>
+              {title}
             </motion.h2>
 
             <motion.p
@@ -108,7 +137,7 @@ export default function CTASection() {
               }}
               className="mt-4 max-w-md text-sm leading-6 text-white/80 sm:text-base sm:leading-7"
             >
-              {t.cta.description}
+              {description}
             </motion.p>
 
             <motion.div
@@ -122,21 +151,21 @@ export default function CTASection() {
               className="mt-7 flex flex-col gap-3 sm:flex-row"
             >
               <Link
-                to="/products"
+                to={exploreUrl}
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#247D72] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F4FBF9] hover:shadow-lg sm:w-auto"
               >
-                {t.cta.explore}
+                {exploreText}
 
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
 
               <Link
-                to="/contact"
+                to={contactUrl}
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 sm:w-auto"
               >
                 <Phone className="h-4 w-4" />
 
-                {t.cta.contactUs}
+                {contactText}
               </Link>
             </motion.div>
           </div>

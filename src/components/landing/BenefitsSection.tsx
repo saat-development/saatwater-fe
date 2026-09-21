@@ -2,32 +2,48 @@ import { Droplets, Leaf, ShieldCheck, Smartphone } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 import { useLanguage } from '../../contexts/LanguageContext';
+import { usePublicContent } from '../../hooks/usePublicContent';
+import {
+  indexHomeSections,
+  pickCardItems,
+  pickString,
+  pickTranslationStrict,
+} from '../../lib/content';
+import type { CardsContentJson } from '../../types/content';
+
+const icons = [Droplets, Smartphone, ShieldCheck, Leaf];
 
 export default function BenefitsSection() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
-  const benefits = [
-    {
-      icon: Droplets,
-      title: t.home.benefitsSection.cleanSafe.title,
-      description: t.home.benefitsSection.cleanSafe.description,
-    },
-    {
-      icon: Smartphone,
-      title: t.home.benefitsSection.smartTechnology.title,
-      description: t.home.benefitsSection.smartTechnology.description,
-    },
-    {
-      icon: ShieldCheck,
-      title: t.home.benefitsSection.reliableSolutions.title,
-      description: t.home.benefitsSection.reliableSolutions.description,
-    },
-    {
-      icon: Leaf,
-      title: t.home.benefitsSection.sustainable.title,
-      description: t.home.benefitsSection.sustainable.description,
-    },
+  const { data: sections } = usePublicContent();
+
+  const benefitsSection = indexHomeSections(sections).get('home-benefits');
+
+  const translation = pickTranslationStrict(benefitsSection, language);
+
+  const contentJson = (translation?.contentJson || {}) as CardsContentJson;
+
+  const s = t.home.benefitsSection;
+
+  const badge = pickString(translation?.subtitle, s.badge);
+  const title = pickString(translation?.title, s.title);
+  const description = pickString(translation?.description, s.description);
+
+  const staticBenefits = [
+    s.cleanSafe,
+    s.smartTechnology,
+    s.reliableSolutions,
+    s.sustainable,
   ];
+
+  const benefits = pickCardItems<{ title: string; description: string }>(
+    contentJson.items,
+    staticBenefits
+  ).map((item, index) => ({
+    ...item,
+    icon: icons[index % icons.length],
+  }));
 
   return (
     <section className="bg-white py-14 sm:py-16 md:py-20 lg:py-24">
@@ -40,15 +56,15 @@ export default function BenefitsSection() {
           className="mx-auto max-w-2xl text-center"
         >
           <span className="inline-flex rounded-full border border-[#D9E8E5] bg-[#DDF3EF] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#247D72]">
-            {t.home.benefitsSection.badge}
+            {badge}
           </span>
 
           <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#183331] sm:text-4xl lg:text-[42px]">
-            {t.home.benefitsSection.title}
+            {title}
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-[#607572] sm:text-base sm:leading-7">
-            {t.home.benefitsSection.description}
+            {description}
           </p>
         </motion.div>
 

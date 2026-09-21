@@ -2,30 +2,67 @@ import { motion } from 'framer-motion';
 import { Droplets, Leaf, Recycle } from 'lucide-react';
 
 import { useLanguage } from '../../contexts/LanguageContext';
+import { usePublicContent } from '../../hooks/usePublicContent';
+import {
+  indexHomeSections,
+  pickImpactStats,
+  pickString,
+  pickTranslationStrict,
+} from '../../lib/content';
+import type { ImpactContentJson } from '../../types/content';
+
+const icons = [Leaf, Droplets, Recycle];
 
 export default function ImpactSection() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
-  const impactStats = [
+  const { data: sections } = usePublicContent();
+
+  const impactSection = indexHomeSections(sections).get('home-impact');
+
+  const translation = pickTranslationStrict(impactSection, language);
+
+  const contentJson = (translation?.contentJson || {}) as ImpactContentJson;
+
+  const s = t.home.impactSection;
+
+  const badge = pickString(translation?.subtitle, s.badge);
+  const title = pickString(translation?.title, s.title);
+  const title2 = pickString(contentJson.title2, s.title2);
+  const description = pickString(translation?.description, s.description);
+
+  const coverage = pickString(contentJson.coverage, s.coverage);
+  const kiosks = pickString(contentJson.kiosks, s.kiosks);
+  const provinces = pickString(contentJson.provinces, s.provinces);
+  const country = pickString(contentJson.country, s.country);
+  const closing = pickString(contentJson.closing, s.closing);
+
+  const staticStats = [
     {
       value: '100%',
-      label: t.home.impactSection.positiveImpact,
-      description: t.home.impactSection.positiveImpactDescription,
-      icon: Leaf,
+      label: s.positiveImpact,
+      description: s.positiveImpactDescription,
     },
     {
       value: '3,000+',
-      label: t.home.impactSection.waterKiosks,
-      description: t.home.impactSection.waterKiosksDescription,
-      icon: Droplets,
+      label: s.waterKiosks,
+      description: s.waterKiosksDescription,
     },
     {
       value: '50% – 70%',
-      label: t.home.impactSection.costSavings,
-      description: t.home.impactSection.costSavingsDescription,
-      icon: Recycle,
+      label: s.costSavings,
+      description: s.costSavingsDescription,
     },
   ];
+
+  const impactStats = pickImpactStats<{
+    value: string;
+    label: string;
+    description: string;
+  }>(contentJson.stats, staticStats).map((stat, index) => ({
+    ...stat,
+    icon: icons[index % icons.length],
+  }));
 
   return (
     <section className="relative overflow-hidden bg-[#247D72] py-14 sm:py-16 md:py-20 lg:py-24">
@@ -44,19 +81,17 @@ export default function ImpactSection() {
           className="mx-auto max-w-3xl text-center"
         >
           <span className="inline-flex rounded-full border border-white/25 bg-white/10 px-4 py-2 text-xs font-semibold uppercase tracking-wide text-white">
-            {t.home.impactSection.badge}
+            {badge}
           </span>
 
           <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-            {t.home.impactSection.title}
+            {title}
 
-            <span className="block text-[#DDF3EF]">
-              {t.home.impactSection.title2}
-            </span>
+            <span className="block text-[#DDF3EF]">{title2}</span>
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-white/80 sm:text-base sm:leading-7">
-            {t.home.impactSection.description}
+            {description}
           </p>
         </motion.div>
 
@@ -68,19 +103,13 @@ export default function ImpactSection() {
           className="mx-auto mt-8 max-w-3xl text-center sm:mt-10"
         >
           <p className="text-sm leading-6 text-white/80 sm:text-base sm:leading-7">
-            {t.home.impactSection.coverage}
+            {coverage}
 
-            <span className="font-semibold text-white">
-              {' '}
-              {t.home.impactSection.kiosks}{' '}
-            </span>
+            <span className="font-semibold text-white"> {kiosks} </span>
 
-            <span className="font-semibold text-white">
-              {' '}
-              {t.home.impactSection.provinces}{' '}
-            </span>
+            <span className="font-semibold text-white"> {provinces} </span>
 
-            {t.home.impactSection.country}
+            {country}
           </p>
         </motion.div>
 
@@ -128,7 +157,7 @@ export default function ImpactSection() {
           className="mx-auto mt-10 max-w-3xl text-center sm:mt-12"
         >
           <p className="text-sm leading-6 text-white/80 sm:text-base sm:leading-7">
-            {t.home.impactSection.closing}
+            {closing}
           </p>
         </motion.div>
       </div>

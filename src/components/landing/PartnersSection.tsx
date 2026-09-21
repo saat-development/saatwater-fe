@@ -6,35 +6,73 @@ import strategic1 from '../../assets/images/partners/logo-saat-strategic-1.webp'
 import strategic2 from '../../assets/images/partners/logo-saat-strategic-2.webp';
 
 import { useLanguage } from '../../contexts/LanguageContext';
+import { usePublicContent } from '../../hooks/usePublicContent';
+import {
+  indexHomeSections,
+  pickPartnerItems,
+  pickString,
+  pickTranslationStrict,
+} from '../../lib/content';
+import type { PartnersContentJson } from '../../types/content';
 
-const supportedBy = [
-  {
-    name: 'MAFF',
-    translationKey: 'maff',
-    logo: logo1,
-  },
-  {
-    name: 'NTTI',
-    translationKey: 'ntti',
-    logo: logo2,
-  },
-] as const;
-
-const strategicPartners = [
-  {
-    name: 'MFP',
-    translationKey: 'mfp',
-    logo: strategic1,
-  },
-  {
-    name: 'ASIA',
-    translationKey: 'asia',
-    logo: strategic2,
-  },
-] as const;
+const supportedByLogos = [logo1, logo2];
+const strategicPartnerLogos = [strategic1, strategic2];
 
 export default function PartnersSection() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  const { data: sections } = usePublicContent();
+
+  const partnersSection = indexHomeSections(sections).get('home-partners');
+
+  const translation = pickTranslationStrict(partnersSection, language);
+
+  const contentJson = (translation?.contentJson || {}) as PartnersContentJson;
+
+  const s = t.home.partnersSection;
+
+  const badge = pickString(translation?.subtitle, s.badge);
+  const title = pickString(translation?.title, s.title);
+  const title2 = pickString(contentJson.title2, s.title2);
+  const description = pickString(translation?.description, s.description);
+
+  const supportedByLabel = pickString(
+    contentJson.supportedByLabel,
+    s.supportedBy
+  );
+  const strategicPartnersLabel = pickString(
+    contentJson.strategicPartnersLabel,
+    s.strategicPartners
+  );
+  const closing = pickString(contentJson.closing, s.closing);
+
+  const staticSupportedBy = [
+    { name: s.maffShort, description: s.maff },
+    { name: 'NTTI', description: s.ntti },
+  ];
+
+  const staticStrategicPartners = [
+    { name: 'MFP', description: s.mfp },
+    { name: 'ASIA', description: s.asia },
+  ];
+
+  const supportedBy = pickPartnerItems<{
+    name: string;
+    description: string;
+  }>(contentJson.supportedBy, staticSupportedBy).map((partner, index) => ({
+    ...partner,
+    logo: supportedByLogos[index % supportedByLogos.length],
+  }));
+
+  const strategicPartners = pickPartnerItems<{
+    name: string;
+    description: string;
+  }>(contentJson.strategicPartners, staticStrategicPartners).map(
+    (partner, index) => ({
+      ...partner,
+      logo: strategicPartnerLogos[index % strategicPartnerLogos.length],
+    })
+  );
 
   return (
     <section className="relative overflow-hidden bg-[#F4FBF9] py-14 sm:py-16 md:py-20 lg:py-24">
@@ -51,18 +89,15 @@ export default function PartnersSection() {
           className="mx-auto max-w-2xl text-center"
         >
           <span className="inline-flex rounded-full border border-[#D9E8E5] bg-[#DDF3EF] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#247D72]">
-            {t.home.partnersSection.badge}
+            {badge}
           </span>
 
           <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#183331] sm:text-4xl lg:text-5xl">
-            {t.home.partnersSection.title}{' '}
-            <span className="text-[#33A897]">
-              {t.home.partnersSection.title2}
-            </span>
+            {title} <span className="text-[#33A897]">{title2}</span>
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-[#607572] sm:text-base sm:leading-7">
-            {t.home.partnersSection.description}
+            {description}
           </p>
         </motion.div>
 
@@ -77,7 +112,7 @@ export default function PartnersSection() {
               <div className="h-px w-10 bg-[#D9E8E5] sm:w-16" />
 
               <h3 className="text-xs font-bold uppercase tracking-widest text-[#247D72] sm:text-sm">
-                {t.home.partnersSection.supportedBy}
+                {supportedByLabel}
               </h3>
 
               <div className="h-px w-10 bg-[#D9E8E5] sm:w-16" />
@@ -101,13 +136,11 @@ export default function PartnersSection() {
 
                   <div className="mt-4 text-center">
                     <h4 className="text-xl font-bold tracking-tight text-[#183331] sm:text-2xl">
-                      {partner.name === 'MAFF'
-                        ? t.home.partnersSection.maffShort
-                        : partner.name}
+                      {partner.name}
                     </h4>
 
                     <p className="mt-1 text-xs text-[#607572] sm:text-sm">
-                      {t.home.partnersSection[partner.translationKey]}
+                      {partner.description}
                     </p>
                   </div>
                 </div>
@@ -125,7 +158,7 @@ export default function PartnersSection() {
               <div className="h-px w-10 bg-[#D9E8E5] sm:w-16" />
 
               <h3 className="text-xs font-bold uppercase tracking-widest text-[#247D72] sm:text-sm">
-                {t.home.partnersSection.strategicPartners}
+                {strategicPartnersLabel}
               </h3>
 
               <div className="h-px w-10 bg-[#D9E8E5] sm:w-16" />
@@ -153,7 +186,7 @@ export default function PartnersSection() {
                     </h4>
 
                     <p className="mt-1 text-xs text-[#607572] sm:text-sm">
-                      {t.home.partnersSection[partner.translationKey]}
+                      {partner.description}
                     </p>
                   </div>
                 </div>
@@ -169,7 +202,7 @@ export default function PartnersSection() {
           transition={{ duration: 0.5, delay: 0.3 }}
           className="mx-auto mt-12 max-w-xl text-center text-xs leading-5 text-[#607572] sm:mt-16 sm:text-sm sm:leading-6"
         >
-          {t.home.partnersSection.closing}
+          {closing}
         </motion.p>
       </div>
     </section>

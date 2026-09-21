@@ -5,9 +5,36 @@ import { ChevronDown, MessageCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import { useLanguage } from '../../contexts/LanguageContext';
+import { usePublicContent } from '../../hooks/usePublicContent';
+import {
+  indexHomeSections,
+  pickFaqItems,
+  pickString,
+  pickTranslationStrict,
+} from '../../lib/content';
+import type { FaqContentJson } from '../../types/content';
 
 export default function FAQSection() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  const { data: sections } = usePublicContent();
+
+  const faqSection = indexHomeSections(sections).get('home-faq');
+
+  const translation = pickTranslationStrict(faqSection, language);
+
+  const contentJson = (translation?.contentJson || {}) as FaqContentJson;
+
+  const s = t.home.faqSection;
+
+  const badge = pickString(translation?.subtitle, s.badge);
+  const title = pickString(translation?.title, `${s.title} ${s.title2}`);
+  const description = pickString(translation?.description, s.description);
+
+  const faqs = pickFaqItems<{ question: string; answer: string }>(
+    contentJson.faqs,
+    s.questions
+  );
 
   const [openIndex, setOpenIndex] = useState<number | null>(0);
 
@@ -30,24 +57,20 @@ export default function FAQSection() {
           className="mx-auto max-w-2xl text-center"
         >
           <span className="inline-flex rounded-full border border-[#D9E8E5] bg-[#DDF3EF] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#247D72]">
-            {t.home.faqSection.badge}
+            {badge}
           </span>
 
           <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#183331] sm:text-4xl lg:text-5xl">
-            {t.home.faqSection.title}
-
-            <span className="block text-[#33A897]">
-              {t.home.faqSection.title2}
-            </span>
+            {title}
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-[#607572] sm:text-base sm:leading-7">
-            {t.home.faqSection.description}
+            {description}
           </p>
         </motion.div>
 
         <div className="mt-10 space-y-3 sm:mt-12">
-          {t.home.faqSection.questions.map((faq, index) => {
+          {faqs.map((faq, index) => {
             const isOpen = openIndex === index;
 
             return (

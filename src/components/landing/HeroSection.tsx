@@ -8,13 +8,48 @@ import homeDispenser from '../../assets/images/hero-dispenser.png';
 import householdFilter from '../../assets/images/hero-filter.png';
 
 import { useLanguage } from '../../contexts/LanguageContext';
+import { usePublicContent } from '../../hooks/usePublicContent';
+import { useMediaUrl } from '../../hooks/useMediaUrl';
+import {
+  indexHomeSections,
+  pickString,
+  pickTranslationStrict,
+} from '../../lib/content';
+import { resolveMediaUrl } from '../../api/publicAxios';
+import type { HeroContentJson } from '../../types/content';
 
 export default function HeroSection() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  const { data: sections } = usePublicContent();
+
+  const heroSection = indexHomeSections(sections).get('home-hero');
+
+  const translation = pickTranslationStrict(heroSection, language);
+
+  const contentJson = (translation?.contentJson || {}) as HeroContentJson;
+
+  const primaryMediaUrl = useMediaUrl(heroSection?.primaryMediaId);
+
+  const badge = pickString(translation?.subtitle, t.hero.badge);
+  const title = pickString(translation?.title, t.hero.title);
+  const description = pickString(translation?.description, t.hero.description);
+
+  const primaryButtonText = pickString(translation?.buttonText, t.hero.explore);
+  const primaryButtonUrl = pickString(translation?.buttonUrl, '/products');
+
+  const secondaryButtonText = pickString(
+    contentJson.secondaryButtonText,
+    t.hero.learnMore
+  );
+  const secondaryButtonUrl = pickString(
+    contentJson.secondaryButtonUrl,
+    '/about'
+  );
 
   const [currentImage, setCurrentImage] = useState(0);
 
-  const heroImages = [
+  const staticHeroImages = [
     {
       src: heroMachine,
       alt: t.hero.altVendingMachine,
@@ -29,6 +64,21 @@ export default function HeroSection() {
     },
   ];
 
+  const validCmsImages = Array.isArray(contentJson.images)
+    ? contentJson.images.filter(
+        (url): url is string => typeof url === 'string' && url.trim().length > 0
+      )
+    : [];
+
+  const heroImages = validCmsImages.length
+    ? validCmsImages.map((url, index) => ({
+        src: resolveMediaUrl(url) ?? url,
+        alt: staticHeroImages[index]?.alt ?? title,
+      }))
+    : primaryMediaUrl
+      ? [{ src: primaryMediaUrl, alt: title }]
+      : staticHeroImages;
+
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImage((current) => (current + 1) % heroImages.length);
@@ -36,6 +86,9 @@ export default function HeroSection() {
 
     return () => clearInterval(interval);
   }, [heroImages.length]);
+
+  const safeIndex = currentImage < heroImages.length ? currentImage : 0;
+  const activeImage = heroImages[safeIndex];
 
   return (
     <section className="relative overflow-hidden bg-white">
@@ -71,7 +124,7 @@ export default function HeroSection() {
               }}
               className="inline-flex rounded-full border border-[#D9E8E5] bg-[#DDF3EF] px-4 py-2 text-[11px] font-semibold uppercase tracking-wide text-[#247D72] sm:text-xs"
             >
-              {t.hero.badge}
+              {badge}
             </motion.span>
 
             <motion.h1
@@ -83,7 +136,7 @@ export default function HeroSection() {
               }}
               className="mx-auto mt-5 max-w-xl text-4xl font-bold leading-[1.08] tracking-tight text-[#183331] sm:text-5xl md:mx-0 md:text-5xl lg:text-6xl"
             >
-              {t.hero.title}
+              {title}
             </motion.h1>
 
             <motion.p
@@ -95,7 +148,7 @@ export default function HeroSection() {
               }}
               className="mx-auto mt-5 max-w-lg text-sm leading-6 text-[#607572] sm:mt-6 sm:text-base sm:leading-7 md:mx-0"
             >
-              {t.hero.description}
+              {description}
             </motion.p>
 
             <motion.div
@@ -108,19 +161,19 @@ export default function HeroSection() {
               className="mt-7 flex flex-col justify-center gap-3 sm:mt-8 sm:flex-row md:justify-start"
             >
               <Link
-                to="/products"
+                to={primaryButtonUrl}
                 className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#33A897] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#33A897]/20 transition duration-300 hover:bg-[#247D72]"
               >
-                {t.hero.explore}
+                {primaryButtonText}
 
                 <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
 
               <Link
-                to="/about"
+                to={secondaryButtonUrl}
                 className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#33A897] bg-white px-6 py-3 text-sm font-semibold text-[#247D72] transition duration-300 hover:bg-[#F4FBF9]"
               >
-                {t.hero.learnMore}
+                {secondaryButtonText}
               </Link>
             </motion.div>
 
@@ -182,9 +235,9 @@ export default function HeroSection() {
             <div className="relative z-10 w-full max-w-[280px] sm:max-w-sm md:max-w-md lg:max-w-lg">
               <AnimatePresence mode="wait">
                 <motion.img
-                  key={currentImage}
-                  src={heroImages[currentImage].src}
-                  alt={heroImages[currentImage].alt}
+                  key={safeIndex}
+                  src={activeImage.src}
+                  alt={activeImage.alt}
                   initial={{
                     opacity: 0,
                     scale: 0.92,
@@ -218,10 +271,10 @@ export default function HeroSection() {
                     '{index}',
                     String(index + 1)
                   )}
-                  aria-current={currentImage === index}
+                  aria-current={safeIndex === index}
                   onClick={() => setCurrentImage(index)}
                   className={`h-2 rounded-full transition-all duration-300 ${
-                    currentImage === index
+                    safeIndex === index
                       ? 'w-7 bg-[#33A897]'
                       : 'w-2 bg-[#D9E8E5] hover:bg-[#5CC7B8]'
                   }`}

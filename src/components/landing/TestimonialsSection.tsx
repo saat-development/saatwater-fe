@@ -2,11 +2,41 @@ import { motion } from 'framer-motion';
 import { Quote, Star } from 'lucide-react';
 
 import { useLanguage } from '../../contexts/LanguageContext';
+import { usePublicContent } from '../../hooks/usePublicContent';
+import {
+  indexHomeSections,
+  pickString,
+  pickTestimonialItems,
+  pickTranslationStrict,
+} from '../../lib/content';
+import type { TestimonialsContentJson } from '../../types/content';
 
 export default function TestimonialsSection() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
-  const testimonials = t.home.testimonialsSection.testimonials;
+  const { data: sections } = usePublicContent();
+
+  const testimonialsSection =
+    indexHomeSections(sections).get('home-testimonials');
+
+  const translation = pickTranslationStrict(testimonialsSection, language);
+
+  const contentJson = (translation?.contentJson ||
+    {}) as TestimonialsContentJson;
+
+  const s = t.home.testimonialsSection;
+
+  const badge = pickString(translation?.subtitle, s.badge);
+  const title = pickString(translation?.title, s.title);
+  const title2 = pickString(contentJson.title2, s.title2);
+  const description = pickString(translation?.description, s.description);
+  const fiveStars = pickString(contentJson.fiveStars, s.fiveStars);
+
+  const testimonials = pickTestimonialItems<{
+    name: string;
+    role: string;
+    message: string;
+  }>(contentJson.testimonials, s.testimonials);
 
   return (
     <section className="relative overflow-hidden bg-[#F4FBF9] py-14 sm:py-16 md:py-20 lg:py-24">
@@ -23,19 +53,17 @@ export default function TestimonialsSection() {
           className="mx-auto max-w-2xl text-center"
         >
           <span className="inline-flex rounded-full border border-[#D9E8E5] bg-[#DDF3EF] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#247D72]">
-            {t.home.testimonialsSection.badge}
+            {badge}
           </span>
 
           <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#183331] sm:text-4xl lg:text-5xl">
-            {t.home.testimonialsSection.title}
+            {title}
 
-            <span className="block text-[#33A897]">
-              {t.home.testimonialsSection.title2}
-            </span>
+            <span className="block text-[#33A897]">{title2}</span>
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-[#607572] sm:text-base sm:leading-7">
-            {t.home.testimonialsSection.description}
+            {description}
           </p>
         </motion.div>
 
@@ -56,10 +84,7 @@ export default function TestimonialsSection() {
                 <Quote className="h-5 w-5 text-[#33A897]" />
               </div>
 
-              <div
-                className="mt-4 flex gap-1"
-                aria-label={t.home.testimonialsSection.fiveStars}
-              >
+              <div className="mt-4 flex gap-1" aria-label={fiveStars}>
                 {[1, 2, 3, 4, 5].map((star) => (
                   <Star
                     key={star}

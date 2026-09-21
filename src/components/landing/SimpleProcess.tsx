@@ -3,13 +3,44 @@ import { ArrowRight, CheckCircle2, Droplets, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 import { useLanguage } from '../../contexts/LanguageContext';
+import { usePublicContent } from '../../hooks/usePublicContent';
+import {
+  indexHomeSections,
+  pickCardItems,
+  pickString,
+  pickTranslationStrict,
+} from '../../lib/content';
+import type { CardsContentJson } from '../../types/content';
 
 const icons = [Droplets, Sparkles, CheckCircle2];
 
 export default function SimpleProcess() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
-  const steps = t.home.simpleProcess.steps;
+  const { data: sections } = usePublicContent();
+
+  const processSection = indexHomeSections(sections).get('home-how-it-works');
+
+  const translation = pickTranslationStrict(processSection, language);
+
+  const contentJson = (translation?.contentJson || {}) as CardsContentJson;
+
+  const s = t.home.simpleProcess;
+
+  const badge = pickString(translation?.subtitle, s.badge);
+  const title = pickString(translation?.title, `${s.title} ${s.title2}`);
+  const description = pickString(translation?.description, s.description);
+
+  const discoverText = pickString(translation?.buttonText, s.discover);
+  const discoverUrl = pickString(
+    translation?.buttonUrl,
+    '/about#our-solutions'
+  );
+
+  const steps = pickCardItems<{ title: string; description: string }>(
+    contentJson.items,
+    s.steps
+  );
 
   return (
     <section className="relative overflow-hidden bg-white py-14 sm:py-16 md:py-20 lg:py-24">
@@ -26,19 +57,15 @@ export default function SimpleProcess() {
           className="mx-auto max-w-2xl text-center"
         >
           <span className="inline-flex rounded-full border border-[#D9E8E5] bg-[#DDF3EF] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#247D72]">
-            {t.home.simpleProcess.badge}
+            {badge}
           </span>
 
           <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#183331] sm:text-4xl lg:text-5xl">
-            {t.home.simpleProcess.title}
-
-            <span className="block text-[#33A897]">
-              {t.home.simpleProcess.title2}
-            </span>
+            {title}
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-[#607572] sm:text-base sm:leading-7">
-            {t.home.simpleProcess.description}
+            {description}
           </p>
         </motion.div>
 
@@ -47,7 +74,7 @@ export default function SimpleProcess() {
 
           <div className="grid gap-8 md:grid-cols-3 md:gap-6 lg:gap-10">
             {steps.map((step, index) => {
-              const Icon = icons[index];
+              const Icon = icons[index % icons.length];
 
               return (
                 <motion.div
@@ -98,10 +125,10 @@ export default function SimpleProcess() {
           className="mt-10 flex justify-center sm:mt-12"
         >
           <Link
-            to="/about#our-solutions"
+            to={discoverUrl}
             className="group inline-flex items-center gap-2 text-sm font-semibold text-[#247D72] transition-colors hover:text-[#33A897]"
           >
-            {t.home.simpleProcess.discover}
+            {discoverText}
 
             <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
           </Link>

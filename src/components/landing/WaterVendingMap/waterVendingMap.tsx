@@ -1,13 +1,26 @@
 import { APIProvider } from '@vis.gl/react-google-maps';
 
 import { useLanguage } from '../../../contexts/LanguageContext';
+import { usePublicContent } from '../../../hooks/usePublicContent';
+import { indexHomeSections, pickTranslationStrict } from '../../../lib/content';
 
 import WaterVendingMapContent from './WaterVendingMapContent';
 
 const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 
 export default function WaterVendingMap() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  const { data: sections } = usePublicContent();
+
+  const mapSection = indexHomeSections(sections).get('home-water-vending-map');
+
+  const translation = pickTranslationStrict(mapSection, language);
+
+  const findLocation = translation?.subtitle || t.waterVendingMap.findLocation;
+  const title = translation?.title || t.waterVendingMap.title;
+  const title2 = t.waterVendingMap.title2;
+  const description = translation?.description || t.waterVendingMap.description;
 
   if (!GOOGLE_MAPS_API_KEY) {
     return (
@@ -36,7 +49,7 @@ export default function WaterVendingMap() {
                 lg:text-sm
               "
             >
-              {t.waterVendingMap.findLocation}
+              {findLocation}
             </p>
 
             <h2
@@ -50,9 +63,9 @@ export default function WaterVendingMap() {
                 lg:text-4xl
               "
             >
-              {t.waterVendingMap.title}
+              {title}
               <br className="md:hidden" />
-              {t.waterVendingMap.title2}
+              {title2}
             </h2>
 
             <p
@@ -69,7 +82,7 @@ export default function WaterVendingMap() {
                 lg:leading-7
               "
             >
-              {t.waterVendingMap.description}
+              {description}
             </p>
           </div>
 
@@ -193,7 +206,7 @@ export default function WaterVendingMap() {
                 lg:text-sm
               "
             >
-              {t.waterVendingMap.findLocation}
+              {findLocation}
             </p>
 
             <h2
@@ -207,9 +220,9 @@ export default function WaterVendingMap() {
                 lg:text-4xl
               "
             >
-              {t.waterVendingMap.title}
+              {title}
               <br className="md:hidden" />
-              {t.waterVendingMap.title2}
+              {title2}
             </h2>
 
             <p
@@ -226,7 +239,7 @@ export default function WaterVendingMap() {
                 lg:leading-7
               "
             >
-              {t.waterVendingMap.description}
+              {description}
             </p>
           </div>
 

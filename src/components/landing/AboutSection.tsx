@@ -4,15 +4,55 @@ import { Link } from 'react-router-dom';
 
 import aboutImage from '../../assets/images/about-water.png';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { usePublicContent } from '../../hooks/usePublicContent';
+import {
+  indexHomeSections,
+  pickString,
+  pickStringArray,
+  pickTranslationStrict,
+} from '../../lib/content';
+import type { AboutContentJson } from '../../types/content';
 
 export default function AboutSection() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
-  const highlights = [
+  const { data: sections } = usePublicContent();
+
+  const aboutSection = indexHomeSections(sections).get('home-about');
+
+  const translation = pickTranslationStrict(aboutSection, language);
+
+  const contentJson = (translation?.contentJson || {}) as AboutContentJson;
+
+  // CMS is the source of truth when it has content; static locale copy
+  // is only used when the CMS section/translation is missing (backend
+  // failure, no matching section, or no row for the active language).
+  const badge = pickString(translation?.subtitle, t.home.aboutSection.badge);
+  const title = pickString(translation?.title, t.home.aboutSection.title);
+  const description = pickString(
+    translation?.description,
+    t.home.aboutSection.description
+  );
+
+  const learnMoreText = pickString(
+    translation?.buttonText,
+    t.home.aboutSection.learnMore
+  );
+  const learnMoreUrl = pickString(translation?.buttonUrl, '/about');
+
+  const staticHighlights = [
     t.home.aboutSection.highlight1,
     t.home.aboutSection.highlight2,
     t.home.aboutSection.highlight3,
   ];
+
+  const highlights = pickStringArray(contentJson.highlights, staticHighlights);
+
+  const brand = pickString(contentJson.brand, t.home.aboutSection.brand);
+  const solutionTitle = pickString(
+    contentJson.solutionTitle,
+    t.home.aboutSection.solutionTitle
+  );
 
   return (
     <section className="relative overflow-hidden bg-[#F4FBF9] py-14 sm:py-16 md:py-20 lg:py-24">
@@ -44,12 +84,10 @@ export default function AboutSection() {
               transition={{ duration: 0.5, delay: 0.3 }}
               className="absolute -bottom-4 left-4 rounded-xl border border-[#D9E8E5] bg-white/95 p-4 shadow-xl backdrop-blur-sm sm:bottom-5 sm:left-5 sm:p-5"
             >
-              <p className="text-xs font-medium text-[#607572]">
-                {t.home.aboutSection.brand}
-              </p>
+              <p className="text-xs font-medium text-[#607572]">{brand}</p>
 
               <p className="mt-1 text-sm font-bold text-[#247D72] sm:text-base">
-                {t.home.aboutSection.solutionTitle}
+                {solutionTitle}
               </p>
             </motion.div>
           </motion.div>
@@ -62,15 +100,15 @@ export default function AboutSection() {
             className="pt-4 md:pt-0"
           >
             <span className="inline-flex rounded-full border border-[#D9E8E5] bg-[#DDF3EF] px-4 py-2 text-xs font-semibold uppercase tracking-wide text-[#247D72]">
-              {t.home.aboutSection.badge}
+              {badge}
             </span>
 
             <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#183331] sm:text-4xl lg:text-[42px]">
-              {t.home.aboutSection.title}
+              {title}
             </h2>
 
             <p className="mt-5 text-sm leading-6 text-[#607572] sm:text-base sm:leading-7">
-              {t.home.aboutSection.description}
+              {description}
             </p>
 
             <div className="mt-6 space-y-3">
@@ -88,10 +126,10 @@ export default function AboutSection() {
             </div>
 
             <Link
-              to="/about"
+              to={learnMoreUrl}
               className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#247D72] transition-colors hover:text-[#33A897] sm:mt-8"
             >
-              {t.home.aboutSection.learnMore}
+              {learnMoreText}
 
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>

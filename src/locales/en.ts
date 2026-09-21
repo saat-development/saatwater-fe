@@ -93,7 +93,7 @@ const en = {
   waterVendingMap: {
     findLocation: 'Find a Location',
     title: 'Find SAAT Water',
-    title2: 'Water Vending Machines',
+    title2: ' Water Vending Machines',
     description:
       'Find SAAT Water vending machines near you and get clean, affordable water whenever you need it.',
     matchingLocations: 'Matching Locations',
@@ -2119,8 +2119,8 @@ const en = {
 
     simpleProcess: {
       badge: 'How It Works',
-      title: 'Simple Solutions.',
-      title2: 'Better Water.',
+      title: 'Simple Solutions',
+      title2: 'Better Water',
       description:
         'From choosing the right solution to enjoying clean water, SAAT Water makes the process simple and convenient.',
       steps: [

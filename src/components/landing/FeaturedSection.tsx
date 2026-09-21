@@ -3,6 +3,8 @@ import { motion } from 'framer-motion';
 import { Link, useNavigate } from 'react-router-dom';
 
 import { useLanguage } from '../../contexts/LanguageContext';
+import { usePublicContent } from '../../hooks/usePublicContent';
+import { indexHomeSections, pickTranslationStrict } from '../../lib/content';
 import { useCatalog } from '../../hooks/useCatalog';
 import type { Product } from '../../types/product';
 import type { PurchaseData } from '../../types/purchase';
@@ -18,8 +20,19 @@ import PurchaseSuccess from '../../components/product-detail/PurchaseSuccess';
 const FEATURED_PRODUCT_IDS = ['product-001', 'product-008', 'product-006'];
 
 export default function FeaturedSection() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const navigate = useNavigate();
+
+  const { data: sections } = usePublicContent();
+
+  const featuredSection = indexHomeSections(sections).get('home-featured');
+
+  const translation = pickTranslationStrict(featuredSection, language);
+
+  const badge = translation?.subtitle || t.home.featuredSection.badge;
+  const title = translation?.title || t.home.featuredSection.title;
+  const description =
+    translation?.description || t.home.featuredSection.description;
 
   const { data: catalog } = useCatalog();
 
@@ -165,15 +178,15 @@ export default function FeaturedSection() {
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
                 <p className="mb-2 text-xs font-semibold uppercase tracking-wider text-[#247D72] sm:text-sm">
-                  {t.home.featuredSection.badge}
+                  {badge}
                 </p>
 
                 <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#183331] sm:text-4xl lg:text-5xl">
-                  {t.home.featuredSection.title}
+                  {title}
                 </h2>
 
                 <p className="mt-3 max-w-2xl text-sm leading-6 text-[#607572] sm:text-base sm:leading-7">
-                  {t.home.featuredSection.description}
+                  {description}
                 </p>
               </div>
 
