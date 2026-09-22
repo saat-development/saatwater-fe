@@ -16,8 +16,7 @@ export default function TestimonialsSection() {
 
   const { data: sections } = usePublicContent();
 
-  const testimonialsSection =
-    indexHomeSections(sections).get('home-testimonials');
+  const testimonialsSection = indexHomeSections(sections).get('TESTIMONIALS');
 
   const translation = pickTranslationStrict(testimonialsSection, language);
 
@@ -28,7 +27,7 @@ export default function TestimonialsSection() {
 
   const badge = pickString(translation?.subtitle, s.badge);
   const title = pickString(translation?.title, s.title);
-  const title2 = pickString(contentJson.title2, s.title2);
+  const title2 = pickString(contentJson.titleHighlight, s.title2);
   const description = pickString(translation?.description, s.description);
   const fiveStars = pickString(contentJson.fiveStars, s.fiveStars);
 

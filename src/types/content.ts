@@ -39,10 +39,17 @@ export interface PublicMedia {
 
 /**
  * Hero section contentJson.
+ *
+ * Field names must match the admin's WaterHeroEditor
+ * (images, stats, secondaryButtonText, secondaryButtonUrl) — see
+ * saat-content-admin-bo/src/features/cms/water/components/water-hero-editor.tsx.
  */
 export interface HeroContentJson {
   images?: string[];
-  trustItems?: string[];
+  stats?: {
+    title: string;
+    description: string;
+  }[];
   secondaryButtonText?: string;
   secondaryButtonUrl?: string;
 }
@@ -55,15 +62,25 @@ export interface CardsContentJson {
     title: string;
     description: string;
   }[];
+  /**
+   * Second, differently colored part of the heading, written by editors
+   * that expose a "Title Highlight" field (e.g. HowItWorksEditor).
+   */
+  titleHighlight?: string;
 }
 
 /**
- * About section contentJson.
+ * About section (HOME_ABOUT_PREVIEW) contentJson.
+ *
+ * Field name must match the admin's AboutPreviewEditor (checklistItems) —
+ * see saat-content-admin-bo/src/features/cms/water/components/about-preview-editor.tsx.
+ * brand/solutionTitle have no admin field yet, so they always fall back to
+ * static locale copy.
  */
 export interface AboutContentJson {
   brand?: string;
   solutionTitle?: string;
-  highlights?: string[];
+  checklistItems?: string[];
 }
 
 /**
@@ -87,14 +104,20 @@ export interface CtaContentJson {
 
 /**
  * Impact section contentJson.
+ *
+ * Field names must match the admin's ImpactStatsEditor
+ * (titleHighlight, coverageText, closingText, stats) — see
+ * saat-content-admin-bo/src/features/cms/water/components/impact-stats-editor.tsx.
+ * kiosks/provinces/country have no admin field, so they always fall back to
+ * static locale copy.
  */
 export interface ImpactContentJson {
-  title2?: string;
-  coverage?: string;
+  titleHighlight?: string;
+  coverageText?: string;
   kiosks?: string;
   provinces?: string;
   country?: string;
-  closing?: string;
+  closingText?: string;
   stats?: {
     value: string;
     label: string;
@@ -104,9 +127,14 @@ export interface ImpactContentJson {
 
 /**
  * Testimonials section contentJson.
+ *
+ * Field names must match the admin's TestimonialsEditor
+ * (titleHighlight, testimonials) — see
+ * saat-content-admin-bo/src/features/cms/water/components/testimonials-editor.tsx.
+ * fiveStars has no admin field, so it always falls back to static locale copy.
  */
 export interface TestimonialsContentJson {
-  title2?: string;
+  titleHighlight?: string;
   fiveStars?: string;
   testimonials?: {
     name: string;
@@ -116,20 +144,50 @@ export interface TestimonialsContentJson {
 }
 
 /**
+ * Vending Locator section contentJson.
+ *
+ * Field name must match the admin's VendingLocatorEditor (titleHighlight) —
+ * see saat-content-admin-bo/src/features/cms/water/components/vending-locator-editor.tsx.
+ */
+export interface VendingLocatorContentJson {
+  titleHighlight?: string;
+}
+
+/**
+ * Featured Products section contentJson.
+ *
+ * Field name must match the admin's FeaturedProductsEditor (productIds) —
+ * see saat-content-admin-bo/src/features/cms/water/components/featured-products-editor.tsx.
+ *
+ * Not consumed by FeaturedSection.tsx yet: product selection there always
+ * comes from the live SaatMenu catalog (falling back to mock products), by
+ * design — only the section's text (badge/title/description) is CMS-driven.
+ */
+export interface FeaturedProductsContentJson {
+  productIds?: string[];
+}
+
+/**
  * Partners section contentJson.
+ *
+ * Field names must match what the admin's PartnersEditor writes
+ * (titleHighlight, closingText, logoUrl per partner) — see
+ * saat-content-admin-bo/src/features/cms/water/components/partners-editor.tsx.
  */
 export interface PartnersContentJson {
-  title2?: string;
+  titleHighlight?: string;
   supportedByLabel?: string;
   strategicPartnersLabel?: string;
-  closing?: string;
+  closingText?: string;
   supportedBy?: {
     name: string;
     description: string;
+    logoUrl?: string;
   }[];
   strategicPartners?: {
     name: string;
     description: string;
+    logoUrl?: string;
   }[];
 }
 

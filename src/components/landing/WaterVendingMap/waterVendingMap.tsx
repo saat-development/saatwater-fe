@@ -2,7 +2,12 @@ import { APIProvider } from '@vis.gl/react-google-maps';
 
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { usePublicContent } from '../../../hooks/usePublicContent';
-import { indexHomeSections, pickTranslationStrict } from '../../../lib/content';
+import {
+  indexHomeSections,
+  pickString,
+  pickTranslationStrict,
+} from '../../../lib/content';
+import type { VendingLocatorContentJson } from '../../../types/content';
 
 import WaterVendingMapContent from './WaterVendingMapContent';
 
@@ -13,13 +18,19 @@ export default function WaterVendingMap() {
 
   const { data: sections } = usePublicContent();
 
-  const mapSection = indexHomeSections(sections).get('home-water-vending-map');
+  const mapSection = indexHomeSections(sections).get('VENDING_LOCATOR');
 
   const translation = pickTranslationStrict(mapSection, language);
 
+  const contentJson = (translation?.contentJson ||
+    {}) as VendingLocatorContentJson;
+
   const findLocation = translation?.subtitle || t.waterVendingMap.findLocation;
   const title = translation?.title || t.waterVendingMap.title;
-  const title2 = t.waterVendingMap.title2;
+  const title2 = pickString(
+    contentJson.titleHighlight,
+    t.waterVendingMap.title2
+  );
   const description = translation?.description || t.waterVendingMap.description;
 
   if (!GOOGLE_MAPS_API_KEY) {
@@ -65,7 +76,7 @@ export default function WaterVendingMap() {
             >
               {title}
               <br className="md:hidden" />
-              {title2}
+              <span className="text-[#33A897]">{title2}</span>
             </h2>
 
             <p
@@ -222,7 +233,7 @@ export default function WaterVendingMap() {
             >
               {title}
               <br className="md:hidden" />
-              {title2}
+              <span className="text-[#33A897]">{title2}</span>
             </h2>
 
             <p

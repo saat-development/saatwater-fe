@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 
 import aboutImage from '../../assets/images/about-water.png';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { useMediaUrl } from '../../hooks/useMediaUrl';
 import { usePublicContent } from '../../hooks/usePublicContent';
 import {
   indexHomeSections,
@@ -18,9 +19,13 @@ export default function AboutSection() {
 
   const { data: sections } = usePublicContent();
 
-  const aboutSection = indexHomeSections(sections).get('home-about');
+  const aboutSection = indexHomeSections(sections).get('HOME_ABOUT_PREVIEW');
 
   const translation = pickTranslationStrict(aboutSection, language);
+
+  const cmsImage = useMediaUrl(aboutSection?.primaryMediaId);
+
+  const image = cmsImage ?? aboutImage;
 
   const contentJson = (translation?.contentJson || {}) as AboutContentJson;
 
@@ -46,7 +51,10 @@ export default function AboutSection() {
     t.home.aboutSection.highlight3,
   ];
 
-  const highlights = pickStringArray(contentJson.highlights, staticHighlights);
+  const highlights = pickStringArray(
+    contentJson.checklistItems,
+    staticHighlights
+  );
 
   const brand = pickString(contentJson.brand, t.home.aboutSection.brand);
   const solutionTitle = pickString(
@@ -69,8 +77,15 @@ export default function AboutSection() {
           >
             <div className="relative overflow-hidden rounded-2xl sm:rounded-3xl">
               <img
-                src={aboutImage}
+                src={image}
                 alt={t.home.aboutSection.imageAlt}
+                onError={(event) => {
+                  const img = event.currentTarget;
+
+                  if (img.src !== aboutImage) {
+                    img.src = aboutImage;
+                  }
+                }}
                 className="h-[300px] w-full object-cover sm:h-[380px] md:h-[430px] lg:h-[500px]"
               />
 

@@ -13,12 +13,33 @@ import type { ImpactContentJson } from '../../types/content';
 
 const icons = [Leaf, Droplets, Recycle];
 
+/**
+ * The admin's Coverage Text field is a plain textarea — there's no rich-text
+ * UI for bold. Editors can still mark emphasis by wrapping words in
+ * **double asterisks** (e.g. "Available in **3,000+ kiosks** across
+ * **25 provinces**"), and this renders those segments the same bold/white
+ * style the static fallback uses. Plain text with no markup renders as-is.
+ */
+function renderCoverageText(text: string) {
+  const segments = text.split(/\*\*(.+?)\*\*/g);
+
+  return segments.map((segment, index) =>
+    index % 2 === 1 ? (
+      <span key={index} className="font-semibold text-white">
+        {segment}
+      </span>
+    ) : (
+      segment
+    )
+  );
+}
+
 export default function ImpactSection() {
   const { t, language } = useLanguage();
 
   const { data: sections } = usePublicContent();
 
-  const impactSection = indexHomeSections(sections).get('home-impact');
+  const impactSection = indexHomeSections(sections).get('IMPACT_STATS');
 
   const translation = pickTranslationStrict(impactSection, language);
 
@@ -28,14 +49,23 @@ export default function ImpactSection() {
 
   const badge = pickString(translation?.subtitle, s.badge);
   const title = pickString(translation?.title, s.title);
-  const title2 = pickString(contentJson.title2, s.title2);
+  const title2 = pickString(contentJson.titleHighlight, s.title2);
   const description = pickString(translation?.description, s.description);
 
-  const coverage = pickString(contentJson.coverage, s.coverage);
-  const kiosks = pickString(contentJson.kiosks, s.kiosks);
-  const provinces = pickString(contentJson.provinces, s.provinces);
-  const country = pickString(contentJson.country, s.country);
-  const closing = pickString(contentJson.closing, s.closing);
+  // The admin's Coverage Text is a single free-text sentence, unlike the
+  // static fallback which composes coverage/kiosks/provinces/country as
+  // separately styled spans — so a CMS value replaces the whole sentence
+  // rather than filling in one of the pieces.
+  const cmsCoverageText =
+    typeof contentJson.coverageText === 'string' && contentJson.coverageText
+      ? contentJson.coverageText
+      : undefined;
+
+  const coverage = pickString(undefined, s.coverage);
+  const kiosks = pickString(undefined, s.kiosks);
+  const provinces = pickString(undefined, s.provinces);
+  const country = pickString(undefined, s.country);
+  const closing = pickString(contentJson.closingText, s.closing);
 
   const staticStats = [
     {
@@ -103,13 +133,19 @@ export default function ImpactSection() {
           className="mx-auto mt-8 max-w-3xl text-center sm:mt-10"
         >
           <p className="text-sm leading-6 text-white/80 sm:text-base sm:leading-7">
-            {coverage}
+            {cmsCoverageText ? (
+              renderCoverageText(cmsCoverageText)
+            ) : (
+              <>
+                {coverage}
 
-            <span className="font-semibold text-white"> {kiosks} </span>
+                <span className="font-semibold text-white"> {kiosks} </span>
 
-            <span className="font-semibold text-white"> {provinces} </span>
+                <span className="font-semibold text-white"> {provinces} </span>
 
-            {country}
+                {country}
+              </>
+            )}
           </p>
         </motion.div>
 

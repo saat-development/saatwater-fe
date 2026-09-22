@@ -16,17 +16,15 @@ export default function CTASection() {
 
   const { data: sections } = usePublicContent();
 
-  const ctaSection = indexHomeSections(sections).get('home-cta');
+  const ctaSection = indexHomeSections(sections).get('HOME_CTA');
 
   const translation = pickTranslationStrict(ctaSection, language);
 
   const contentJson = (translation?.contentJson || {}) as CtaContentJson;
 
   const badge = pickString(translation?.subtitle, t.cta.badge);
-  const title = pickString(
-    translation?.title,
-    `${t.cta.title} ${t.cta.title2}`
-  );
+  const title = pickString(translation?.title, t.cta.title);
+  const titleHighlight = pickString(contentJson.titleHighlight, t.cta.title2);
   const description = pickString(translation?.description, t.cta.description);
 
   const exploreText = pickString(translation?.buttonText, t.cta.explore);
@@ -124,7 +122,7 @@ export default function CTASection() {
               }}
               className="mt-4 text-3xl font-bold leading-[1.1] tracking-tight text-white sm:text-4xl lg:text-5xl"
             >
-              {title}
+              {title} <span className="text-[#DDF3EF]">{titleHighlight}</span>
             </motion.h2>
 
             <motion.p

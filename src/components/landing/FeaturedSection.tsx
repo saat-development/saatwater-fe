@@ -4,8 +4,13 @@ import { Link, useNavigate } from 'react-router-dom';
 
 import { useLanguage } from '../../contexts/LanguageContext';
 import { usePublicContent } from '../../hooks/usePublicContent';
-import { indexHomeSections, pickTranslationStrict } from '../../lib/content';
+import {
+  indexHomeSections,
+  pickStringArray,
+  pickTranslationStrict,
+} from '../../lib/content';
 import { useCatalog } from '../../hooks/useCatalog';
+import type { FeaturedProductsContentJson } from '../../types/content';
 import type { Product } from '../../types/product';
 import type { PurchaseData } from '../../types/purchase';
 import { formatPrice } from '../../utils/formatPrice';
@@ -25,7 +30,7 @@ export default function FeaturedSection() {
 
   const { data: sections } = usePublicContent();
 
-  const featuredSection = indexHomeSections(sections).get('home-featured');
+  const featuredSection = indexHomeSections(sections).get('FEATURED_PRODUCTS');
 
   const translation = pickTranslationStrict(featuredSection, language);
 
@@ -62,12 +67,31 @@ export default function FeaturedSection() {
    * Products come from the catalog API when available.
    * The catalog service handles the mock-product fallback.
    *
-   * Real SaatMenu product IDs don't match the fixed FEATURED_PRODUCT_IDS
-   * (those only exist in the local mock data), so when the backend call
-   * succeeds we feature the first available real products instead.
+   * Editors can pin specific products via CMS contentJson.productIds
+   * (FeaturedProductsContentJson). When that list resolves to at least one
+   * available product in the live catalog, it wins. Otherwise we fall back
+   * to the previous defaults: real SaatMenu product IDs don't match the
+   * fixed FEATURED_PRODUCT_IDS (those only exist in the local mock data),
+   * so when the backend call succeeds we feature the first available real
+   * products instead.
    */
   const featuredProducts = useMemo(() => {
     const products = catalog?.products ?? [];
+
+    const cmsContentJson = (translation?.contentJson ||
+      {}) as FeaturedProductsContentJson;
+    const cmsProductIds = pickStringArray(cmsContentJson.productIds, []);
+
+    const cmsProducts = cmsProductIds
+      .map((id) => products.find((product) => product.id === id))
+      .filter(
+        (product): product is Product =>
+          product !== undefined && product.isAvailable !== false
+      );
+
+    if (cmsProducts.length > 0) {
+      return cmsProducts;
+    }
 
     if (catalog?.isFromSaatMenu) {
       return products
@@ -78,7 +102,7 @@ export default function FeaturedSection() {
     return FEATURED_PRODUCT_IDS.map((id) =>
       products.find((product) => product.id === id)
     ).filter((product): product is Product => Boolean(product));
-  }, [catalog]);
+  }, [catalog, translation]);
 
   const categoryLabels: Record<string, string> = {
     'water-vending': t.relatedProducts.categories.waterVending,

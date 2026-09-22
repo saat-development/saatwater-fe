@@ -23,7 +23,7 @@ export default function HeroSection() {
 
   const { data: sections } = usePublicContent();
 
-  const heroSection = indexHomeSections(sections).get('home-hero');
+  const heroSection = indexHomeSections(sections).get('HERO');
 
   const translation = pickTranslationStrict(heroSection, language);
 
@@ -63,6 +63,25 @@ export default function HeroSection() {
       alt: t.hero.altHouseholdFilter,
     },
   ];
+
+  const staticHeroStats = [
+    { title: t.hero.smart, description: t.hero.technology },
+    { title: t.hero.clean, description: t.hero.water },
+    { title: t.hero.sustainable, description: t.hero.future },
+  ];
+
+  const validCmsStats = Array.isArray(contentJson.stats)
+    ? contentJson.stats.filter(
+        (stat): stat is { title: string; description: string } =>
+          !!stat &&
+          typeof stat.title === 'string' &&
+          stat.title.trim().length > 0 &&
+          typeof stat.description === 'string' &&
+          stat.description.trim().length > 0
+      )
+    : [];
+
+  const heroStats = validCmsStats.length ? validCmsStats : staticHeroStats;
 
   const validCmsImages = Array.isArray(contentJson.images)
     ? contentJson.images.filter(
@@ -186,35 +205,22 @@ export default function HeroSection() {
               }}
               className="mx-auto mt-8 grid max-w-md grid-cols-3 border-t border-[#D9E8E5] pt-6 md:mx-0 md:max-w-lg"
             >
-              <div className="px-2 text-center md:text-left">
-                <p className="text-sm font-bold text-[#183331] sm:text-base">
-                  {t.hero.smart}
-                </p>
+              {heroStats.map((stat, index) => (
+                <div
+                  key={`${stat.title}-${index}`}
+                  className={`px-2 text-center md:text-left ${
+                    index === 1 ? 'border-x border-[#D9E8E5]' : ''
+                  }`}
+                >
+                  <p className="text-sm font-bold text-[#183331] sm:text-base">
+                    {stat.title}
+                  </p>
 
-                <p className="mt-1 text-[11px] text-[#607572] sm:text-xs">
-                  {t.hero.technology}
-                </p>
-              </div>
-
-              <div className="border-x border-[#D9E8E5] px-2 text-center md:text-left">
-                <p className="text-sm font-bold text-[#183331] sm:text-base">
-                  {t.hero.clean}
-                </p>
-
-                <p className="mt-1 text-[11px] text-[#607572] sm:text-xs">
-                  {t.hero.water}
-                </p>
-              </div>
-
-              <div className="px-2 text-center md:text-left">
-                <p className="text-sm font-bold text-[#183331] sm:text-base">
-                  {t.hero.sustainable}
-                </p>
-
-                <p className="mt-1 text-[11px] text-[#607572] sm:text-xs">
-                  {t.hero.future}
-                </p>
-              </div>
+                  <p className="mt-1 text-[11px] text-[#607572] sm:text-xs">
+                    {stat.description}
+                  </p>
+                </div>
+              ))}
             </motion.div>
           </motion.div>
 

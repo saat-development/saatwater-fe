@@ -19,7 +19,7 @@ export default function SimpleProcess() {
 
   const { data: sections } = usePublicContent();
 
-  const processSection = indexHomeSections(sections).get('home-how-it-works');
+  const processSection = indexHomeSections(sections).get('HOW_IT_WORKS');
 
   const translation = pickTranslationStrict(processSection, language);
 
@@ -28,7 +28,8 @@ export default function SimpleProcess() {
   const s = t.home.simpleProcess;
 
   const badge = pickString(translation?.subtitle, s.badge);
-  const title = pickString(translation?.title, `${s.title} ${s.title2}`);
+  const title = pickString(translation?.title, s.title);
+  const title2 = pickString(contentJson.titleHighlight, s.title2);
   const description = pickString(translation?.description, s.description);
 
   const discoverText = pickString(translation?.buttonText, s.discover);
@@ -61,7 +62,7 @@ export default function SimpleProcess() {
           </span>
 
           <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-[#183331] sm:text-4xl lg:text-5xl">
-            {title}
+            {title} <span className="text-[#33A897]">{title2}</span>
           </h2>
 
           <p className="mt-4 text-sm leading-6 text-[#607572] sm:text-base sm:leading-7">

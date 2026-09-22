@@ -5,6 +5,7 @@ import logo2 from '../../assets/images/partners/logo-saat-support-2.webp';
 import strategic1 from '../../assets/images/partners/logo-saat-strategic-1.webp';
 import strategic2 from '../../assets/images/partners/logo-saat-strategic-2.webp';
 
+import { resolveMediaUrl } from '../../api/publicAxios';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { usePublicContent } from '../../hooks/usePublicContent';
 import {
@@ -23,7 +24,7 @@ export default function PartnersSection() {
 
   const { data: sections } = usePublicContent();
 
-  const partnersSection = indexHomeSections(sections).get('home-partners');
+  const partnersSection = indexHomeSections(sections).get('PARTNERS_LOGOS');
 
   const translation = pickTranslationStrict(partnersSection, language);
 
@@ -33,7 +34,7 @@ export default function PartnersSection() {
 
   const badge = pickString(translation?.subtitle, s.badge);
   const title = pickString(translation?.title, s.title);
-  const title2 = pickString(contentJson.title2, s.title2);
+  const title2 = pickString(contentJson.titleHighlight, s.title2);
   const description = pickString(translation?.description, s.description);
 
   const supportedByLabel = pickString(
@@ -44,7 +45,7 @@ export default function PartnersSection() {
     contentJson.strategicPartnersLabel,
     s.strategicPartners
   );
-  const closing = pickString(contentJson.closing, s.closing);
+  const closing = pickString(contentJson.closingText, s.closing);
 
   const staticSupportedBy = [
     { name: s.maffShort, description: s.maff },
@@ -59,19 +60,42 @@ export default function PartnersSection() {
   const supportedBy = pickPartnerItems<{
     name: string;
     description: string;
-  }>(contentJson.supportedBy, staticSupportedBy).map((partner, index) => ({
-    ...partner,
-    logo: supportedByLogos[index % supportedByLogos.length],
-  }));
+    logoUrl?: string;
+  }>(contentJson.supportedBy, staticSupportedBy).map((partner, index) => {
+    const fallbackLogo = supportedByLogos[index % supportedByLogos.length];
+
+    return {
+      ...partner,
+      fallbackLogo,
+      logo:
+        resolveMediaUrl(
+          typeof partner.logoUrl === 'string' && partner.logoUrl.trim().length
+            ? partner.logoUrl
+            : undefined
+        ) ?? fallbackLogo,
+    };
+  });
 
   const strategicPartners = pickPartnerItems<{
     name: string;
     description: string;
+    logoUrl?: string;
   }>(contentJson.strategicPartners, staticStrategicPartners).map(
-    (partner, index) => ({
-      ...partner,
-      logo: strategicPartnerLogos[index % strategicPartnerLogos.length],
-    })
+    (partner, index) => {
+      const fallbackLogo =
+        strategicPartnerLogos[index % strategicPartnerLogos.length];
+
+      return {
+        ...partner,
+        fallbackLogo,
+        logo:
+          resolveMediaUrl(
+            typeof partner.logoUrl === 'string' && partner.logoUrl.trim().length
+              ? partner.logoUrl
+              : undefined
+          ) ?? fallbackLogo,
+      };
+    }
   );
 
   return (
@@ -130,6 +154,13 @@ export default function PartnersSection() {
                       alt={`${partner.name} logo`}
                       loading="lazy"
                       decoding="async"
+                      onError={(event) => {
+                        const img = event.currentTarget;
+
+                        if (img.src !== partner.fallbackLogo) {
+                          img.src = partner.fallbackLogo;
+                        }
+                      }}
                       className="max-h-28 max-w-[180px] object-contain transition-transform duration-300 group-hover:scale-105 sm:max-h-32 sm:max-w-[210px]"
                     />
                   </div>
@@ -176,6 +207,13 @@ export default function PartnersSection() {
                       alt={`${partner.name} logo`}
                       loading="lazy"
                       decoding="async"
+                      onError={(event) => {
+                        const img = event.currentTarget;
+
+                        if (img.src !== partner.fallbackLogo) {
+                          img.src = partner.fallbackLogo;
+                        }
+                      }}
                       className="max-h-28 max-w-[180px] object-contain transition-transform duration-300 group-hover:scale-105 sm:max-h-32 sm:max-w-[210px]"
                     />
                   </div>

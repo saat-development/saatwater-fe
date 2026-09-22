@@ -18,7 +18,7 @@ export default function BenefitsSection() {
 
   const { data: sections } = usePublicContent();
 
-  const benefitsSection = indexHomeSections(sections).get('home-benefits');
+  const benefitsSection = indexHomeSections(sections).get('BENEFITS');
 
   const translation = pickTranslationStrict(benefitsSection, language);
 

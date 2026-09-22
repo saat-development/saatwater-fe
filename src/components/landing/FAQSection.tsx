@@ -19,7 +19,7 @@ export default function FAQSection() {
 
   const { data: sections } = usePublicContent();
 
-  const faqSection = indexHomeSections(sections).get('home-faq');
+  const faqSection = indexHomeSections(sections).get('FAQ');
 
   const translation = pickTranslationStrict(faqSection, language);
 
