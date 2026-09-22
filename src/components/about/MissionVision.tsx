@@ -1,9 +1,36 @@
 import { Eye, Target } from 'lucide-react';
 
 import { useLanguage } from '../../contexts/LanguageContext';
+import { usePublicContent } from '../../hooks/usePublicContent';
+import {
+  indexAboutSections,
+  pickString,
+  pickTranslationStrict,
+} from '../../lib/content';
+import type { AboutMissionVisionContentJson } from '../../types/content';
 
 export default function MissionVision() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  const { data: sections } = usePublicContent();
+
+  const missionVisionSection = indexAboutSections(sections).get(
+    'ABOUT_MISSION_VISION'
+  );
+
+  const translation = pickTranslationStrict(missionVisionSection, language);
+
+  const contentJson = (translation?.contentJson ||
+    {}) as AboutMissionVisionContentJson;
+
+  const visionDescription = pickString(
+    contentJson.vision,
+    t.missionVision.vision.description
+  );
+  const missionDescription = pickString(
+    contentJson.mission,
+    t.missionVision.mission.description
+  );
 
   return (
     <section className="bg-white py-16 md:py-20 lg:py-24">
@@ -14,6 +41,7 @@ export default function MissionVision() {
               <Eye className="h-6 w-6" />
             </div>
 
+            {/* static: MissionVisionEditor only has mission/vision text fields, no label/title */}
             <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-[#DDF3EF]">
               {t.missionVision.vision.label}
             </p>
@@ -23,7 +51,7 @@ export default function MissionVision() {
             </h2>
 
             <p className="mt-5 text-base leading-7 text-white/80 md:text-lg md:leading-8">
-              {t.missionVision.vision.description}
+              {visionDescription}
             </p>
           </div>
 
@@ -32,6 +60,7 @@ export default function MissionVision() {
               <Target className="h-6 w-6" />
             </div>
 
+            {/* static: same reason as Vision's label/title above */}
             <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-[#247D72]">
               {t.missionVision.mission.label}
             </p>
@@ -41,7 +70,7 @@ export default function MissionVision() {
             </h2>
 
             <p className="mt-5 text-base leading-7 text-[#607572] md:text-lg md:leading-8">
-              {t.missionVision.mission.description}
+              {missionDescription}
             </p>
           </div>
         </div>

@@ -4,6 +4,8 @@ import { ChevronDown, Globe, Menu, Search } from 'lucide-react';
 
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useCatalog } from '../../hooks/useCatalog';
+import { useSiteSettings } from '../../hooks/useSiteSettings';
+import { resolveMediaUrl } from '../../api/publicAxios';
 import { formatPrice } from '../../utils/formatPrice';
 import { getProductPricing } from '../../utils/getNumericPrice';
 import { getProductContentKeyForProduct } from '../../utils/productContent';
@@ -16,6 +18,10 @@ import ProductSearch from './ProductSearch';
 export default function Header() {
   const { language, setLanguage, t } = useLanguage();
   const { data: catalog } = useCatalog();
+  const { data: siteSettings } = useSiteSettings();
+
+  const logoUrl = resolveMediaUrl(siteSettings?.logoMedia?.url) ?? logo;
+  const brandName = siteSettings?.brandName || 'SAAT Water';
 
   const [openLanguage, setOpenLanguage] = useState(false);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
@@ -213,8 +219,8 @@ export default function Header() {
             "
           >
             <img
-              src={logo}
-              alt="SAAT Water"
+              src={logoUrl}
+              alt={brandName}
               className="
                 h-auto
                 w-20
@@ -235,8 +241,8 @@ export default function Header() {
             "
           >
             <img
-              src={logo}
-              alt="SAAT Water"
+              src={logoUrl}
+              alt={brandName}
               className="
                 h-auto
                 w-24

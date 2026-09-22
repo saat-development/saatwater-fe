@@ -6,51 +6,80 @@ import {
 } from 'lucide-react';
 
 import { useLanguage } from '../../contexts/LanguageContext';
+import { usePublicContent } from '../../hooks/usePublicContent';
+import {
+  indexAboutSections,
+  pickCardItems,
+  pickString,
+  pickTranslationStrict,
+} from '../../lib/content';
+import type { CardsContentJson } from '../../types/content';
+
+// static: ABOUT_CORE_VALUE cards only have title/description in the admin, no icon field
+const VALUE_ICONS = [Lightbulb, Accessibility, TrendingUp, ShieldCheck];
+// SAAT is a fixed brand acronym, not translated text — every card's badge
+// letter stays S/A/A/T by position regardless of language or CMS content.
+const VALUE_LETTERS = ['S', 'A', 'A', 'T'];
 
 export default function CoreValues() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
-  const values = [
+  const { data: sections } = usePublicContent();
+
+  const coreValueSection = indexAboutSections(sections).get('ABOUT_CORE_VALUE');
+
+  const translation = pickTranslationStrict(coreValueSection, language);
+
+  const contentJson = (translation?.contentJson || {}) as CardsContentJson;
+
+  const badge = pickString(translation?.subtitle, t.coreValues.badge);
+  const title = pickString(translation?.title, t.coreValues.title);
+  const description = pickString(
+    translation?.description,
+    t.coreValues.description
+  );
+
+  const staticValues = [
     {
-      letter: t.coreValues.smartInnovation.letter,
       title: t.coreValues.smartInnovation.title,
       description: t.coreValues.smartInnovation.description,
-      icon: Lightbulb,
     },
     {
-      letter: t.coreValues.accessibility.letter,
       title: t.coreValues.accessibility.title,
       description: t.coreValues.accessibility.description,
-      icon: Accessibility,
     },
     {
-      letter: t.coreValues.advancementEmpowerment.letter,
       title: t.coreValues.advancementEmpowerment.title,
       description: t.coreValues.advancementEmpowerment.description,
-      icon: TrendingUp,
     },
     {
-      letter: t.coreValues.trustTransparencySustainability.letter,
       title: t.coreValues.trustTransparencySustainability.title,
       description: t.coreValues.trustTransparencySustainability.description,
-      icon: ShieldCheck,
     },
   ];
+
+  const values = pickCardItems(contentJson.items, staticValues).map(
+    (value, index) => ({
+      ...value,
+      letter: VALUE_LETTERS[index % VALUE_LETTERS.length],
+      icon: VALUE_ICONS[index % VALUE_ICONS.length],
+    })
+  );
 
   return (
     <section className="bg-[#F4FBF9] py-16 md:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-10">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex rounded-full bg-[#DDF3EF] px-4 py-2 text-sm font-semibold text-[#247D72]">
-            {t.coreValues.badge}
+            {badge}
           </span>
 
           <h2 className="mt-5 text-3xl font-bold tracking-tight text-[#183331] md:text-4xl lg:text-5xl">
-            {t.coreValues.title}
+            {title}
           </h2>
 
           <p className="mt-4 text-sm leading-7 text-[#607572] md:text-base md:leading-8">
-            {t.coreValues.description}
+            {description}
           </p>
         </div>
 

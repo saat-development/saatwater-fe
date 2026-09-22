@@ -5,34 +5,69 @@ import gallery2 from '../../assets/images/about/gallery-2.webp';
 import gallery3 from '../../assets/images/about/gallery-3.webp';
 
 import { useLanguage } from '../../contexts/LanguageContext';
+import { usePublicContent } from '../../hooks/usePublicContent';
+import {
+  indexAboutSections,
+  pickString,
+  pickStringArray,
+  pickTranslationStrict,
+} from '../../lib/content';
+import { resolveMediaUrl } from '../../api/publicAxios';
+import type { AboutGalleryContentJson } from '../../types/content';
 
 export default function AboutGallery() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
+  const { data: sections } = usePublicContent();
+
+  const gallerySection = indexAboutSections(sections).get('ABOUT_GALLERY');
+
+  const translation = pickTranslationStrict(gallerySection, language);
+
+  const contentJson = (translation?.contentJson ||
+    {}) as AboutGalleryContentJson;
+
+  const badge = pickString(translation?.subtitle, t.aboutGallery.badge);
+  const title = pickString(translation?.title, t.aboutGallery.title);
+  const description = pickString(
+    translation?.description,
+    t.aboutGallery.description
+  );
+
+  const staticSrcs = [waterVending3People, gallery1, gallery2, gallery3];
+
+  const cmsImages = pickStringArray(contentJson.images, []).map(
+    (url) => resolveMediaUrl(url) ?? url
+  );
+
+  // static: ABOUT_GALLERY's admin editor stores plain image URLs (not
+  // mediaId references), with no caption/alt/title field per image — so
+  // alt/title/description below always come from translations, only the
+  // src can come from the CMS.
   const galleryImages = {
     mainProduct: {
-      src: waterVending3People,
+      src: cmsImages[0] ?? staticSrcs[0],
       alt: t.aboutGallery.mainProduct.alt,
       title: t.aboutGallery.mainProduct.title,
       description: t.aboutGallery.mainProduct.description,
     },
 
     team: {
-      src: gallery1,
+      src: cmsImages[1] ?? staticSrcs[1],
       alt: t.aboutGallery.team.alt,
       title: t.aboutGallery.team.title,
       description: t.aboutGallery.team.description,
     },
 
     research: {
-      src: gallery2,
+      src: cmsImages[2] ?? staticSrcs[2],
       alt: t.aboutGallery.research.alt,
       title: t.aboutGallery.research.title,
       description: t.aboutGallery.research.description,
     },
 
     productUse: {
-      src: gallery3,
+      src: cmsImages[3] ?? staticSrcs[3],
       alt: t.aboutGallery.productUse.alt,
       title: t.aboutGallery.productUse.title,
       description: t.aboutGallery.productUse.description,
@@ -44,15 +79,15 @@ export default function AboutGallery() {
       <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-10">
         <div className="mx-auto max-w-3xl text-center">
           <span className="inline-flex items-center rounded-full bg-[#DDF3EF] px-4 py-2 text-sm font-semibold text-[#247D72]">
-            {t.aboutGallery.badge}
+            {badge}
           </span>
 
           <h2 className="mt-4 text-3xl font-bold tracking-tight text-[#183331] md:text-4xl lg:text-5xl">
-            {t.aboutGallery.title}
+            {title}
           </h2>
 
           <p className="mt-4 text-base leading-7 text-[#607572] md:text-lg md:leading-8">
-            {t.aboutGallery.description}
+            {description}
           </p>
         </div>
 

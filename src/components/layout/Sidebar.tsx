@@ -6,6 +6,8 @@ import Navbar from './Navbar';
 import logo from '../../assets/images/saatLogo.png';
 
 import { useLanguage } from '../../contexts/LanguageContext';
+import { useSiteSettings } from '../../hooks/useSiteSettings';
+import { resolveMediaUrl } from '../../api/publicAxios';
 
 interface SidebarProps {
   isOpen: boolean;
@@ -14,6 +16,10 @@ interface SidebarProps {
 
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const { language, setLanguage, t } = useLanguage();
+  const { data: siteSettings } = useSiteSettings();
+
+  const logoUrl = resolveMediaUrl(siteSettings?.logoMedia?.url) ?? logo;
+  const brandName = siteSettings?.brandName || 'SAAT Water';
 
   const [isLanguageOpen, setIsLanguageOpen] = useState(false);
 
@@ -71,8 +77,8 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
             "
           >
             <img
-              src={logo}
-              alt="SAAT Water"
+              src={logoUrl}
+              alt={brandName}
               className="
                 h-auto
                 w-24

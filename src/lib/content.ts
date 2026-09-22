@@ -1,6 +1,10 @@
+import { z } from 'zod';
+
 import type { CmsSection, CmsTranslation } from '@/types/content';
 
 import type { Language } from '@/contexts/LanguageContext';
+
+const emailSchema = z.email();
 
 /**
  * Pick the translation for the current language.
@@ -50,6 +54,68 @@ function isNonEmptyString(value: unknown): value is string {
  */
 export function pickString(value: unknown, fallback: string): string {
   return isNonEmptyString(value) ? value : fallback;
+}
+
+/**
+ * Validate a CMS field meant to be rendered as an external link href
+ * (e.g. socialLinks.facebook). Rejects anything but http(s) URLs so a CMS
+ * value like `javascript:alert(1)` can never end up in an href attribute.
+ */
+export function pickSafeExternalUrl(value: unknown): string {
+  if (!isNonEmptyString(value)) {
+    return '';
+  }
+
+  const trimmed = value.trim();
+
+  try {
+    const url = new URL(trimmed);
+
+    return url.protocol === 'https:' || url.protocol === 'http:' ? trimmed : '';
+  } catch {
+    return '';
+  }
+}
+
+/**
+ * Validate a CMS field meant to be used as a React Router `<Link to>`
+ * destination (e.g. translation.buttonUrl, contentJson.secondaryButtonUrl).
+ * Only accepts a same-origin path starting with a single `/` — this rejects
+ * scheme values like `javascript:alert(1)` (no leading slash), as well as
+ * protocol-relative (`//evil.com`) and backslash (`/\evil.com`) bypasses.
+ * Tab/newline/carriage-return characters are stripped first (anywhere in
+ * the string, not just the edges) because browsers do the same before
+ * parsing a URL, so e.g. `/\t/evil.com` would otherwise slip past the
+ * leading-slash check and resolve off-site once the browser normalizes it.
+ */
+export function pickSafeInternalPath(value: unknown, fallback: string): string {
+  if (!isNonEmptyString(value)) {
+    return fallback;
+  }
+
+  const normalized = value.trim().replace(/[\t\r\n]/g, '');
+
+  const isSafe =
+    normalized[0] === '/' && normalized[1] !== '/' && normalized[1] !== '\\';
+
+  return isSafe ? normalized : fallback;
+}
+
+/**
+ * Validate a CMS field meant to be used as a `mailto:` link address
+ * (e.g. siteSettings.contactEmail). Only accepts a single, plain email
+ * address — anything else (extra mailto: query params like "?bcc=...",
+ * control characters, multiple addresses) falls back, since those can
+ * inject hidden headers like a BCC recipient into the composed message.
+ */
+export function pickSafeEmail(value: unknown, fallback: string): string {
+  if (!isNonEmptyString(value)) {
+    return fallback;
+  }
+
+  const trimmed = value.trim();
+
+  return emailSchema.safeParse(trimmed).success ? trimmed : fallback;
 }
 
 /**
@@ -228,4 +294,13 @@ export function indexHomeSections(
   sections: CmsSection[] | undefined
 ): Map<string, CmsSection> {
   return indexSectionsByPage(sections, 'Home');
+}
+
+/**
+ * Index About page CMS sections.
+ */
+export function indexAboutSections(
+  sections: CmsSection[] | undefined
+): Map<string, CmsSection> {
+  return indexSectionsByPage(sections, 'About');
 }

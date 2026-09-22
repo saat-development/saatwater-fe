@@ -80,6 +80,7 @@ export interface FaqContentJson {
  * CTA section contentJson.
  */
 export interface CtaContentJson {
+  titleHighlight?: string;
   secondaryButtonText?: string;
   secondaryButtonUrl?: string;
 }
@@ -130,6 +131,31 @@ export interface PartnersContentJson {
     name: string;
     description: string;
   }[];
+}
+
+/**
+ * About Mission & Vision section contentJson.
+ */
+export interface AboutMissionVisionContentJson {
+  mission?: string;
+  vision?: string;
+}
+
+/**
+ * About Gallery section contentJson.
+ */
+export interface AboutGalleryContentJson {
+  images?: string[];
+}
+
+/**
+ * Public site settings social links.
+ */
+export interface SiteSocialLinks {
+  facebook?: string | null;
+  telegram?: string | null;
+  tiktok?: string | null;
+  youtube?: string | null;
 }
 
 /**

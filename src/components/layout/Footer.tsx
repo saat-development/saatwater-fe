@@ -1,14 +1,49 @@
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Music2, Phone, Send } from 'lucide-react';
 
 import logo from '../../assets/images/saatLogo.png';
 import { useLanguage } from '../../contexts/LanguageContext';
+import { useSiteSettings } from '../../hooks/useSiteSettings';
+import { resolveMediaUrl } from '../../api/publicAxios';
+import {
+  pickSafeEmail,
+  pickSafeExternalUrl,
+  pickString,
+} from '../../lib/content';
+import type { SiteSocialLinks } from '../../types/content';
 
+// The site-settings backend (saat-content-be SiteSetting entity) has no
+// map-URL/coordinates field, only addressText — so this stays a static
+// link, deliberately not derived from the CMS-configured address, until a
+// map field is added on the backend.
 const mapUrl = 'https://maps.app.goo.gl/oRcVb6fupGe1Gcd67';
+const defaultFacebookUrl = 'https://www.facebook.com/saatsdg';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
   const { t } = useLanguage();
+
+  const { data: siteSettings } = useSiteSettings();
+
+  const logoUrl = resolveMediaUrl(siteSettings?.logoMedia?.url) ?? logo;
+  const brandName = siteSettings?.brandName || 'SAAT Water';
+
+  const description = pickString(
+    siteSettings?.footerText,
+    t.footer.description
+  );
+  const address = pickString(siteSettings?.addressText, t.footer.address);
+  const phone = pickString(siteSettings?.contactPhone, '+855 12 345 678');
+  const email = pickSafeEmail(siteSettings?.contactEmail, 'info@saatwater.com');
+
+  const socialLinks = (siteSettings?.socialLinks || {}) as SiteSocialLinks;
+
+  const facebookUrl =
+    pickSafeExternalUrl(socialLinks.facebook) ||
+    (siteSettings ? '' : defaultFacebookUrl);
+  const telegramUrl = pickSafeExternalUrl(socialLinks.telegram);
+  const tiktokUrl = pickSafeExternalUrl(socialLinks.tiktok);
+  const youtubeUrl = pickSafeExternalUrl(socialLinks.youtube);
 
   return (
     <footer className="w-full bg-[#EAF7F4] text-[#183331]">
@@ -17,14 +52,14 @@ export default function Footer() {
           <div className="space-y-4 md:col-span-2 lg:col-span-1">
             <Link to="/" className="inline-flex items-center">
               <img
-                src={logo}
-                alt="SAAT Water"
+                src={logoUrl}
+                alt={brandName}
                 className="h-14 w-auto border-[#33A897] sm:h-16"
               />
             </Link>
 
             <p className="max-w-sm text-sm leading-relaxed text-[#607572]">
-              {t.footer.description}
+              {description}
             </p>
 
             <div className="flex items-center gap-4 pt-2">
@@ -52,27 +87,82 @@ export default function Footer() {
                 </svg>
               </a>
 
-              <a
-                href="https://www.facebook.com/saatsdg"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Facebook"
-                className="text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
-              >
-                <svg
-                  xmlns="http://www.w3.org/2000/svg"
-                  width="22"
-                  height="22"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
+              {facebookUrl && (
+                <a
+                  href={facebookUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Facebook"
+                  className="text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
                 >
-                  <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
-                </svg>
-              </a>
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
+                  </svg>
+                </a>
+              )}
+
+              {telegramUrl && (
+                <a
+                  href={telegramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Telegram"
+                  className="text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
+                >
+                  <Send size={22} strokeWidth={2} />
+                </a>
+              )}
+
+              {tiktokUrl && (
+                <a
+                  href={tiktokUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="TikTok"
+                  className="text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
+                >
+                  <Music2 size={22} strokeWidth={2} />
+                </a>
+              )}
+
+              {youtubeUrl && (
+                <a
+                  href={youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="YouTube"
+                  className="text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    width="22"
+                    height="22"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                  >
+                    <rect x="2" y="5" width="20" height="14" rx="4" />
+                    <path
+                      d="m10 9 5 3-5 3z"
+                      fill="currentColor"
+                      stroke="none"
+                    />
+                  </svg>
+                </a>
+              )}
 
               <a
                 href="https://www.linkedin.com/company/saatcenter/?originalSubdomain=kh"
@@ -207,29 +297,29 @@ export default function Footer() {
                     className="mt-0.5 shrink-0 text-[#33A897]"
                   />
 
-                  <span>{t.footer.address}</span>
+                  <span>{address}</span>
                 </a>
               </li>
 
               <li>
                 <a
-                  href="tel:+85512345678"
+                  href={`tel:${phone.replace(/[^\d+]/g, '')}`}
                   className="flex items-center gap-3 text-sm text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
                 >
                   <Phone size={18} className="shrink-0 text-[#33A897]" />
 
-                  <span>+855 12 345 678</span>
+                  <span>{phone}</span>
                 </a>
               </li>
 
               <li>
                 <a
-                  href="mailto:info@saatwater.com"
+                  href={`mailto:${encodeURIComponent(email)}`}
                   className="flex items-center gap-3 text-sm text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
                 >
                   <Mail size={18} className="shrink-0 text-[#33A897]" />
 
-                  <span className="break-all">info@saatwater.com</span>
+                  <span className="break-all">{email}</span>
                 </a>
               </li>
             </ul>

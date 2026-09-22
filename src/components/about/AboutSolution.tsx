@@ -1,42 +1,72 @@
 import { BriefcaseBusiness, Cpu, Handshake } from 'lucide-react';
 
 import { useLanguage } from '../../contexts/LanguageContext';
+import { usePublicContent } from '../../hooks/usePublicContent';
+import {
+  indexAboutSections,
+  pickCardItems,
+  pickString,
+  pickTranslationStrict,
+} from '../../lib/content';
+import type { CardsContentJson } from '../../types/content';
+
+// static: ABOUT_SOLUTION cards only have title/description in the admin, no icon field
+const SOLUTION_ICONS = [Cpu, BriefcaseBusiness, Handshake];
 
 export default function AboutSolution() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
-  const solutions = [
+  const { data: sections } = usePublicContent();
+
+  const solutionSection = indexAboutSections(sections).get('ABOUT_SOLUTION');
+
+  const translation = pickTranslationStrict(solutionSection, language);
+
+  const contentJson = (translation?.contentJson || {}) as CardsContentJson;
+
+  const badge = pickString(translation?.subtitle, t.aboutSolution.badge);
+  const title = pickString(translation?.title, t.aboutSolution.title);
+  const description = pickString(
+    translation?.description,
+    t.aboutSolution.description
+  );
+
+  const staticSolutions = [
     {
-      icon: Cpu,
       title: t.aboutSolution.smartTechnology.title,
       description: t.aboutSolution.smartTechnology.description,
     },
     {
-      icon: BriefcaseBusiness,
       title: t.aboutSolution.businessOpportunities.title,
       description: t.aboutSolution.businessOpportunities.description,
     },
     {
-      icon: Handshake,
       title: t.aboutSolution.partnerships.title,
       description: t.aboutSolution.partnerships.description,
     },
   ];
+
+  const solutions = pickCardItems(contentJson.items, staticSolutions).map(
+    (solution, index) => ({
+      ...solution,
+      icon: SOLUTION_ICONS[index % SOLUTION_ICONS.length],
+    })
+  );
 
   return (
     <section id="our-solutions" className="bg-white py-16 md:py-20 lg:py-24">
       <div className="mx-auto max-w-7xl px-5 md:px-8 lg:px-10">
         <div className="max-w-3xl">
           <span className="inline-flex rounded-full bg-[#DDF3EF] px-4 py-2 text-sm font-semibold text-[#247D72]">
-            {t.aboutSolution.badge}
+            {badge}
           </span>
 
           <h2 className="mt-5 text-3xl font-bold leading-tight text-[#183331] md:text-4xl lg:text-5xl">
-            {t.aboutSolution.title}
+            {title}
           </h2>
 
           <p className="mt-4 text-base leading-7 text-[#607572] md:text-lg md:leading-8">
-            {t.aboutSolution.description}
+            {description}
           </p>
         </div>
 
