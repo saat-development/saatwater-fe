@@ -50,7 +50,7 @@ export default function Footer() {
       <div className="mx-auto max-w-screen-2xl px-5 py-10 sm:px-6 sm:py-12 lg:px-8 lg:py-16">
         <div className="grid grid-cols-1 gap-10 md:grid-cols-2 md:gap-x-10 md:gap-y-12 lg:grid-cols-4 lg:gap-12">
           <div className="space-y-4 md:col-span-2 lg:col-span-1">
-            <Link to="/" className="inline-flex items-center">
+            <Link to="/home" className="inline-flex items-center">
               <img
                 src={logoUrl}
                 alt={brandName}
@@ -198,7 +198,7 @@ export default function Footer() {
             <ul className="space-y-3">
               <li>
                 <Link
-                  to="/"
+                  to="/home"
                   className="text-sm text-[#607572] transition-colors duration-200 hover:text-[#247D72]"
                 >
                   {t.common.home}

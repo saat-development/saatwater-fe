@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 
 import { useLanguage } from '../../contexts/LanguageContext';
 import { usePublicContent } from '../../hooks/usePublicContent';
+import { useAnalytics } from '../../hooks/useAnalytics';
 import {
   indexHomeSections,
   pickSafeInternalPath,
@@ -14,6 +15,7 @@ import type { CtaContentJson } from '../../types/content';
 
 export default function CTASection() {
   const { t, language } = useLanguage();
+  const { trackEvent } = useAnalytics();
 
   const { data: sections } = usePublicContent();
 
@@ -154,6 +156,12 @@ export default function CTASection() {
             >
               <Link
                 to={exploreUrl}
+                onClick={() =>
+                  trackEvent('CTA_CLICK', {
+                    section: 'home-cta',
+                    target: exploreUrl,
+                  })
+                }
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#247D72] shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F4FBF9] hover:shadow-lg sm:w-auto"
               >
                 {exploreText}
@@ -163,6 +171,12 @@ export default function CTASection() {
 
               <Link
                 to={contactUrl}
+                onClick={() =>
+                  trackEvent('CTA_CLICK', {
+                    section: 'home-cta',
+                    target: contactUrl,
+                  })
+                }
                 className="group inline-flex w-full items-center justify-center gap-2 rounded-lg border border-white/25 bg-white/5 px-6 py-3 text-sm font-semibold text-white backdrop-blur-sm transition-all duration-300 hover:-translate-y-0.5 hover:bg-white/10 sm:w-auto"
               >
                 <Phone className="h-4 w-4" />

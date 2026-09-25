@@ -3,6 +3,7 @@ import type { LucideIcon } from 'lucide-react';
 
 import { useLanguage } from '../../contexts/LanguageContext';
 import { usePublicContent } from '../../hooks/usePublicContent';
+import { useAnalytics } from '../../hooks/useAnalytics';
 import {
   indexContactSections,
   pickContactInfoItems,
@@ -37,6 +38,7 @@ type ContactInfoCmsItem = {
 
 export default function ContactInfo() {
   const { t, language } = useLanguage();
+  const { trackEvent } = useAnalytics();
 
   const { data: sections } = usePublicContent();
 
@@ -75,7 +77,7 @@ export default function ContactInfo() {
       title: t.contactInfo.visitUs.title,
       value: 'SAAT R&D Center',
       description: t.contactInfo.visitUs.description,
-      href: 'https://maps.app.goo.gl/UL4Vxe37FvoB512N9',
+      href: 'https://maps.app.goo.gl/kEy1XUNZAs5KPt8JA',
       action: t.contactInfo.visitUs.action,
     },
   ];
@@ -115,6 +117,9 @@ export default function ContactInfo() {
                 href={href}
                 target={isExternal ? '_blank' : undefined}
                 rel={isExternal ? 'noopener noreferrer' : undefined}
+                onClick={() =>
+                  trackEvent('CONTACT_CLICK', { method: item.title, href })
+                }
                 className="group rounded-2xl border border-[#D9E8E5] bg-white p-5 transition duration-200 hover:-translate-y-1 hover:border-[#33A897] hover:shadow-md hover:shadow-[#247D72]/10 md:p-6"
               >
                 <div className="flex items-center gap-3">

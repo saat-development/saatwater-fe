@@ -5,6 +5,7 @@ import { APIProvider } from '@vis.gl/react-google-maps';
 import AppRoutes from './routes/AppRoutes';
 import { useLanguage } from './contexts/LanguageContext';
 import { useSiteSettings } from './hooks/useSiteSettings';
+import { useAnalytics } from './hooks/useAnalytics';
 import { resolveMediaUrl } from './api/publicAxios';
 
 const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
@@ -44,6 +45,12 @@ function ScrollHandler() {
   return null;
 }
 
+function AnalyticsTracker() {
+  useAnalytics({ trackPageView: true });
+
+  return null;
+}
+
 function App() {
   const { language } = useLanguage();
   const { data: siteSettings } = useSiteSettings();
@@ -72,6 +79,7 @@ function App() {
       <APIProvider apiKey={GOOGLE_MAPS_API_KEY}>
         <BrowserRouter>
           <ScrollHandler />
+          <AnalyticsTracker />
           <AppRoutes />
         </BrowserRouter>
       </APIProvider>

@@ -5,6 +5,7 @@ import { ChevronDown, Globe, Menu, Search } from 'lucide-react';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useCatalog } from '../../hooks/useCatalog';
 import { useSiteSettings } from '../../hooks/useSiteSettings';
+import { useAnalytics } from '../../hooks/useAnalytics';
 import { resolveMediaUrl } from '../../api/publicAxios';
 import { formatPrice } from '../../utils/formatPrice';
 import { getProductPricing } from '../../utils/getNumericPrice';
@@ -19,6 +20,7 @@ export default function Header() {
   const { language, setLanguage, t } = useLanguage();
   const { data: catalog } = useCatalog();
   const { data: siteSettings } = useSiteSettings();
+  const { trackEvent } = useAnalytics();
 
   const logoUrl = resolveMediaUrl(siteSettings?.logoMedia?.url) ?? logo;
   const brandName = siteSettings?.brandName || 'SAAT Water';
@@ -31,6 +33,7 @@ export default function Header() {
   const handleLanguageChange = (lang: 'EN' | 'KM') => {
     setLanguage(lang);
     setOpenLanguage(false);
+    trackEvent('LANGUAGE_SWITCH', { language: lang }, lang);
   };
 
   const handleMenuOpen = () => {
@@ -205,7 +208,7 @@ export default function Header() {
           </button>
 
           <Link
-            to="/"
+            to="/home"
             onClick={() => {
               setIsSidebarOpen(false);
               resetSearch();
@@ -231,7 +234,7 @@ export default function Header() {
           </Link>
 
           <Link
-            to="/"
+            to="/home"
             onClick={resetSearch}
             className="
               hidden

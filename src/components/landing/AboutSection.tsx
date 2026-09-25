@@ -6,6 +6,7 @@ import aboutImage from '../../assets/images/about-water.png';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useMediaUrl } from '../../hooks/useMediaUrl';
 import { usePublicContent } from '../../hooks/usePublicContent';
+import { useAnalytics } from '../../hooks/useAnalytics';
 import {
   indexHomeSections,
   pickSafeInternalPath,
@@ -17,6 +18,7 @@ import type { AboutContentJson } from '../../types/content';
 
 export default function AboutSection() {
   const { t, language } = useLanguage();
+  const { trackEvent } = useAnalytics();
 
   const { data: sections } = usePublicContent();
 
@@ -143,6 +145,12 @@ export default function AboutSection() {
 
             <Link
               to={learnMoreUrl}
+              onClick={() =>
+                trackEvent('CTA_CLICK', {
+                  section: 'home-about',
+                  target: learnMoreUrl,
+                })
+              }
               className="group mt-7 inline-flex items-center gap-2 text-sm font-semibold text-[#247D72] transition-colors hover:text-[#33A897] sm:mt-8"
             >
               {learnMoreText}

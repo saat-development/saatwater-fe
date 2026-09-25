@@ -4,6 +4,7 @@ import { Link } from 'react-router-dom';
 
 import { useLanguage } from '../../contexts/LanguageContext';
 import { usePublicContent } from '../../hooks/usePublicContent';
+import { useAnalytics } from '../../hooks/useAnalytics';
 import {
   indexHomeSections,
   pickCardItems,
@@ -17,6 +18,7 @@ const icons = [Droplets, Sparkles, CheckCircle2];
 
 export default function SimpleProcess() {
   const { t, language } = useLanguage();
+  const { trackEvent } = useAnalytics();
 
   const { data: sections } = usePublicContent();
 
@@ -128,6 +130,12 @@ export default function SimpleProcess() {
         >
           <Link
             to={discoverUrl}
+            onClick={() =>
+              trackEvent('CTA_CLICK', {
+                section: 'home-how-it-works',
+                target: discoverUrl,
+              })
+            }
             className="group inline-flex items-center gap-2 text-sm font-semibold text-[#247D72] transition-colors hover:text-[#33A897]"
           >
             {discoverText}

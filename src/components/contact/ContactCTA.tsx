@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 
 import { useLanguage } from '../../contexts/LanguageContext';
 import { usePublicContent } from '../../hooks/usePublicContent';
+import { useAnalytics } from '../../hooks/useAnalytics';
 import {
   indexContactSections,
   pickSafeInternalPath,
@@ -12,6 +13,7 @@ import type { CtaContentJson } from '../../types/content';
 
 export default function ContactCTA() {
   const { t, language } = useLanguage();
+  const { trackEvent } = useAnalytics();
 
   const { data: sections } = usePublicContent();
 
@@ -54,6 +56,12 @@ export default function ContactCTA() {
         <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
           <Link
             to={buttonUrl}
+            onClick={() =>
+              trackEvent('CTA_CLICK', {
+                section: 'contact-cta',
+                target: buttonUrl,
+              })
+            }
             className="rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#247D72] transition hover:bg-[#F4FBF9]"
           >
             {buttonText}
@@ -62,6 +70,12 @@ export default function ContactCTA() {
           {secondaryText && secondaryUrl && (
             <Link
               to={secondaryUrl}
+              onClick={() =>
+                trackEvent('CTA_CLICK', {
+                  section: 'contact-cta',
+                  target: secondaryUrl,
+                })
+              }
               className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/40 px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white"
             >
               {secondaryText}

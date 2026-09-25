@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 
 import { useLanguage } from '../../contexts/LanguageContext';
 import { usePublicContent } from '../../hooks/usePublicContent';
+import { useAnalytics } from '../../hooks/useAnalytics';
 import {
   indexAboutSections,
   pickSafeInternalPath,
@@ -12,6 +13,7 @@ import type { CtaContentJson } from '../../types/content';
 
 export default function AboutCTA() {
   const { t, language } = useLanguage();
+  const { trackEvent } = useAnalytics();
 
   const { data: sections } = usePublicContent();
 
@@ -63,6 +65,12 @@ export default function AboutCTA() {
         <div className="mt-6 flex flex-col justify-center gap-3 md:mt-7 md:flex-row lg:mt-8">
           <Link
             to={primaryUrl}
+            onClick={() =>
+              trackEvent('CTA_CLICK', {
+                section: 'about-cta',
+                target: primaryUrl,
+              })
+            }
             className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-6 py-3 text-sm font-semibold text-[#247D72] transition-colors duration-200 hover:bg-[#F4FBF9] focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-[#247D72]"
           >
             {primaryText}
@@ -70,6 +78,12 @@ export default function AboutCTA() {
 
           <Link
             to={secondaryUrl}
+            onClick={() =>
+              trackEvent('CTA_CLICK', {
+                section: 'about-cta',
+                target: secondaryUrl,
+              })
+            }
             className="inline-flex items-center justify-center gap-2 rounded-lg border border-white/40 px-6 py-3 text-sm font-semibold text-white transition-colors duration-200 hover:bg-white/10 focus:outline-none focus:ring-2 focus:ring-white"
           >
             {secondaryText}

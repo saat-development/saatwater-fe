@@ -10,6 +10,7 @@ import householdFilter from '../../assets/images/hero-filter.png';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { usePublicContent } from '../../hooks/usePublicContent';
 import { useMediaUrl } from '../../hooks/useMediaUrl';
+import { useAnalytics } from '../../hooks/useAnalytics';
 import {
   indexHomeSections,
   pickSafeInternalPath,
@@ -21,6 +22,7 @@ import type { HeroContentJson } from '../../types/content';
 
 export default function HeroSection() {
   const { t, language } = useLanguage();
+  const { trackEvent } = useAnalytics();
 
   const { data: sections } = usePublicContent();
 
@@ -185,6 +187,12 @@ export default function HeroSection() {
             >
               <Link
                 to={primaryButtonUrl}
+                onClick={() =>
+                  trackEvent('CTA_CLICK', {
+                    section: 'home-hero',
+                    target: primaryButtonUrl,
+                  })
+                }
                 className="group inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#33A897] px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-[#33A897]/20 transition duration-300 hover:bg-[#247D72]"
               >
                 {primaryButtonText}
@@ -194,6 +202,12 @@ export default function HeroSection() {
 
               <Link
                 to={secondaryButtonUrl}
+                onClick={() =>
+                  trackEvent('CTA_CLICK', {
+                    section: 'home-hero',
+                    target: secondaryButtonUrl,
+                  })
+                }
                 className="inline-flex min-h-12 items-center justify-center rounded-xl border border-[#33A897] bg-white px-6 py-3 text-sm font-semibold text-[#247D72] transition duration-300 hover:bg-[#F4FBF9]"
               >
                 {secondaryButtonText}

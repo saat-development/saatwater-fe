@@ -3,6 +3,7 @@ import type { LucideIcon } from 'lucide-react';
 
 import { useLanguage } from '../../contexts/LanguageContext';
 import { usePublicContent } from '../../hooks/usePublicContent';
+import { useAnalytics } from '../../hooks/useAnalytics';
 import {
   indexContactSections,
   pickOfficeDetails,
@@ -39,6 +40,7 @@ const fallbackDirectionsUrl = 'https://maps.app.goo.gl/kEy1XUNZAs5KPt8JA';
 
 export default function ContactLocation() {
   const { t, language } = useLanguage();
+  const { trackEvent } = useAnalytics();
 
   const { data: sections } = usePublicContent();
 
@@ -184,6 +186,12 @@ export default function ContactLocation() {
               href={directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() =>
+                trackEvent('CONTACT_CLICK', {
+                  method: 'get_directions',
+                  href: directionsUrl,
+                })
+              }
               className="mt-8 inline-flex w-full items-center justify-center rounded-lg bg-[#33A897] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#247D72] focus:outline-none focus:ring-2 focus:ring-[#33A897]/40 focus:ring-offset-2"
             >
               {getDirections}

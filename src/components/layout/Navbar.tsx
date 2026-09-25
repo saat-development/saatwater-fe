@@ -14,7 +14,7 @@ export default function Navbar({ isMobile = false, onItemClick }: NavbarProps) {
   const navItems = [
     {
       label: t.common.home,
-      path: '/',
+      path: '/home',
     },
     {
       label: t.common.products,
@@ -33,8 +33,8 @@ export default function Navbar({ isMobile = false, onItemClick }: NavbarProps) {
   const getActivePath = () => {
     const pathname = location.pathname;
 
-    if (pathname === '/') {
-      return '/';
+    if (pathname === '/' || pathname === '/home') {
+      return '/home';
     }
 
     if (pathname.startsWith('/products')) {

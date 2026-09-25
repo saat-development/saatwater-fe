@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 
 import { useLanguage } from '../../contexts/LanguageContext';
 import { usePublicContent } from '../../hooks/usePublicContent';
+import { useAnalytics } from '../../hooks/useAnalytics';
 import {
   indexHomeSections,
   pickFaqItems,
@@ -16,6 +17,7 @@ import type { FaqContentJson } from '../../types/content';
 
 export default function FAQSection() {
   const { t, language } = useLanguage();
+  const { trackEvent } = useAnalytics();
 
   const { data: sections } = usePublicContent();
 
@@ -153,6 +155,12 @@ export default function FAQSection() {
 
           <Link
             to="/contact"
+            onClick={() =>
+              trackEvent('CTA_CLICK', {
+                section: 'home-faq',
+                target: '/contact',
+              })
+            }
             className="text-sm font-semibold text-[#247D72] transition hover:text-[#33A897]"
           >
             {t.home.faqSection.talkToTeam}

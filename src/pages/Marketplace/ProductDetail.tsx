@@ -1,8 +1,10 @@
+import { useEffect, useRef } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useCatalog } from '../../hooks/useCatalog';
 import { useProductDetail } from '../../hooks/useProductDetail';
+import { useAnalytics } from '../../hooks/useAnalytics';
 import { getProductContentKeyForProduct } from '../../utils/productContent';
 
 import ProductDetailHero from '../../components/product-detail/ProductDetailHero';
@@ -16,6 +18,7 @@ import ProductDetailCTA from '../../components/product-detail/ProductDetailCTA';
 export default function ProductDetail() {
   const { id } = useParams<{ id: string }>();
   const { t } = useLanguage();
+  const { trackEvent } = useAnalytics();
 
   const {
     data: product,
@@ -24,6 +27,17 @@ export default function ProductDetail() {
   } = useProductDetail(id);
 
   const { data: catalog, isLoading: isCatalogLoading } = useCatalog();
+
+  const lastTrackedProductId = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (!product || lastTrackedProductId.current === product.id) {
+      return;
+    }
+
+    lastTrackedProductId.current = product.id;
+    trackEvent('PRODUCT_VIEW', { productId: product.id, name: product.name });
+  }, [product, trackEvent]);
 
   if (isProductLoading) {
     return (

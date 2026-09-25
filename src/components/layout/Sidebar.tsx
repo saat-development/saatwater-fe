@@ -7,6 +7,7 @@ import logo from '../../assets/images/saatLogo.png';
 
 import { useLanguage } from '../../contexts/LanguageContext';
 import { useSiteSettings } from '../../hooks/useSiteSettings';
+import { useAnalytics } from '../../hooks/useAnalytics';
 import { resolveMediaUrl } from '../../api/publicAxios';
 
 interface SidebarProps {
@@ -17,6 +18,7 @@ interface SidebarProps {
 export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const { language, setLanguage, t } = useLanguage();
   const { data: siteSettings } = useSiteSettings();
+  const { trackEvent } = useAnalytics();
 
   const logoUrl = resolveMediaUrl(siteSettings?.logoMedia?.url) ?? logo;
   const brandName = siteSettings?.brandName || 'SAAT Water';
@@ -31,6 +33,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
   const handleLanguageChange = (lang: 'EN' | 'KM') => {
     setLanguage(lang);
     setIsLanguageOpen(false);
+    trackEvent('LANGUAGE_SWITCH', { language: lang }, lang);
   };
 
   if (!isOpen) {
@@ -69,7 +72,7 @@ export default function Sidebar({ isOpen, onClose }: SidebarProps) {
           "
         >
           <Link
-            to="/"
+            to="/home"
             onClick={handleClose}
             className="
               flex min-w-0 shrink
