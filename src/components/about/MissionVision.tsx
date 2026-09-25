@@ -15,7 +15,7 @@ export default function MissionVision() {
   const { data: sections } = usePublicContent();
 
   const missionVisionSection = indexAboutSections(sections).get(
-    'ABOUT_MISSION_VISION'
+    'about-mission-vision'
   );
 
   const translation = pickTranslationStrict(missionVisionSection, language);
@@ -23,9 +23,25 @@ export default function MissionVision() {
   const contentJson = (translation?.contentJson ||
     {}) as AboutMissionVisionContentJson;
 
+  const visionLabel = pickString(
+    contentJson.visionLabel,
+    t.missionVision.vision.label
+  );
+  const visionTitle = pickString(
+    contentJson.visionTitle,
+    t.missionVision.vision.title
+  );
   const visionDescription = pickString(
     contentJson.vision,
     t.missionVision.vision.description
+  );
+  const missionLabel = pickString(
+    contentJson.missionLabel,
+    t.missionVision.mission.label
+  );
+  const missionTitle = pickString(
+    contentJson.missionTitle,
+    t.missionVision.mission.title
   );
   const missionDescription = pickString(
     contentJson.mission,
@@ -41,13 +57,12 @@ export default function MissionVision() {
               <Eye className="h-6 w-6" />
             </div>
 
-            {/* static: MissionVisionEditor only has mission/vision text fields, no label/title */}
             <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-[#DDF3EF]">
-              {t.missionVision.vision.label}
+              {visionLabel}
             </p>
 
             <h2 className="mt-3 text-2xl font-bold leading-tight md:text-3xl">
-              {t.missionVision.vision.title}
+              {visionTitle}
             </h2>
 
             <p className="mt-5 text-base leading-7 text-white/80 md:text-lg md:leading-8">
@@ -60,13 +75,12 @@ export default function MissionVision() {
               <Target className="h-6 w-6" />
             </div>
 
-            {/* static: same reason as Vision's label/title above */}
             <p className="mt-6 text-sm font-semibold uppercase tracking-wider text-[#247D72]">
-              {t.missionVision.mission.label}
+              {missionLabel}
             </p>
 
             <h2 className="mt-3 text-2xl font-bold leading-tight text-[#183331] md:text-3xl">
-              {t.missionVision.mission.title}
+              {missionTitle}
             </h2>
 
             <p className="mt-5 text-base leading-7 text-[#607572] md:text-lg md:leading-8">

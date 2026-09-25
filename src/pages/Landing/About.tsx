@@ -18,7 +18,7 @@ export default function About() {
       <CoreValues />
       <AboutSolution />
       <AboutGallery />
-      <PartnersSection />
+      <PartnersSection aboutSectionKey="about-partner" />
       <AboutCTA />
     </>
   );

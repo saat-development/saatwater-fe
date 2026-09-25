@@ -7,6 +7,7 @@ import { usePublicContent } from '../../hooks/usePublicContent';
 import {
   indexHomeSections,
   pickCardItems,
+  pickSafeInternalPath,
   pickString,
   pickTranslationStrict,
 } from '../../lib/content';
@@ -19,7 +20,7 @@ export default function SimpleProcess() {
 
   const { data: sections } = usePublicContent();
 
-  const processSection = indexHomeSections(sections).get('HOW_IT_WORKS');
+  const processSection = indexHomeSections(sections).get('home-how-it-works');
 
   const translation = pickTranslationStrict(processSection, language);
 
@@ -33,7 +34,7 @@ export default function SimpleProcess() {
   const description = pickString(translation?.description, s.description);
 
   const discoverText = pickString(translation?.buttonText, s.discover);
-  const discoverUrl = pickString(
+  const discoverUrl = pickSafeInternalPath(
     translation?.buttonUrl,
     '/about#our-solutions'
   );

@@ -15,18 +15,15 @@ import {
 } from '../../lib/content';
 import type { CardsContentJson } from '../../types/content';
 
-// static: ABOUT_CORE_VALUE cards only have title/description in the admin, no icon field
+// static: ABOUT_CORE_VALUE cards have no icon field in the admin
 const VALUE_ICONS = [Lightbulb, Accessibility, TrendingUp, ShieldCheck];
-// SAAT is a fixed brand acronym, not translated text — every card's badge
-// letter stays S/A/A/T by position regardless of language or CMS content.
-const VALUE_LETTERS = ['S', 'A', 'A', 'T'];
 
 export default function CoreValues() {
   const { t, language } = useLanguage();
 
   const { data: sections } = usePublicContent();
 
-  const coreValueSection = indexAboutSections(sections).get('ABOUT_CORE_VALUE');
+  const coreValueSection = indexAboutSections(sections).get('about-core-value');
 
   const translation = pickTranslationStrict(coreValueSection, language);
 
@@ -43,25 +40,32 @@ export default function CoreValues() {
     {
       title: t.coreValues.smartInnovation.title,
       description: t.coreValues.smartInnovation.description,
+      letter: t.coreValues.smartInnovation.letter,
     },
     {
       title: t.coreValues.accessibility.title,
       description: t.coreValues.accessibility.description,
+      letter: t.coreValues.accessibility.letter,
     },
     {
       title: t.coreValues.advancementEmpowerment.title,
       description: t.coreValues.advancementEmpowerment.description,
+      letter: t.coreValues.advancementEmpowerment.letter,
     },
     {
       title: t.coreValues.trustTransparencySustainability.title,
       description: t.coreValues.trustTransparencySustainability.description,
+      letter: t.coreValues.trustTransparencySustainability.letter,
     },
   ];
 
   const values = pickCardItems(contentJson.items, staticValues).map(
     (value, index) => ({
       ...value,
-      letter: VALUE_LETTERS[index % VALUE_LETTERS.length],
+      letter: pickString(
+        value.letter,
+        staticValues[index % staticValues.length].letter
+      ),
       icon: VALUE_ICONS[index % VALUE_ICONS.length],
     })
   );

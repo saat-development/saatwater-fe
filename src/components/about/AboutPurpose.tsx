@@ -13,7 +13,7 @@ export default function AboutPurpose() {
 
   const { data: sections } = usePublicContent();
 
-  const purposeSection = indexAboutSections(sections).get('ABOUT_PURPOSE');
+  const purposeSection = indexAboutSections(sections).get('about-purpose');
 
   const translation = pickTranslationStrict(purposeSection, language);
 
@@ -35,7 +35,7 @@ export default function AboutPurpose() {
           {title}
         </h2>
 
-        <p className="mx-auto mt-6 max-w-3xl text-lg font-medium leading-8 text-[#607572] md:text-xl">
+        <p className="mx-auto mt-4 max-w-3xl text-sm leading-7 text-[#607572] md:text-base md:leading-8">
           {description}
         </p>
 

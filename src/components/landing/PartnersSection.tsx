@@ -9,6 +9,7 @@ import { resolveMediaUrl } from '../../api/publicAxios';
 import { useLanguage } from '../../contexts/LanguageContext';
 import { usePublicContent } from '../../hooks/usePublicContent';
 import {
+  indexAboutSections,
   indexHomeSections,
   pickPartnerItems,
   pickString,
@@ -19,12 +20,32 @@ import type { PartnersContentJson } from '../../types/content';
 const supportedByLogos = [logo1, logo2];
 const strategicPartnerLogos = [strategic1, strategic2];
 
-export default function PartnersSection() {
+export default function PartnersSection({
+  /**
+   * When set, tries this About-page section (e.g. 'about-partner') first,
+   * so a page-specific CMS row can override Home's shared partners content.
+   * Falls back to 'home-partners' when that section hasn't been published,
+   * so every page shows the same content/UI until an editor opts in.
+   */
+  aboutSectionKey,
+}: {
+  aboutSectionKey?: string;
+} = {}) {
   const { t, language } = useLanguage();
 
   const { data: sections } = usePublicContent();
 
-  const partnersSection = indexHomeSections(sections).get('PARTNERS_LOGOS');
+  const overrideSection = aboutSectionKey
+    ? indexAboutSections(sections).get(aboutSectionKey)
+    : undefined;
+
+  const overrideHasActiveLanguage = overrideSection?.translations?.some(
+    (translation) => translation && translation.language === language
+  );
+
+  const partnersSection = overrideHasActiveLanguage
+    ? overrideSection
+    : indexHomeSections(sections).get('home-partners');
 
   const translation = pickTranslationStrict(partnersSection, language);
 
@@ -34,7 +55,10 @@ export default function PartnersSection() {
 
   const badge = pickString(translation?.subtitle, s.badge);
   const title = pickString(translation?.title, s.title);
-  const title2 = pickString(contentJson.titleHighlight, s.title2);
+  const title2 = pickString(
+    contentJson.title2 ?? contentJson.titleHighlight,
+    s.title2
+  );
   const description = pickString(translation?.description, s.description);
 
   const supportedByLabel = pickString(

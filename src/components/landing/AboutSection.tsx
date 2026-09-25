@@ -8,6 +8,7 @@ import { useMediaUrl } from '../../hooks/useMediaUrl';
 import { usePublicContent } from '../../hooks/usePublicContent';
 import {
   indexHomeSections,
+  pickSafeInternalPath,
   pickString,
   pickStringArray,
   pickTranslationStrict,
@@ -19,7 +20,7 @@ export default function AboutSection() {
 
   const { data: sections } = usePublicContent();
 
-  const aboutSection = indexHomeSections(sections).get('HOME_ABOUT_PREVIEW');
+  const aboutSection = indexHomeSections(sections).get('home-about');
 
   const translation = pickTranslationStrict(aboutSection, language);
 
@@ -43,7 +44,7 @@ export default function AboutSection() {
     translation?.buttonText,
     t.home.aboutSection.learnMore
   );
-  const learnMoreUrl = pickString(translation?.buttonUrl, '/about');
+  const learnMoreUrl = pickSafeInternalPath(translation?.buttonUrl, '/about');
 
   const staticHighlights = [
     t.home.aboutSection.highlight1,
@@ -52,7 +53,7 @@ export default function AboutSection() {
   ];
 
   const highlights = pickStringArray(
-    contentJson.checklistItems,
+    contentJson.highlights ?? contentJson.checklistItems,
     staticHighlights
   );
 

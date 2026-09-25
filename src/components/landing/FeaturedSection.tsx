@@ -30,7 +30,9 @@ export default function FeaturedSection() {
 
   const { data: sections } = usePublicContent();
 
-  const featuredSection = indexHomeSections(sections).get('FEATURED_PRODUCTS');
+  const featuredSection = indexHomeSections(sections).get(
+    'home-featured-products'
+  );
 
   const translation = pickTranslationStrict(featuredSection, language);
 

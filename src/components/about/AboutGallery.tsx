@@ -8,8 +8,8 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { usePublicContent } from '../../hooks/usePublicContent';
 import {
   indexAboutSections,
+  pickGalleryImages,
   pickString,
-  pickStringArray,
   pickTranslationStrict,
 } from '../../lib/content';
 import { resolveMediaUrl } from '../../api/publicAxios';
@@ -20,7 +20,7 @@ export default function AboutGallery() {
 
   const { data: sections } = usePublicContent();
 
-  const gallerySection = indexAboutSections(sections).get('ABOUT_GALLERY');
+  const gallerySection = indexAboutSections(sections).get('about-gallery');
 
   const translation = pickTranslationStrict(gallerySection, language);
 
@@ -36,41 +36,53 @@ export default function AboutGallery() {
 
   const staticSrcs = [waterVending3People, gallery1, gallery2, gallery3];
 
-  const cmsImages = pickStringArray(contentJson.images, []).map(
-    (url) => resolveMediaUrl(url) ?? url
-  );
+  const cmsImages = pickGalleryImages(contentJson.images).map((item) => {
+    if (!item) {
+      return undefined;
+    }
 
-  // static: ABOUT_GALLERY's admin editor stores plain image URLs (not
-  // mediaId references), with no caption/alt/title field per image — so
-  // alt/title/description below always come from translations, only the
-  // src can come from the CMS.
+    return { ...item, image: resolveMediaUrl(item.image) ?? item.image };
+  });
+
   const galleryImages = {
     mainProduct: {
-      src: cmsImages[0] ?? staticSrcs[0],
-      alt: t.aboutGallery.mainProduct.alt,
-      title: t.aboutGallery.mainProduct.title,
-      description: t.aboutGallery.mainProduct.description,
+      src: cmsImages[0]?.image ?? staticSrcs[0],
+      alt: pickString(cmsImages[0]?.alt, t.aboutGallery.mainProduct.alt),
+      title: pickString(cmsImages[0]?.title, t.aboutGallery.mainProduct.title),
+      description: pickString(
+        cmsImages[0]?.description,
+        t.aboutGallery.mainProduct.description
+      ),
     },
 
     team: {
-      src: cmsImages[1] ?? staticSrcs[1],
-      alt: t.aboutGallery.team.alt,
-      title: t.aboutGallery.team.title,
-      description: t.aboutGallery.team.description,
+      src: cmsImages[1]?.image ?? staticSrcs[1],
+      alt: pickString(cmsImages[1]?.alt, t.aboutGallery.team.alt),
+      title: pickString(cmsImages[1]?.title, t.aboutGallery.team.title),
+      description: pickString(
+        cmsImages[1]?.description,
+        t.aboutGallery.team.description
+      ),
     },
 
     research: {
-      src: cmsImages[2] ?? staticSrcs[2],
-      alt: t.aboutGallery.research.alt,
-      title: t.aboutGallery.research.title,
-      description: t.aboutGallery.research.description,
+      src: cmsImages[2]?.image ?? staticSrcs[2],
+      alt: pickString(cmsImages[2]?.alt, t.aboutGallery.research.alt),
+      title: pickString(cmsImages[2]?.title, t.aboutGallery.research.title),
+      description: pickString(
+        cmsImages[2]?.description,
+        t.aboutGallery.research.description
+      ),
     },
 
     productUse: {
-      src: cmsImages[3] ?? staticSrcs[3],
-      alt: t.aboutGallery.productUse.alt,
-      title: t.aboutGallery.productUse.title,
-      description: t.aboutGallery.productUse.description,
+      src: cmsImages[3]?.image ?? staticSrcs[3],
+      alt: pickString(cmsImages[3]?.alt, t.aboutGallery.productUse.alt),
+      title: pickString(cmsImages[3]?.title, t.aboutGallery.productUse.title),
+      description: pickString(
+        cmsImages[3]?.description,
+        t.aboutGallery.productUse.description
+      ),
     },
   };
 
@@ -97,6 +109,13 @@ export default function AboutGallery() {
               <img
                 src={galleryImages.mainProduct.src}
                 alt={galleryImages.mainProduct.alt}
+                onError={(event) => {
+                  const img = event.currentTarget;
+
+                  if (img.src !== staticSrcs[0]) {
+                    img.src = staticSrcs[0];
+                  }
+                }}
                 className="block h-full w-full object-cover brightness-105 transition-transform duration-700 ease-out group-hover:scale-105"
               />
 
@@ -119,6 +138,13 @@ export default function AboutGallery() {
               <img
                 src={galleryImages.team.src}
                 alt={galleryImages.team.alt}
+                onError={(event) => {
+                  const img = event.currentTarget;
+
+                  if (img.src !== staticSrcs[1]) {
+                    img.src = staticSrcs[1];
+                  }
+                }}
                 className="block h-full w-full object-cover object-[center_60%] brightness-105 transition-transform duration-700 ease-out group-hover:scale-105"
               />
 
@@ -141,6 +167,13 @@ export default function AboutGallery() {
               <img
                 src={galleryImages.research.src}
                 alt={galleryImages.research.alt}
+                onError={(event) => {
+                  const img = event.currentTarget;
+
+                  if (img.src !== staticSrcs[2]) {
+                    img.src = staticSrcs[2];
+                  }
+                }}
                 className="block h-full w-full object-cover brightness-105 transition-transform duration-700 ease-out group-hover:scale-105"
               />
 
@@ -163,6 +196,13 @@ export default function AboutGallery() {
               <img
                 src={galleryImages.productUse.src}
                 alt={galleryImages.productUse.alt}
+                onError={(event) => {
+                  const img = event.currentTarget;
+
+                  if (img.src !== staticSrcs[3]) {
+                    img.src = staticSrcs[3];
+                  }
+                }}
                 className="block h-full w-full object-cover brightness-105 transition-transform duration-700 ease-out group-hover:scale-105"
               />
 

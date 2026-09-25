@@ -154,6 +154,57 @@ export function pickStringArray(value: unknown, fallback: string[]): string[] {
   return value.every(isNonEmptyString) ? value : fallback;
 }
 
+export interface GalleryImageItem {
+  image: string;
+  alt: string;
+  title: string;
+  description: string;
+}
+
+/**
+ * Validate gallery images.
+ *
+ * Each entry is either a plain image URL string (the legacy shape) or an
+ * object with per-image alt/title/description, matching the admin's
+ * GalleryEditor / normalizeGalleryImages (saat-content-admin-bo/src/features/cms/water/gallery-images.ts).
+ * Entries without a non-empty `image` become `undefined` in the result
+ * rather than being dropped, so each entry's original index — which
+ * AboutGallery relies on to assign images to fixed visual slots — is
+ * preserved instead of shifting later entries into earlier slots.
+ */
+export function pickGalleryImages(
+  value: unknown
+): (GalleryImageItem | undefined)[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+
+  return value.map((item): GalleryImageItem | undefined => {
+    if (isNonEmptyString(item)) {
+      return { image: item, alt: '', title: '', description: '' };
+    }
+
+    if (typeof item !== 'object' || item === null) {
+      return undefined;
+    }
+
+    const record = item as Record<string, unknown>;
+
+    if (!isNonEmptyString(record.image)) {
+      return undefined;
+    }
+
+    return {
+      image: record.image,
+      alt: isNonEmptyString(record.alt) ? record.alt : '',
+      title: isNonEmptyString(record.title) ? record.title : '',
+      description: isNonEmptyString(record.description)
+        ? record.description
+        : '',
+    };
+  });
+}
+
 /**
  * Validate card items.
  */
@@ -303,4 +354,56 @@ export function indexAboutSections(
   sections: CmsSection[] | undefined
 ): Map<string, CmsSection> {
   return indexSectionsByPage(sections, 'About');
+}
+
+/**
+ * Index Contact page CMS sections.
+ */
+export function indexContactSections(
+  sections: CmsSection[] | undefined
+): Map<string, CmsSection> {
+  return indexSectionsByPage(sections, 'Contact');
+}
+
+const ALLOWED_HREF_PROTOCOLS = new Set(['http:', 'https:', 'tel:', 'mailto:']);
+
+/**
+ * Validate a CMS field meant to be used as an `<a href>` that may be a
+ * `tel:`, `mailto:`, or http(s) link (e.g. a contact-info item's href).
+ * Rejects any other scheme, so a CMS value like `javascript:alert(1)` can
+ * never end up in an href attribute. A `mailto:` value is additionally
+ * restricted to a single plain email address with no query string, so a
+ * CMS value like `mailto:a@b.com?bcc=attacker@evil.com` can't smuggle a
+ * hidden recipient into a visitor's composed message.
+ */
+export function pickSafeContactHref(value: unknown, fallback: string): string {
+  if (!isNonEmptyString(value)) {
+    return fallback;
+  }
+
+  const trimmed = value.trim();
+
+  try {
+    const url = new URL(trimmed);
+
+    if (!ALLOWED_HREF_PROTOCOLS.has(url.protocol)) {
+      return fallback;
+    }
+
+    if (url.protocol === 'mailto:') {
+      if (url.search !== '') {
+        return fallback;
+      }
+
+      const address = decodeURIComponent(url.pathname);
+
+      return emailSchema.safeParse(address).success
+        ? `mailto:${address}`
+        : fallback;
+    }
+
+    return trimmed;
+  } catch {
+    return fallback;
+  }
 }

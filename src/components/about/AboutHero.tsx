@@ -17,7 +17,7 @@ export default function AboutHero() {
 
   const { data: sections } = usePublicContent();
 
-  const heroSection = indexAboutSections(sections).get('ABOUT_HERO');
+  const heroSection = indexAboutSections(sections).get('about-hero');
 
   const translation = pickTranslationStrict(heroSection, language);
 

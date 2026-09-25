@@ -12,6 +12,7 @@ import { usePublicContent } from '../../hooks/usePublicContent';
 import { useMediaUrl } from '../../hooks/useMediaUrl';
 import {
   indexHomeSections,
+  pickSafeInternalPath,
   pickString,
   pickTranslationStrict,
 } from '../../lib/content';
@@ -23,7 +24,7 @@ export default function HeroSection() {
 
   const { data: sections } = usePublicContent();
 
-  const heroSection = indexHomeSections(sections).get('HERO');
+  const heroSection = indexHomeSections(sections).get('home-hero');
 
   const translation = pickTranslationStrict(heroSection, language);
 
@@ -36,13 +37,16 @@ export default function HeroSection() {
   const description = pickString(translation?.description, t.hero.description);
 
   const primaryButtonText = pickString(translation?.buttonText, t.hero.explore);
-  const primaryButtonUrl = pickString(translation?.buttonUrl, '/products');
+  const primaryButtonUrl = pickSafeInternalPath(
+    translation?.buttonUrl,
+    '/products'
+  );
 
   const secondaryButtonText = pickString(
     contentJson.secondaryButtonText,
     t.hero.learnMore
   );
-  const secondaryButtonUrl = pickString(
+  const secondaryButtonUrl = pickSafeInternalPath(
     contentJson.secondaryButtonUrl,
     '/about'
   );

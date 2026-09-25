@@ -39,7 +39,7 @@ export default function ImpactSection() {
 
   const { data: sections } = usePublicContent();
 
-  const impactSection = indexHomeSections(sections).get('IMPACT_STATS');
+  const impactSection = indexHomeSections(sections).get('home-impact');
 
   const translation = pickTranslationStrict(impactSection, language);
 
@@ -49,23 +49,31 @@ export default function ImpactSection() {
 
   const badge = pickString(translation?.subtitle, s.badge);
   const title = pickString(translation?.title, s.title);
-  const title2 = pickString(contentJson.titleHighlight, s.title2);
+  const title2 = pickString(
+    contentJson.title2 ?? contentJson.titleHighlight,
+    s.title2
+  );
   const description = pickString(translation?.description, s.description);
 
   // The admin's Coverage Text is a single free-text sentence, unlike the
   // static fallback which composes coverage/kiosks/provinces/country as
   // separately styled spans — so a CMS value replaces the whole sentence
   // rather than filling in one of the pieces.
+  const rawCoverageText = contentJson.coverage ?? contentJson.coverageText;
+
   const cmsCoverageText =
-    typeof contentJson.coverageText === 'string' && contentJson.coverageText
-      ? contentJson.coverageText
+    typeof rawCoverageText === 'string' && rawCoverageText
+      ? rawCoverageText
       : undefined;
 
   const coverage = pickString(undefined, s.coverage);
   const kiosks = pickString(undefined, s.kiosks);
   const provinces = pickString(undefined, s.provinces);
   const country = pickString(undefined, s.country);
-  const closing = pickString(contentJson.closingText, s.closing);
+  const closing = pickString(
+    contentJson.closing ?? contentJson.closingText,
+    s.closing
+  );
 
   const staticStats = [
     {

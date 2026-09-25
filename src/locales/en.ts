@@ -151,8 +151,7 @@ const en = {
 
   contactHero: {
     badge: 'Contact SAAT R&D Center',
-    title: "Let's Talk About",
-    titleHighlight: 'Your Water Needs',
+    title: "Let's Talk About Your Water Needs",
     description:
       'Have questions about SAAT Water products or solutions? Our team at SAAT R&D Center is here to help with product information, water solutions, maintenance, and business inquiries.',
   },

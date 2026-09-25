@@ -1,31 +1,119 @@
+import { Clock, Mail, MapPin, Phone } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
+
 import { useLanguage } from '../../contexts/LanguageContext';
+import { usePublicContent } from '../../hooks/usePublicContent';
+import {
+  indexContactSections,
+  pickOfficeDetails,
+  pickSafeExternalUrl,
+  pickString,
+  pickTranslationStrict,
+} from '../../lib/content';
 
-const mapEmbedUrl =
-  'https://www.google.com/maps?q=SAAT%20R%26D%20Center%20Kork%20Klang%20Sen%20Sok%20Phnom%20Penh%20Cambodia&output=embed';
+// Matches the admin's contact-icons.ts select options — keep in sync.
+const CONTACT_ICONS: Record<string, LucideIcon> = {
+  Phone,
+  Mail,
+  MapPin,
+  Clock,
+};
 
-const mapUrl = 'https://maps.app.goo.gl/kEy1XUNZAs5KPt8JA';
+function resolveContactIcon(
+  icon: string | undefined,
+  fallback: LucideIcon
+): LucideIcon {
+  return (icon && CONTACT_ICONS[icon]) || fallback;
+}
+
+type OfficeDetailItem = {
+  icon?: string;
+  title: string;
+  lines: string[];
+};
+
+const fallbackMapQuery =
+  'SAAT R&D Center Kork Klang Sen Sok Phnom Penh Cambodia';
+
+const fallbackDirectionsUrl = 'https://maps.app.goo.gl/kEy1XUNZAs5KPt8JA';
 
 export default function ContactLocation() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+
+  const { data: sections } = usePublicContent();
+
+  const locationSection =
+    indexContactSections(sections).get('contact-location');
+
+  const translation = pickTranslationStrict(locationSection, language);
+
+  const contentJson = (translation?.contentJson || {}) as {
+    details?: unknown;
+    mapQuery?: string;
+    directionsUrl?: string;
+    addressLine1?: string;
+    addressLine2?: string;
+  };
+
+  const badge = pickString(translation?.subtitle, t.contactLocation.badge);
+  const title = pickString(translation?.title, t.contactLocation.title);
+  const description = pickString(
+    translation?.description,
+    t.contactLocation.description
+  );
+
+  const addressLine1 = pickString(
+    contentJson.addressLine1,
+    t.contactLocation.addressLine1
+  );
+  const addressLine2 = pickString(
+    contentJson.addressLine2,
+    t.contactLocation.addressLine2
+  );
+  const address = `${addressLine1} ${addressLine2}`;
+
+  const mapQuery = pickString(contentJson.mapQuery, fallbackMapQuery);
+  const mapEmbedUrl = `https://www.google.com/maps?q=${encodeURIComponent(mapQuery)}&output=embed`;
+
+  const directionsUrl =
+    pickSafeExternalUrl(contentJson.directionsUrl) || fallbackDirectionsUrl;
+
+  const getDirections = pickString(
+    translation?.buttonText,
+    t.contactLocation.getDirections
+  );
+
+  const fallbackDetails: OfficeDetailItem[] = [
+    {
+      icon: 'Clock',
+      title: t.contactLocation.businessHours,
+      lines: [t.contactLocation.days, t.contactLocation.hours],
+    },
+    {
+      icon: 'Phone',
+      title: t.contactLocation.contact,
+      lines: [t.contactLocation.phone, t.contactLocation.email],
+    },
+  ];
+
+  const details = pickOfficeDetails(contentJson.details, fallbackDetails);
 
   return (
     <section className="bg-[#F4FBF9]">
       <div className="mx-auto max-w-7xl px-6 py-14 md:px-8 md:py-16 lg:px-12 lg:py-20">
         <div className="mb-8 md:mb-10">
           <p className="text-xs font-semibold uppercase tracking-wider text-[#247D72] md:text-sm">
-            {t.contactLocation.badge}
+            {badge}
           </p>
 
           <h2 className="mt-2 text-3xl font-bold text-[#183331] md:text-4xl">
-            {t.contactLocation.title}
+            {title}
           </h2>
 
-          <p className="mt-2 text-sm text-[#607572] md:text-base">
-            {t.contactLocation.address}
-          </p>
+          <p className="mt-2 text-sm text-[#607572] md:text-base">{address}</p>
 
           <p className="mt-4 max-w-3xl text-sm leading-6 text-[#607572] md:text-base md:leading-7">
-            {t.contactLocation.description}
+            {description}
           </p>
         </div>
 
@@ -48,49 +136,57 @@ export default function ContactLocation() {
               </p>
 
               <h3 className="mt-3 text-xl font-bold text-[#183331] md:text-2xl">
-                {t.contactLocation.title}
+                {title}
               </h3>
 
               <p className="mt-2 text-sm leading-6 text-[#607572] md:text-base">
-                {t.contactLocation.addressLine1}
+                {addressLine1}
                 <br />
-                {t.contactLocation.addressLine2}
+                {addressLine2}
               </p>
 
               <div className="mt-7 space-y-5">
-                <div>
-                  <p className="text-sm font-semibold text-[#183331]">
-                    {t.contactLocation.businessHours}
-                  </p>
+                {details.map((detail, index) => {
+                  const defaultIcon =
+                    CONTACT_ICONS[
+                      fallbackDetails[index % fallbackDetails.length]?.icon ??
+                        ''
+                    ] ?? MapPin;
+                  const Icon = resolveContactIcon(detail.icon, defaultIcon);
 
-                  <p className="mt-1 text-sm leading-6 text-[#607572]">
-                    {t.contactLocation.days}
-                    <br />
-                    {t.contactLocation.hours}
-                  </p>
-                </div>
+                  return (
+                    <div key={detail.title} className="flex items-start gap-3">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#DDF3EF] text-[#247D72]">
+                        <Icon className="h-4 w-4" />
+                      </div>
 
-                <div>
-                  <p className="text-sm font-semibold text-[#183331]">
-                    {t.contactLocation.contact}
-                  </p>
+                      <div>
+                        <p className="text-sm font-semibold text-[#183331]">
+                          {detail.title}
+                        </p>
 
-                  <p className="mt-1 text-sm leading-6 text-[#607572]">
-                    {t.contactLocation.phone}
-                    <br />
-                    {t.contactLocation.email}
-                  </p>
-                </div>
+                        <p className="mt-1 text-sm leading-6 text-[#607572]">
+                          {detail.lines.map((line, lineIndex) => (
+                            <span key={line}>
+                              {lineIndex > 0 && <br />}
+                              {line}
+                            </span>
+                          ))}
+                        </p>
+                      </div>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
             <a
-              href={mapUrl}
+              href={directionsUrl}
               target="_blank"
               rel="noopener noreferrer"
               className="mt-8 inline-flex w-full items-center justify-center rounded-lg bg-[#33A897] px-5 py-3 text-sm font-semibold text-white transition hover:bg-[#247D72] focus:outline-none focus:ring-2 focus:ring-[#33A897]/40 focus:ring-offset-2"
             >
-              {t.contactLocation.getDirections}
+              {getDirections}
             </a>
           </div>
         </div>

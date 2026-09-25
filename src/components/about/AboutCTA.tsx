@@ -15,7 +15,7 @@ export default function AboutCTA() {
 
   const { data: sections } = usePublicContent();
 
-  const ctaSection = indexAboutSections(sections).get('ABOUT_CTA');
+  const ctaSection = indexAboutSections(sections).get('about-cta');
 
   const translation = pickTranslationStrict(ctaSection, language);
 

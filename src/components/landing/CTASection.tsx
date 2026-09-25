@@ -6,6 +6,7 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { usePublicContent } from '../../hooks/usePublicContent';
 import {
   indexHomeSections,
+  pickSafeInternalPath,
   pickString,
   pickTranslationStrict,
 } from '../../lib/content';
@@ -16,7 +17,7 @@ export default function CTASection() {
 
   const { data: sections } = usePublicContent();
 
-  const ctaSection = indexHomeSections(sections).get('HOME_CTA');
+  const ctaSection = indexHomeSections(sections).get('home-cta');
 
   const translation = pickTranslationStrict(ctaSection, language);
 
@@ -28,13 +29,16 @@ export default function CTASection() {
   const description = pickString(translation?.description, t.cta.description);
 
   const exploreText = pickString(translation?.buttonText, t.cta.explore);
-  const exploreUrl = pickString(translation?.buttonUrl, '/products');
+  const exploreUrl = pickSafeInternalPath(translation?.buttonUrl, '/products');
 
   const contactText = pickString(
     contentJson.secondaryButtonText,
     t.cta.contactUs
   );
-  const contactUrl = pickString(contentJson.secondaryButtonUrl, '/contact');
+  const contactUrl = pickSafeInternalPath(
+    contentJson.secondaryButtonUrl,
+    '/contact'
+  );
 
   return (
     <section className="bg-[#F4FBF9] py-10 sm:py-12 md:py-14 lg:py-16">

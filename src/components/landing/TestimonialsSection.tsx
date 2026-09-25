@@ -16,7 +16,8 @@ export default function TestimonialsSection() {
 
   const { data: sections } = usePublicContent();
 
-  const testimonialsSection = indexHomeSections(sections).get('TESTIMONIALS');
+  const testimonialsSection =
+    indexHomeSections(sections).get('home-testimonials');
 
   const translation = pickTranslationStrict(testimonialsSection, language);
 
@@ -27,7 +28,10 @@ export default function TestimonialsSection() {
 
   const badge = pickString(translation?.subtitle, s.badge);
   const title = pickString(translation?.title, s.title);
-  const title2 = pickString(contentJson.titleHighlight, s.title2);
+  const title2 = pickString(
+    contentJson.title2 ?? contentJson.titleHighlight,
+    s.title2
+  );
   const description = pickString(translation?.description, s.description);
   const fiveStars = pickString(contentJson.fiveStars, s.fiveStars);
 
@@ -67,52 +71,57 @@ export default function TestimonialsSection() {
         </motion.div>
 
         <div className="mt-10 grid gap-5 md:grid-cols-3 md:gap-6 lg:mt-12">
-          {testimonials.map((testimonial, index) => (
-            <motion.article
-              key={testimonial.name}
-              initial={{ opacity: 0, y: 25 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{
-                duration: 0.5,
-                delay: index * 0.1,
-              }}
-              className="group relative flex h-full flex-col rounded-2xl border border-[#D9E8E5] bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#33A897] hover:shadow-xl hover:shadow-[#247D72]/10 sm:p-6"
-            >
-              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DDF3EF]">
-                <Quote className="h-5 w-5 text-[#33A897]" />
-              </div>
+          {testimonials.map((testimonial, index) => {
+            const initial =
+              testimonial.name.trim().charAt(0).toUpperCase() || '?';
 
-              <div className="mt-4 flex gap-1" aria-label={fiveStars}>
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <Star
-                    key={star}
-                    className="h-4 w-4 fill-current text-[#33A897]"
-                  />
-                ))}
-              </div>
-
-              <p className="mt-4 flex-1 text-sm leading-6 text-[#607572]">
-                “{testimonial.message}”
-              </p>
-
-              <div className="mt-6 flex items-center gap-3 border-t border-[#D9E8E5] pt-5">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#247D72] text-sm font-bold text-white">
-                  {testimonial.name.charAt(0)}
+            return (
+              <motion.article
+                key={testimonial.name}
+                initial={{ opacity: 0, y: 25 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.15 }}
+                transition={{
+                  duration: 0.5,
+                  delay: index * 0.1,
+                }}
+                className="group relative flex h-full flex-col rounded-2xl border border-[#D9E8E5] bg-white p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#33A897] hover:shadow-xl hover:shadow-[#247D72]/10 sm:p-6"
+              >
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#DDF3EF]">
+                  <Quote className="h-5 w-5 text-[#33A897]" />
                 </div>
 
-                <div className="min-w-0">
-                  <h3 className="truncate text-sm font-bold text-[#183331]">
-                    {testimonial.name}
-                  </h3>
-
-                  <p className="mt-0.5 text-xs text-[#607572]">
-                    {testimonial.role}
-                  </p>
+                <div className="mt-4 flex gap-1" aria-label={fiveStars}>
+                  {[1, 2, 3, 4, 5].map((star) => (
+                    <Star
+                      key={star}
+                      className="h-4 w-4 fill-current text-[#33A897]"
+                    />
+                  ))}
                 </div>
-              </div>
-            </motion.article>
-          ))}
+
+                <p className="mt-4 flex-1 text-sm leading-6 text-[#607572]">
+                  "{testimonial.message}"
+                </p>
+
+                <div className="mt-6 flex items-center gap-3 border-t border-[#D9E8E5] pt-5">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#247D72] text-sm font-bold text-white">
+                    {initial}
+                  </div>
+
+                  <div className="min-w-0">
+                    <h3 className="truncate text-sm font-bold text-[#183331]">
+                      {testimonial.name}
+                    </h3>
+
+                    <p className="mt-0.5 text-xs text-[#607572]">
+                      {testimonial.role}
+                    </p>
+                  </div>
+                </div>
+              </motion.article>
+            );
+          })}
         </div>
       </div>
     </section>

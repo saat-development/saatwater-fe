@@ -18,7 +18,7 @@ export default function WaterVendingMap() {
 
   const { data: sections } = usePublicContent();
 
-  const mapSection = indexHomeSections(sections).get('VENDING_LOCATOR');
+  const mapSection = indexHomeSections(sections).get('home-water-vending-map');
 
   const translation = pickTranslationStrict(mapSection, language);
 
