@@ -7,6 +7,7 @@ import { useLanguage } from './contexts/LanguageContext';
 import { useSiteSettings } from './hooks/useSiteSettings';
 import { useAnalytics } from './hooks/useAnalytics';
 import { useLiveCmsUpdates } from './hooks/useLiveCmsUpdates';
+import { useSeo } from './hooks/useSeo';
 import { resolveMediaUrl } from './api/publicAxios';
 
 const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
@@ -15,7 +16,6 @@ const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
 // metadata if a CMS favicon/brand name that was previously applied gets
 // cleared in Site Settings (the settings query then returns null/empty).
 const DEFAULT_FAVICON_URL = '/logo.png';
-const DEFAULT_BRAND_NAME = 'SAAT Water';
 
 function ScrollHandler() {
   const { pathname, hash } = useLocation();
@@ -52,6 +52,12 @@ function AnalyticsTracker() {
   return null;
 }
 
+function SeoTracker() {
+  useSeo();
+
+  return null;
+}
+
 function App() {
   const { language } = useLanguage();
   const { data: siteSettings } = useSiteSettings();
@@ -72,16 +78,13 @@ function App() {
     link.href = faviconUrl;
   }, [siteSettings?.faviconMedia?.url]);
 
-  useEffect(() => {
-    document.title = siteSettings?.brandName || DEFAULT_BRAND_NAME;
-  }, [siteSettings?.brandName]);
-
   return (
     <div className={language === 'KM' ? 'font-khmer' : ''}>
       <APIProvider apiKey={GOOGLE_MAPS_API_KEY}>
         <BrowserRouter>
           <ScrollHandler />
           <AnalyticsTracker />
+          <SeoTracker />
           <AppRoutes />
         </BrowserRouter>
       </APIProvider>

@@ -5,7 +5,9 @@ import { useLanguage } from '../../contexts/LanguageContext';
 import { useCatalog } from '../../hooks/useCatalog';
 import { useProductDetail } from '../../hooks/useProductDetail';
 import { useAnalytics } from '../../hooks/useAnalytics';
+import { applySeoToDocument } from '../../hooks/useSeo';
 import { getProductContentKeyForProduct } from '../../utils/productContent';
+import type { PublicSeo } from '../../api/publicSeo';
 
 import ProductDetailHero from '../../components/product-detail/ProductDetailHero';
 import ProductFeatures from '../../components/product-detail/ProductFeatures';
@@ -17,7 +19,7 @@ import ProductDetailCTA from '../../components/product-detail/ProductDetailCTA';
 
 export default function ProductDetail() {
   const { id } = useParams<{ id: string }>();
-  const { t } = useLanguage();
+  const { language, t } = useLanguage();
   const { trackEvent } = useAnalytics();
 
   const {
@@ -38,6 +40,57 @@ export default function ProductDetail() {
     lastTrackedProductId.current = product.id;
     trackEvent('PRODUCT_VIEW', { productId: product.id, name: product.name });
   }, [product, trackEvent]);
+
+  useEffect(() => {
+    if (!product) {
+      // Loading or not-found: reset to the site defaults instead of leaving
+      // a previously visited page's title/description/OG/canonical/robots
+      // showing on this route.
+      applySeoToDocument(null);
+      return;
+    }
+
+    // Mirrors the name/description resolution in `detailProduct` below
+    // (mock products have a placeholder `name` equal to their `id`), so the
+    // head reflects what's actually shown on the page instead of a raw id
+    // like "product-001".
+    const contentKey = getProductContentKeyForProduct(product);
+    const content = contentKey ? t.products[contentKey] : undefined;
+    const resolvedName =
+      product.name === product.id
+        ? (content?.name ?? product.name)
+        : product.name;
+    const resolvedDescription =
+      product.description || content?.description || null;
+
+    // product.image is an absolute URL from the real SaatMenu backend, but a
+    // relative local asset path (e.g. "/images/hero-machine.png") for the
+    // offline mock fallback catalog — resolve the relative case against this
+    // frontend's own origin so og:image is never a broken/invalid URL.
+    const ogImageUrl = product.image
+      ? /^https?:\/\//i.test(product.image)
+        ? product.image
+        : `${window.location.origin}${product.image}`
+      : null;
+
+    const productSeo: PublicSeo = {
+      project: 'WATER',
+      pagePath: `/products/${product.id}`,
+      language,
+      slug: null,
+      metaTitle: resolvedName,
+      metaDescription: resolvedDescription,
+      openGraphTitle: resolvedName,
+      openGraphDescription: resolvedDescription,
+      openGraphImageUrl: ogImageUrl,
+      canonicalUrl: `${window.location.origin}/products/${product.id}`,
+      robotsIndex: true,
+      robotsFollow: true,
+      includeInSitemap: false,
+    };
+
+    applySeoToDocument(productSeo);
+  }, [product, language, t]);
 
   if (isProductLoading) {
     return (
