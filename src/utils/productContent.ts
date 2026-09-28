@@ -1,4 +1,4 @@
-import type { ProductTranslationKey } from '../types/cms';
+import type { ProductTranslationKey } from '../types/productTranslation';
 import type { Product } from '../types/product';
 
 const productContentMap: Record<string, ProductTranslationKey> = {

@@ -6,6 +6,7 @@ import AppRoutes from './routes/AppRoutes';
 import { useLanguage } from './contexts/LanguageContext';
 import { useSiteSettings } from './hooks/useSiteSettings';
 import { useAnalytics } from './hooks/useAnalytics';
+import { useLiveCmsUpdates } from './hooks/useLiveCmsUpdates';
 import { resolveMediaUrl } from './api/publicAxios';
 
 const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY;
@@ -54,6 +55,7 @@ function AnalyticsTracker() {
 function App() {
   const { language } = useLanguage();
   const { data: siteSettings } = useSiteSettings();
+  useLiveCmsUpdates();
 
   useEffect(() => {
     const faviconUrl =

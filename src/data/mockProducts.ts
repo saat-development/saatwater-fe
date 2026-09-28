@@ -60,7 +60,7 @@ import filter3Image from '../assets/images/product-details/household-filter-3.we
 import filter4Image from '../assets/images/product-details/household-filter-4.webp';
 import filter from '../assets/images/product-details/filter.webp';
 
-import type { ProductTranslationKey } from '../types/cms';
+import type { ProductTranslationKey } from '../types/productTranslation';
 
 export type ProductCategory =
   'water-vending' | 'home-filter' | 'replacement-filter';

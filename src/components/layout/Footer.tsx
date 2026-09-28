@@ -28,10 +28,10 @@ export default function Footer() {
   const logoUrl = resolveMediaUrl(siteSettings?.logoMedia?.url) ?? logo;
   const brandName = siteSettings?.brandName || 'SAAT Water';
 
-  const description = pickString(
-    siteSettings?.footerText,
-    t.footer.description
-  );
+  // Deliberately the static translation, not siteSettings?.footerText — the
+  // footer description is intentionally not CMS-editable, unlike address/
+  // phone/email below.
+  const description = t.footer.description;
   const address = pickString(siteSettings?.addressText, t.footer.address);
   const phone = pickString(siteSettings?.contactPhone, '+855 12 345 678');
   const email = pickSafeEmail(siteSettings?.contactEmail, 'info@saatwater.com');

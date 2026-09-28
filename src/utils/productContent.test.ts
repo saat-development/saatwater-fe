@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import type { ProductTranslationKey } from '../types/cms';
+import type { ProductTranslationKey } from '../types/productTranslation';
 import {
   getProductContentKey,
   getProductContentKeyForProduct,
