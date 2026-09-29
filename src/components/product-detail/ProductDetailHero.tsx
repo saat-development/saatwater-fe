@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowLeft, Package, ShoppingCart, Sparkles, Tag } from 'lucide-react';
+import { ArrowLeft, Package, ShoppingCart, Tag } from 'lucide-react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -256,7 +256,6 @@ export default function ProductDetailHero({
 
               <div className="relative flex h-80 flex-1 items-center justify-center overflow-hidden rounded-3xl border border-[#D9E8E5] bg-[#F4FBF9] p-6 sm:h-96 md:h-[420px]">
                 <span className="absolute left-4 top-4 z-10 inline-flex items-center gap-1 rounded-full bg-[#247D72] px-3 py-1 text-xs font-semibold text-white">
-                  <Sparkles size={12} />
                   {t.productDetailHero.new}
                 </span>
 
@@ -312,6 +311,22 @@ export default function ProductDetailHero({
                 </span>
               )}
             </div>
+
+            {selectedVariant?.attributes &&
+              Object.values(selectedVariant.attributes).length > 0 && (
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {Object.values(selectedVariant.attributes).map(
+                    (value, index) => (
+                      <span
+                        key={`${value}-${index}`}
+                        className="rounded-full bg-[#DDF3EF] px-3 py-1 text-xs font-semibold uppercase tracking-wide text-[#247D72]"
+                      >
+                        {value}
+                      </span>
+                    )
+                  )}
+                </div>
+              )}
 
             {productDescription && (
               <p className="mt-4 text-sm leading-6 text-[#607572]">
