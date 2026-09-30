@@ -279,5 +279,13 @@ export interface PublicSiteSettings {
   addressText: string | null;
   socialLinks: Record<string, unknown>;
   defaultLanguage: string;
-  footerText: string | null;
+  footerTextEn: string | null;
+  footerTextKm: string | null;
+  /**
+   * Deprecated pre-language-split field, still sent by the backend DTO for
+   * compatibility. Fall back to it if a response predates the EN/KM split
+   * (e.g. an old cached response, or a backend that hasn't run the
+   * `SplitSiteSettingsFooterTextByLanguage` migration yet).
+   */
+  footerText?: string | null;
 }

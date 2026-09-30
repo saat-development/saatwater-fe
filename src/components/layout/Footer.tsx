@@ -21,17 +21,21 @@ const defaultFacebookUrl = 'https://www.facebook.com/saatsdg';
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
 
   const { data: siteSettings } = useSiteSettings();
 
   const logoUrl = resolveMediaUrl(siteSettings?.logoMedia?.url) ?? logo;
   const brandName = siteSettings?.brandName || 'SAAT Water';
 
-  // Deliberately the static translation, not siteSettings?.footerText — the
-  // footer description is intentionally not CMS-editable, unlike address/
-  // phone/email below.
-  const description = t.footer.description;
+  // footerText is the pre-language-split field: a response from a backend
+  // that hasn't run the EN/KM split migration yet (or an old cached
+  // response) carries only this, not footerTextEn/Km.
+  const footerTextByLanguage =
+    (language === 'KM'
+      ? siteSettings?.footerTextKm
+      : siteSettings?.footerTextEn) ?? siteSettings?.footerText;
+  const description = pickString(footerTextByLanguage, t.footer.description);
   const address = pickString(siteSettings?.addressText, t.footer.address);
   const phone = pickString(siteSettings?.contactPhone, '+855 12 345 678');
   const email = pickSafeEmail(siteSettings?.contactEmail, 'info@saatwater.com');
@@ -326,10 +330,30 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-10 border-t border-[#D9E8E5] pt-6 text-center text-sm sm:mt-12 sm:pt-8">
+        <div className="mt-10 flex flex-col items-center gap-4 border-t border-[#D9E8E5] pt-6 text-center text-sm sm:mt-12 sm:flex-row sm:justify-between sm:pt-8">
           <p className="text-[#607572]">
             {t.footer.copyright.replace('{year}', String(currentYear))}
           </p>
+
+          <div className="flex items-center gap-4 text-[#607572]">
+            <Link
+              to="/privacy-policy"
+              className="transition-colors duration-200 hover:text-[#247D72]"
+            >
+              {t.footer.privacyPolicy}
+            </Link>
+
+            <span className="text-[#D9E8E5]" aria-hidden="true">
+              |
+            </span>
+
+            <Link
+              to="/terms-of-service"
+              className="transition-colors duration-200 hover:text-[#247D72]"
+            >
+              {t.footer.termsOfService}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

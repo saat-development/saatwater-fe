@@ -59,6 +59,107 @@ const en = {
     phone: 'Call us',
     email: 'Email us',
     copyright: '© {year} SAAT Water. All rights reserved.',
+    privacyPolicy: 'Privacy Policy',
+    termsOfService: 'Terms of Service',
+  },
+
+  legal: {
+    privacyPolicy: {
+      title: 'Privacy Policy',
+      lastUpdated: 'Last updated: September 2026',
+      intro:
+        'SAAT Water ("we", "us", or "our") respects your privacy and is committed to protecting the personal information you share with us. This Privacy Policy explains what information we collect, how we use it, and the choices you have, when you visit our website or use our products and services.',
+      sections: [
+        {
+          heading: 'Information We Collect',
+          body: 'When you submit a product inquiry or order through our website, we collect your name and phone number so our team can contact you to confirm product details, pricing, and next steps. We do not require an account, email address, or payment card details to browse our website or submit an inquiry.',
+        },
+        {
+          heading: 'Information Collected Automatically',
+          body: 'When you browse our website, we automatically record anonymous usage events, such as page views, product views, button clicks, and language changes, linked to a randomly generated identifier stored in your browser rather than to your name or contact details. This helps us understand which products and pages are most useful to visitors and improve our website over time.',
+        },
+        {
+          heading: 'How We Use Your Information',
+          body: 'We use the information we collect to respond to your product inquiries, confirm order details, provide customer support, and understand how visitors use our website so we can improve our products and content.',
+        },
+        {
+          heading: 'Local Storage and Similar Technologies',
+          body: "Our website stores a small amount of data directly in your browser's local storage — your selected language (English or Khmer) and the anonymous usage identifier described above — so these preferences persist between visits. This data stays on your device and is not a tracking cookie shared with advertisers. You can clear it at any time through your browser settings. Our vending-machine location finder also embeds Google Maps, which may set its own cookies under Google's privacy policy when the map loads.",
+        },
+        {
+          heading: 'Sharing of Information',
+          body: "We do not sell your personal information. We may share your name and phone number internally with the SAAT team members who follow up on your inquiry or order, or disclose information when required by law or to protect our rights. Our website also loads Google Maps to help you find SAAT Water vending machine locations; your interaction with the embedded map is subject to Google's own privacy policy.",
+        },
+        {
+          heading: 'Data Security',
+          body: 'We take reasonable measures to protect your personal information from unauthorized access, loss, misuse, or alteration. However, no method of transmission or storage is completely secure, and we cannot guarantee absolute security.',
+        },
+        {
+          heading: 'Your Rights and Choices',
+          body: 'You may contact us at any time to ask questions about the personal information we hold about you, request corrections, or ask us to delete your information, subject to any legal or legitimate business requirements to retain it.',
+        },
+        {
+          heading: "Children's Privacy",
+          body: 'Our website and services are not directed to children, and we do not knowingly collect personal information from children without appropriate parental or guardian consent.',
+        },
+        {
+          heading: 'Changes to This Policy',
+          body: 'We may update this Privacy Policy from time to time to reflect changes in our practices or for legal or operational reasons. Any changes will be posted on this page with an updated revision date.',
+        },
+        {
+          heading: 'Contact Us',
+          body: 'If you have any questions about this Privacy Policy or how we handle your information, please contact us through the details listed on our Contact page.',
+        },
+      ],
+    },
+    termsOfService: {
+      title: 'Terms of Service',
+      lastUpdated: 'Last updated: September 2026',
+      intro:
+        'These Terms of Service ("Terms") govern your access to and use of the SAAT Water website, products, and services. By using our website or submitting a product inquiry, you agree to these Terms. If you do not agree, please do not use our website or services.',
+      sections: [
+        {
+          heading: 'Use of Our Website',
+          body: "You agree to use our website only for lawful purposes and in a way that does not infringe the rights of, restrict, or inhibit anyone else's use of the website. You must not misuse our website by knowingly introducing viruses or other harmful material.",
+        },
+        {
+          heading: 'Product Inquiries and Orders',
+          body: 'Product information, images, and specifications on our website are provided for general reference and may be updated or changed without prior notice. Submitting an inquiry or order through our website requires only your name and phone number, and does not guarantee product availability or final pricing — our team will contact you by phone to confirm these details before anything is finalized.',
+        },
+        {
+          heading: 'Pricing and Payment',
+          body: 'Prices displayed on our website are estimates and subject to change without notice. We do not process online card payments through this website; accepted payment methods (such as KHQR or Cambodian cash) and final pricing will be confirmed directly with you by our team.',
+        },
+        {
+          heading: 'Intellectual Property',
+          body: 'All content on this website, including text, graphics, logos, and images, is the property of SAAT Water or its licensors and is protected by applicable intellectual property laws. You may not reproduce, distribute, or use our content for commercial purposes without our prior written consent.',
+        },
+        {
+          heading: 'User Conduct',
+          body: 'When contacting us or using our website, you agree to provide accurate information and not to engage in fraudulent, abusive, or unlawful behavior toward SAAT Water or other users.',
+        },
+        {
+          heading: 'Limitation of Liability',
+          body: 'To the fullest extent permitted by law, SAAT Water shall not be liable for any indirect, incidental, or consequential damages arising from your use of our website or products, except where such liability cannot be excluded by law.',
+        },
+        {
+          heading: 'Warranty Disclaimer',
+          body: 'Our website and its content are provided on an "as is" and "as available" basis. While we strive for accuracy, we do not warrant that the website will be error-free or uninterrupted at all times.',
+        },
+        {
+          heading: 'Governing Law',
+          body: 'These Terms are governed by the laws of the Kingdom of Cambodia. Any disputes arising from these Terms or your use of our website shall be subject to the jurisdiction of the competent courts of Cambodia.',
+        },
+        {
+          heading: 'Changes to These Terms',
+          body: 'We may update these Terms from time to time. Continued use of our website after any changes take effect constitutes your acceptance of the revised Terms.',
+        },
+        {
+          heading: 'Contact Us',
+          body: 'If you have any questions about these Terms of Service, please contact us through the details listed on our Contact page.',
+        },
+      ],
+    },
   },
 
   locationCard: {
