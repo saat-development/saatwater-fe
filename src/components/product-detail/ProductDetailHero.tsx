@@ -11,6 +11,7 @@ import { pickDefaultVariant } from '../../utils/productVariant';
 import { placeProductOrder } from '@/services/order.service';
 
 import BuyProductModal from './BuyProductModal';
+import PaymentModal from './PaymentModal';
 import ProductDetailTabs from './ProductDetailTabs';
 import PurchaseSuccess from './PurchaseSuccess';
 
@@ -64,6 +65,8 @@ export default function ProductDetailHero({
   const [idempotencyKey, setIdempotencyKey] = useState('');
 
   const [purchaseData, setPurchaseData] = useState<PurchaseData | null>(null);
+
+  const [isPaymentOpen, setIsPaymentOpen] = useState(false);
 
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
 
@@ -178,6 +181,7 @@ export default function ProductDetailHero({
       customerName: data.name,
       customerPhone: data.phone,
       idempotencyKey,
+      isMockProduct: data.product.isMockFallback,
     });
 
     // Order confirmed — the next Buy click starts a new logical order
@@ -192,9 +196,22 @@ export default function ProductDetailHero({
       currency: invoice.currency,
       isPreview: false,
     });
-    setInquiryReference(invoice.orderId);
+    setInquiryReference(
+      String(invoice.orderNumber ?? invoice.orderId.slice(0, 8))
+    );
 
     setIsBuyModalOpen(false);
+    setIsPaymentOpen(true);
+  };
+
+  const handleClosePayment = () => {
+    setIsPaymentOpen(false);
+    setPurchaseData(null);
+    setInquiryReference('');
+  };
+
+  const handleConfirmPayment = () => {
+    setIsPaymentOpen(false);
     setIsSuccessOpen(true);
   };
 
@@ -565,6 +582,16 @@ export default function ProductDetailHero({
           idempotencyKey={idempotencyKey}
           onClose={handleCloseBuyModal}
           onContinue={handleContinuePurchase}
+        />
+      )}
+
+      {purchaseData && (
+        <PaymentModal
+          amount={purchaseData.total}
+          currency={purchaseData.currency}
+          isOpen={isPaymentOpen}
+          onClose={handleClosePayment}
+          onConfirm={handleConfirmPayment}
         />
       )}
 

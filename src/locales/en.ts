@@ -418,6 +418,16 @@ const en = {
     placingOrder: 'Placing order...',
   },
 
+  payment: {
+    title: 'Payment',
+    subtitle: 'Your order has been placed — confirm payment to finish',
+    placeholderNotice:
+      "Payment isn't connected to SaatMenu yet, so this step is a placeholder — confirming always succeeds and doesn't charge anything.",
+    amountDue: 'Amount due',
+    confirmPayment: 'Confirm payment',
+    processing: 'Processing...',
+  },
+
   purchaseSuccess: {
     title: 'Inquiry Submitted',
     description:

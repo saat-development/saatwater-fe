@@ -20,6 +20,7 @@ import { pickDefaultVariant } from '../../utils/productVariant';
 import { placeProductOrder } from '@/services/order.service';
 
 import BuyProductModal from '../../components/product-detail/BuyProductModal';
+import PaymentModal from '../../components/product-detail/PaymentModal';
 import PurchaseSuccess from '../../components/product-detail/PurchaseSuccess';
 
 const FEATURED_PRODUCT_IDS = ['product-001', 'product-008', 'product-006'];
@@ -62,6 +63,7 @@ export default function FeaturedSection() {
   const idempotencyKeyProductIdRef = useRef<string | null>(null);
 
   const [purchaseData, setPurchaseData] = useState<PurchaseData | null>(null);
+  const [isPaymentOpen, setIsPaymentOpen] = useState(false);
   const [isSuccessOpen, setIsSuccessOpen] = useState(false);
   const [inquiryReference, setInquiryReference] = useState('');
 
@@ -155,6 +157,7 @@ export default function FeaturedSection() {
       customerName: data.name,
       customerPhone: data.phone,
       idempotencyKey,
+      isMockProduct: data.product.isMockFallback,
     });
 
     setPurchaseData({
@@ -169,8 +172,21 @@ export default function FeaturedSection() {
     // and must get its own fresh key.
     setIdempotencyKey('');
 
-    setInquiryReference(invoice.orderId);
+    setInquiryReference(
+      String(invoice.orderNumber ?? invoice.orderId.slice(0, 8))
+    );
     setIsBuyModalOpen(false);
+    setIsPaymentOpen(true);
+  };
+
+  const handleClosePayment = () => {
+    setIsPaymentOpen(false);
+    setPurchaseData(null);
+    setInquiryReference('');
+  };
+
+  const handleConfirmPayment = () => {
+    setIsPaymentOpen(false);
     setIsSuccessOpen(true);
   };
 
@@ -374,6 +390,16 @@ export default function FeaturedSection() {
           idempotencyKey={idempotencyKey}
           onClose={handleCloseBuyModal}
           onContinue={handleContinuePurchase}
+        />
+      )}
+
+      {purchaseData && (
+        <PaymentModal
+          amount={purchaseData.total}
+          currency={purchaseData.currency}
+          isOpen={isPaymentOpen}
+          onClose={handleClosePayment}
+          onConfirm={handleConfirmPayment}
         />
       )}
 

@@ -13,6 +13,8 @@ export interface PlaceOrderRequest {
 
 export interface OrderInvoice {
   orderId: string;
+  /** Human-readable sequential order number (e.g. 42), shown to the customer instead of orderId. */
+  orderNumber?: number;
   customerName: string;
   customerPhone: string;
   items: Array<{
@@ -40,6 +42,8 @@ function isOrderInvoice(data: unknown): data is OrderInvoice {
   return (
     typeof invoice.orderId === 'string' &&
     invoice.orderId.length > 0 &&
+    (invoice.orderNumber === undefined ||
+      (Number.isSafeInteger(invoice.orderNumber) && invoice.orderNumber > 0)) &&
     typeof invoice.total === 'number' &&
     typeof invoice.currency === 'string' &&
     invoice.currency.length > 0 &&

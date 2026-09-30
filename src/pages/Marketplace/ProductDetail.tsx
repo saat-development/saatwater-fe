@@ -78,6 +78,8 @@ export default function ProductDetail() {
       pagePath: `/products/${product.id}`,
       language,
       slug: null,
+      // No CMS entry exists for product detail pages (see useSeo.ts), so
+      // this must come from the product itself, like openGraphTitle below.
       metaTitle: resolvedName,
       metaDescription: resolvedDescription,
       openGraphTitle: resolvedName,

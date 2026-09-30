@@ -1,6 +1,7 @@
 import axios from 'axios';
 
 import { postOrder, type OrderInvoice } from '@/api/order';
+import { createMockOrderInvoice } from '@/data/mockOrders';
 
 export interface PlaceProductOrderInput {
   productId: string;
@@ -10,11 +11,17 @@ export interface PlaceProductOrderInput {
   customerName: string;
   customerPhone: string;
   idempotencyKey: string;
+  /** True when the product being ordered is a local mock fallback (see product.service.ts's isMockFallback), so no real backend order exists to place. */
+  isMockProduct?: boolean;
 }
 
 export async function placeProductOrder(
   input: PlaceProductOrderInput
 ): Promise<OrderInvoice> {
+  if (input.isMockProduct) {
+    return createMockOrderInvoice({ project: 'WATER', ...input });
+  }
+
   try {
     return await postOrder({ project: 'WATER', ...input });
   } catch (error) {

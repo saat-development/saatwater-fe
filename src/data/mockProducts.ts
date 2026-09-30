@@ -250,15 +250,15 @@ const product012: Product = {
 
 export const mockProducts: Product[] = [
   product001,
-  product011,
+  product002,
   product003,
-  product008,
-  product009,
-  product006,
-  product007,
   product004,
   product005,
+  product006,
+  product007,
+  product008,
+  product009,
   product010,
-  product002,
+  product011,
   product012,
 ];
