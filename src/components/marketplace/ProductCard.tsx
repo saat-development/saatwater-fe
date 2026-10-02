@@ -122,7 +122,9 @@ export default function ProductCard({
     setIdempotencyKey('');
 
     setInquiryReference(
-      String(invoice.orderNumber ?? invoice.orderId.slice(0, 8))
+      invoice.orderNumber !== undefined
+        ? `#${invoice.orderNumber}`
+        : invoice.orderId.slice(0, 8)
     );
 
     setIsBuyModalOpen(false);
