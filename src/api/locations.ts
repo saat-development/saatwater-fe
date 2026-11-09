@@ -1,7 +1,11 @@
 import axios from 'axios';
 import type { Location } from '../types/location';
+import { mockLocations } from '../data/mockLocations';
 
 const API_URL = import.meta.env.VITE_LOCATIONS_API_URL;
+
+// "true" shows src/data/mockLocations.ts instead of the SAAT locations API.
+const USE_MOCK_LOCATIONS = import.meta.env.VITE_USE_MOCK_LOCATIONS === 'true';
 
 interface LocationsResponse {
   success: boolean;
@@ -21,6 +25,10 @@ interface LocationsResponse {
 }
 
 export const getSaatWaterLocations = async (): Promise<Location[]> => {
+  if (USE_MOCK_LOCATIONS) {
+    return mockLocations;
+  }
+
   if (!API_URL) {
     throw new Error('VITE_LOCATIONS_API_URL is not configured.');
   }
