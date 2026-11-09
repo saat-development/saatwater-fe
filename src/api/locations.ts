@@ -1,6 +1,7 @@
 import axios from 'axios';
 import type { Location } from '../types/location';
 
+
 const API_URL = import.meta.env.VITE_LOCATIONS_API_URL;
 
 interface LocationsResponse {
